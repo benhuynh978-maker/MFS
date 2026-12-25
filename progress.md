@@ -166,3 +166,6 @@ Vòng chấm 1 (trước khi sửa). Cột 1 mình tự chấm, cột 2 do một
 | Ánh sáng | 4 | 4 | 4 | | | | | |
 
 Đợt sửa buồng lái: đặt lại mắt, ô kính, đường bao mũi theo bản vẽ hãng (mắt cách mũi 2,41 m); bảng chính hạ thấp nằm dưới mái che, dải FCU nhô về phía phi công và chạy hết bề ngang; trần, vách, khung kính xanh xám; bảng trần có dầm đen, đường sơ đồ xanh lá, nắp đỏ; cần ga, bánh trim, ghế, sidestick, bàn đạp dựng lại; núm xám nhạt; đêm có chữ hổ phách và ánh hắt. Mã nút không đổi, trỏ chuột 420/420 và 294/294.
+
+Đợt sửa thân: vị trí cửa, cửa hàng, cửa sổ, động cơ, cánh đuôi, ngọn cánh theo bản vẽ hãng; kính lái cạnh thẳng có cột trắng, khe giữa hai kính trước khoảng 8 cm; vây lưng liền, chụp ống xả APU, que xả tĩnh điện; động cơ có môi hút, đường ghép, lõi xả, hai vây; càng chính có cửa cong gắn chân, càng mũi khép cửa trước khi đã thả; chữ hãng gom giữa cửa 1 và 2, dải xanh bụng bắt đầu sau mũi. Mã chung `airframe.js` chỉ thêm `gear.split` và móc `legDoor`, mặc định như cũ nên Nhạn 180 không đổi.
+- Kính trước gần như quay mặt về phía mũi: thu cạnh theo (ngang, cao), không theo (dọc, cao), nếu không khe giữa phình rộng.

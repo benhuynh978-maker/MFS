@@ -10,7 +10,7 @@ const WALK = [
   ['e2', 'Động cơ phải', 'Miệng hút trống, cánh quạt không mẻ, nắp vỏ đã khoá, bốn cửa đảo chiều nằm phẳng.', { tx: 5.75, ty: -1.6, tz: -4.6, az: 36, el: 13, r: 6.6, fov: 50 }],
   ['rw', 'Cánh phải và nhiên liệu', 'Mép trước sạch, tấm chắn đầu cánh nguyên vẹn, xe dầu đã nối dây tiếp đất.', { tx: 11, ty: .1, tz: .5, az: 58, el: 9, r: 16 }],
   ['mg', 'Càng chính phải', 'Độ mòn lốp, chốt báo mòn phanh, đường ống thuỷ lực trong hốc càng.', { tx: 3.8, ty: -2.2, tz: 1.35, az: 206, el: 1, r: 4.4, fov: 52 }],
-  ['cg', 'Khoang hàng sau', 'Cửa khoang phải phẳng với thân và tay khoá nằm sát.', { tx: 1.8, ty: -1, tz: 7.9, az: 74, el: -3, r: 4.6 }, 'door'],
+  ['cg', 'Khoang hàng sau', 'Cửa khoang phải phẳng với thân và tay khoá nằm sát.', { tx: 1.8, ty: -1, tz: 8.9, az: 74, el: -3, r: 4.6 }, 'door'],
   ['tl', 'Đuôi và ống xả APU', 'Bánh lái độ cao, bánh lái hướng không kẹt. Thân dài nên phải tìm vết quệt dưới bụng đuôi.', { tx: 0, ty: 1.9, tz: 19.5, az: 152, el: 5, r: 16 }],
   ['lw', 'Cánh trái', 'Cánh tà đã thu, đèn vị trí đỏ còn nguyên, không rò nhiên liệu.', { tx: -11, ty: .1, tz: 1, az: -118, el: 9, r: 16 }],
   ['e1', 'Động cơ trái', 'Miệng hút trống, không có vật lạ trên mặt sân phía trước.', { tx: -5.75, ty: -1.6, tz: -4.4, az: -24, el: -1, r: 8.4 }]];

@@ -10,7 +10,7 @@ Máy bay cũ (tên trong game: Nhạn 180) xong. Đang làm máy bay thứ hai (
 | 3. Hệ thống | Xong phần logic. 87 ca kiểm thử riêng, gồm tắt hẳn tới nổ máy rồi về tắt hẳn, và thao tác sai. Đã nối vào game |
 | 4. Luật lái, khí động, tự lái | Xong phần logic. 71 ca kiểm thử riêng, gồm 6 chuyến bay trọn không đồ hoạ. Đã nối vào game |
 | 5. Buồng lái, màn hình, ngoại hình | Xong. Chọn được Hạc 220 trong tờ kế hoạch. Chuột thật bấm đúng 420/420 nút, máy cũ vẫn 294/294. 285 kiểm thử đạt, golden trùng cả 3 ca, vỏ máy cũ giống hệt bản gốc |
-| 6. Quy trình, huấn luyện, chấm điểm | Quy trình và robot đã chạy trong game, bay trọn chuyến 25L trời quang 100 điểm. Còn: kiểm thử ca bay, bay lại, thử phần huấn luyện |
+| 6. Quy trình, huấn luyện, chấm điểm | Quy trình, chấm điểm và bay lại xong. Robot bay đủ năm thời tiết, cả 25L và 07R, đều 100 điểm; 6 ca trong `tests/a321_shift.test.js`. Còn: thử trọn phần huấn luyện bằng chuột |
 
 ### Cách tách
 - Mã chung chỉ hỏi máy bay qua `app.P` (hồ sơ logic, `profile.js`), `app.H` (tay lái, `hands.js`), `app.A` (hình và lời, `view.js`). Danh sách ở `src/aircraft/index.js`. `tests/craft.test.js` báo lỗi nếu mã chung nhắc tên nút.
@@ -108,6 +108,9 @@ Năm điểm của bước 1 đã được duyệt: A321-211 với CFM56-5B3/P, 
 - Khung hình, mức Cao, 25L ban ngày, CPU đủ tốc độ, trung bình / 1% chậm nhất: bến 74 / 45, lăn 82 / 57, đầu băng 81 / 58, chạy đà 80 / 42 trong buồng lái; bên ngoài 91 / 54, 101 / 75, 95 / 66, 92 / 55.
 - Khi CPU tự hãm: tiếp cận 37 / 27, sát băng 37 / 30, bến Liên Khương 39 / 30, dưới mốc 60. Đo hai máy cạnh nhau ở bến lúc đó: Nhạn 180 34 tới 35, Hạc 220 32 tới 34 khung/giây; buồng lái mới tốn thêm khoảng 0,6 ms mỗi khung. Chưa có số các chặng cuối khi CPU đủ tốc độ.
 - Chưa nghe thử tiếng bằng tai. Vị trí cửa giữa, cửa hàng, động cơ và cánh đuôi của vỏ ngoài chưa đối chiếu nguồn; trần bay tối ưu trên MCDU là ước lượng.
+- Ba ADR đo riêng (`probe` trong `model.js`): quên bao pitot thì chỉ PFD trái sai, ECAM báo IAS DISCREPANCY; tắt thêm một ADR thì ADR DISAGREE và luật Alternate. Chữ và ngưỡng 25 kt của hai thông báo này chưa đối chiếu nguồn.
+- Bay lại: `P.redo` cho biết game quay về pha nào và làm lại bước nào. Máy cũ không có `redo`, giữ nguyên như trước. Thử: `node tools/shift.mjs clear 25L - 1 a321 ga`.
+- Quên chốt càng thì robot không bay tiếp được tới nơi, nó chỉ biết chuyến bình thường. Người chơi vẫn bay được với càng thả.
 - TCAS mới có chế độ và memo, chưa có máy bay khác trên trời để hiện.
 
 ### Git

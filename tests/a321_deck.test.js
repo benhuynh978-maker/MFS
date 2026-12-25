@@ -86,3 +86,7 @@ test('dark cockpit: đang bay bằng mà không đèn nào sáng ngoài đèn tr
 });
 test('cần ga hít nấc, đi qua thì dừng ở nấc, thả phím giữ nguyên', () => { assert.equal(snap(24), 25); assert.equal(snap(36.5), 35); assert.equal(snap(30), 30); assert.deepEqual(ride(20, 10), [25, true]); assert.deepEqual(ride(25, 3), [28, false]); assert.deepEqual(ride(44, 9), [45, true]); assert.deepEqual(ride(26, -4), [25, true]); assert.equal(hands.repeats('fcuSpd'), false); });
 test('lời nhắc khi nút không gạt được', () => { for (const k of ['rev1', 'gearLever', 'winL', 'speedbrake']) assert.ok(hands.nudge(k).length > 10); });
+test('[adr1 swAir isisDu] để quên bao ống pitot cơ trưởng: chỉ PFD trái sai, máy vẫn bay luật Normal, đổi sang ADR 3 thì hết', () => {
+  const s = air({ ias: 250, alt: 8000 }); s.ac.pitotBlock = true; run(s, 3); const [a, b, c] = s.f.iasN, v = s.f.ias; assert.ok(Math.abs(a - v) > 25 && Math.abs(b - v) < 1 && Math.abs(c - v) < 1, s.f.iasN.join()); assert.ok(Math.abs(s.f.iasI - v) < 1);
+  assert.equal(s.ac.fcc.law, 'NORMAL'); assert.ok(ewd(s).s.includes('IAS DISCREPANCY')); assert.notDeepEqual(pfd(s, 0).t, pfd(s, 1).t); s.ac.sw.adr2 = 'OFF'; run(s, 3); assert.notEqual(s.ac.fcc.law, 'NORMAL'); assert.ok(ewd(s).s.includes('ADR DISAGREE')); s.ac.sw.adr1 = 'OFF'; s.ac.sw.adr2 = 'ON'; run(s, 3); assert.ok(!s.ac.adrBad && s.ac.adrGap < 5);
+});

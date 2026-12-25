@@ -15,6 +15,9 @@ export class Body {
   air(h) { const T0 = 288.15 - 0.0065 * h, p = 101325 * Math.pow(T0 / 288.15, 5.2559) * (this.qnh / 1013.25), T = T0 + this.isaDev; return { T, p, rho: p / (287.05 * T), a: Math.sqrt(1.4 * 287.05 * T) }; }
   get mass() { return this.zfw + this.ac.fuel.total; }
   derive() { const f = rot(this.q, [1, 0, 0]), r = rot(this.q, [0, 1, 0]), d = rot(this.q, [0, 0, 1]); this.pitch = Math.asin(clamp(-f[2], -1, 1)) * R2D; this.hdg = (Math.atan2(f[1], f[0]) * R2D + 360) % 360; this.roll = Math.atan2(r[2], d[2]) * R2D; this.gs = Math.hypot(this.v[0], this.v[1]); this.track = this.gs > 0.5 ? (Math.atan2(this.v[1], this.v[0]) * R2D + 360) % 360 : this.hdg; this.vs = -this.v[2]; const g = this.ground(this.x, this.y); this.ra = this.h - g - this.K.h0; }
+  // Tốc độ mà ống đo đưa về. Bịt ống thì số đứng ở 0 trên mặt đất và chạy theo độ cao khi bay; đóng băng thì đọc thấp. Máy bay nhiều ống thì viết đè
+  probe(p) { return this.tube(p, this.ac.pitotBlock, this.ac.ice.pitot?.[0]); }
+  tube(p, block, ice) { return block ? (this.ac.surf.wowAny ? 0 : Math.min(400, Math.sqrt(Math.max(0, 2 * (101325 - p)) / 1.225) / KT)) : this.ias * (1 - .6 * (ice || 0)); }
   step(ctl, env, dt) {
     const K = this.K, ac = this.ac, s = ac.surf, air = this.air(this.h), m = this.mass;
     // Nhiễu động: gió giật lọc bậc một, mạnh dần theo mức turb
@@ -56,7 +59,7 @@ export class Body {
     const [qw, qx, qy, qz] = this.q, [p, q, r] = this.w, k = dt / 2, n = [qw - k * (qx * p + qy * q + qz * r), qx + k * (qw * p + qy * r - qz * q), qy + k * (qw * q - qx * r + qz * p), qz + k * (qw * r + qx * q - qy * p)], l = Math.hypot(...n); this.q = n.map(v => v / l); this.derive();
     if (this.ra < -1.2 && !this.crashed) this.crashed = 'Va chạm địa hình'; if (s.wowAny && Math.abs(this.roll) > 13) this.crashed ||= 'Cánh chạm đất'; if (s.wowAny && this.pitch > K.tail) { this.tail = true; ac.fault('tailStrike'); }
     // Chuyển sang môi trường cho lõi hệ thống
-    const pa = (1 - Math.pow(air.p / 101325, 1 / 5.2559)) * 44330.8 / FT; this.iasI = ac.pitotBlock ? (s.wowAny ? 0 : Math.min(400, Math.sqrt(Math.max(0, 2 * (101325 - air.p)) / 1.225) / KT)) : this.ias * (1 - .6 * (ac.ice.pitot?.[0] || 0)); Object.assign(env, { iasInd: this.iasI, onGround: s.wowAny, altFt: pa, raFt: Math.max(0, this.ra / FT), iasKt: V > 10 ? this.ias : 0, tasKt: this.tas, mach: this.mach, gsKt: this.gs / KT, wheelKt: this.wheelSpd, vsFpm: this.vs / FT * 60, oatC: air.T - 273.15 });
+    const pa = (1 - Math.pow(air.p / 101325, 1 / 5.2559)) * 44330.8 / FT; this.iasI = this.probe(air.p); Object.assign(env, { iasInd: this.iasI, onGround: s.wowAny, altFt: pa, raFt: Math.max(0, this.ra / FT), iasKt: V > 10 ? this.ias : 0, tasKt: this.tas, mach: this.mach, gsKt: this.gs / KT, wheelKt: this.wheelSpd, vsFpm: this.vs / FT * 60, oatC: air.T - 273.15 });
     return env;
   }
 }

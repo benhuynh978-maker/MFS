@@ -11,9 +11,12 @@ export class Robot {
     const { g } = this, { sim, deck, ac } = g; if (g.over) return; this.w -= dt; const P = g.phase.id, st = g.step_; this.fly(dt); if (this.w > 0) return; this.w = .5; const { atc } = g;
     if (atc.st === 'reply' && atc.opts) { if (!this.rw) this.rw = 4; else if (--this.rw === 1) { this.rw = 0; const k = this.o.wrong?.has(atc.cur.id) && !this['w' + atc.cur.id] ? (this['w' + atc.cur.id] = 1, atc.opts.findIndex(o => !o.ok)) : atc.opts.findIndex(o => o.ok); atc.reply(k); } return; } this.rw = 0;
     const c = atc.cur; if (atc.st === 'idle' && c) { const w = c.when(g), need = c.who === 'p' ? w === true || w && typeof w !== 'string' : !!w, ph = { CLR: ['PREFLIGHT'], PUSH: ['BEFORE_START'], TAXI: ['TAXI'] }[c.id]; if (need && (!ph || ph.includes(P) && (c.id !== 'PUSH' || st?.id === 'push'))) { if (Math.abs(sim.radios.vhf[0].act - FREQ[c.f][0]) > .003) { if (ac.elec.batBus) tune(deck, FREQ[c.f][0]); return; } if (c.who === 'p') { const q = atc.calls().find(z => z.id === c.id); if (q && !q.no && this.every('call', 8)) atc.call(c.id); } } }
+    if (this.ecam(ac, deck)) return;
     if (st && this.every('do' + st.key, 3)) this.do_(st);
     if (g.phase.check && !st && g.checks[g.phase.check] === undefined) { const bad = g.checkItems(g.phase.check).filter(i => !i.ok); if (!bad.length) { g.checkDone(g.phase.check); this.say('Checklist ' + g.phase.check + ' xong'); } else if (this.every('ck' + g.phase.check, 60)) this.say('CHECKLIST KẸT ' + g.phase.check + ': ' + bad.map(b => `${b.ch} [${b.now}] cần ${b.rs}`).join('; ')); }
   }
+  // Làm theo ECAM khi tốc độ hai bên lệch: tắt ADR sai, chuyển màn sang bộ 3, đọc xong thì CLR
+  ecam(ac, deck) { const x = ac.warn.list[0]; if (ac.warn.ph !== 6 || !x || !/^(iasDisc|adr1)$/.test(x.id)) return false; if (ac.sw.adr1 !== 'OFF') deck.set('adr1', 'OFF'); else if (ac.sw.swAir !== 'CAPT 3') deck.set('swAir', 'CAPT 3'); else deck.act('clrL'); return true; }
   do_(s) {
     const { g } = this, { sim, deck, ac, sw } = g, key = s.key;
     switch (key) {
@@ -24,6 +27,7 @@ export class Robot {
       case 'CLIMB.spl': if (ac.surf.gearUp) s.run(deck, g); return;
       case 'CRUISE.td': if (this.every('td', 12)) s.run(deck, g); return;
       case 'DESCENT.ils': if (['DL902', 'DL900', 'FAF09', 'RW09'].includes(g.fmc.legs[g.fmc.idx]?.id)) s.run(deck, g); return;
+      case 'DESCENT.react': if (sw.flapLever === '0' && g.f.h / FT > 5900) break; return;
       case 'APPROACH.spl': if (sw.gearLever === 'DN') s.run(deck, g); return;
       case 'AFTER_LDG.park': if (g.flag.onStand) { ac.surf.pedal = [.6, .6]; deck.set('parkBrk', 'ON'); } return;
       case 'SHUTDOWN.cut': if (sim.time - (this.tdT || 0) > 180) s.run(deck, g); return;
@@ -56,6 +60,15 @@ export class Robot {
     if (f.h / FT > 13050 && fmc.phase !== 'DES' && !env.onGround && this.every('std', 5)) for (const [i, k] of [[0, 'baroL'], [1, 'baroR'], [2, 'isisBaro']]) { const s = [...g.efis.side, g.efis.isis][i]; if (!s.std) D(k, 1, 'pull'); }
     // Chống băng: bật khi vào mây lạnh, tắt khi ra được một phút
     if (!env.onGround && ac.surf.gearUp) { if (env.icing) this.ice = sim.time; const on = this.ice && sim.time - this.ice < 60 ? 'ON' : 'OFF'; set('engAi1', on); set('engAi2', on); if (ac.ice.wing > .2 || on === 'OFF') set('wingAi', ac.ice.wing > .2 ? 'ON' : 'OFF'); }
+    // Bay lại một lần, từ độ cao vô tuyến o.ga ft: TOGA, bớt một nấc flaps, lên dương thì thu càng, rồi xin vòng lại
+    if (this.o.ga && fmc.ph === 'APPROACH' && env.raFt < this.o.ga && !f.touch) { this.o.ga = 0; this.gaT = sim.time; this.say('Bay lại'); }
+    if (this.gaT && !env.onGround) {
+      const t = sim.time - this.gaT, el = AIRPORTS.VVDL.elev / FT, up = f.h / FT > el + 1500; m.yaw = 0; m.pitch = af.engaged ? 0 : pit(af.fdP ?? 12); m.roll = af.engaged ? 0 : rol(af.fdR ?? 0); set('speedbrake', 0); this.thr(up ? 25 : 45, dt, 60);
+      if (sw.flapLever === 'FULL') set('flapLever', '3'); if (env.vsFpm > 400 && env.raFt > 100) set('gearLever', 'UP'); if (t > 25 && !this.gaC && this.every('gaC', 8)) this.gaC = g.atc.call('GA');
+      if (up && S) { if (sw.flapLever === '3' && f.ias > S.f + 2) set('flapLever', '2'); if (sw.flapLever === '2' && f.ias > S.f + 6 && ac.surf.real === '2') set('flapLever', '1'); if (sw.flapLever === '1' && f.ias > S.s + 2) set('flapLever', '0'); }
+      if (g.flag.ga && up && af.lat !== 'NAV' && this.every('gaN', 5)) D('fcuHdg', 1, 'push'); if (g.flag.ga && sw.flapLever === '0' && af.lat === 'NAV' && af.ver === 'ALT') { this.gaT = 0; this.gaC = 0; }
+      return;
+    }
     // Hạ độ cao và tiếp cận
     const dg = fmc.distToGo(f) / 1852, U = sw.flapLever;
     if (!env.onGround && ['DESCENT', 'APPROACH', 'GO AROUND'].includes(fmc.ph) && !f.touch) {
@@ -63,7 +76,7 @@ export class Robot {
       if (ap && S) {
         if (U === '0' && f.ias < Math.min(230, S.gd + 8)) set('flapLever', '1'); if (U === '1' && f.ias < Math.min(212, S.s + 4) && ac.surf.real !== '0' && dg < 11) set('flapLever', '2'); if (fast && dg < 10 && f.ias > af.target + 14 && f.ias < 240) set('gearLever', 'DN');
         if (dg < 7.5 && sw.gearLever !== 'DN' && f.ias < 230) set('gearLever', 'DN'); if (sw.gearLever === 'DN' && U === '1' && f.ias < 208) set('flapLever', '2'); if (U === '2' && ac.surf.gear[1] > .5 && f.ias < 190 && ac.surf.real === '2') set('flapLever', '3'); if (U === '3' && f.ias < 184 && ac.surf.real === '3') set('flapLever', 'FULL');
-        if (['G/S', 'LAND'].includes(af.ver) && af.fcu.alt !== 9000 && this.every('ga', 5)) for (let n = 0; n < 20 && af.fcu.alt < 9000; n++) D('fcuAlt', 1);
+        if (['G/S', 'LAND'].includes(af.ver) && af.fcu.alt < 6100 && this.every('ga', 5)) { deck.set('fcuAltStep', '100'); for (let n = 0; n < 30 && af.fcu.alt < 6100; n++) D('fcuAlt', 1); }
       }
     }
     const L = AIRPORTS.VVDL.runways['09'], lb = L.trueBrg / DEG, c = (f.x - L.x) * Math.cos(lb) - (f.y - L.y) * Math.sin(lb);

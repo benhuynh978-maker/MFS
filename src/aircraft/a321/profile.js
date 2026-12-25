@@ -35,6 +35,7 @@ export const P = {
     const low = !env.onGround && g.fmc.phase === 'DES' && env.altFt < 10500; if (!env.onGround && env.raFt > 1500 && !c.air) { c.air = true; c.t = 0; ac.fm.cabReady = false; } if (flag.vacated && ac.fm.cabReady) ac.fm.cabReady = false;
     const want = !c.air ? !!flag.closed && hot(g) && env.onGround : low; if (!ac.fm.cabReady && want && !flag.vacated && ac.sw.seatBelts === 'ON') { c.t += dt; if (c.t > (c.air ? 55 : 75)) { ac.fm.cabReady = true; g.emit('cabinMsg', c.air ? 'Cabin sẵn sàng hạ cánh.' : 'Cabin sẵn sàng cất cánh.'); } }
   },
+  redo: ['DESCENT', k => /^(DESCENT\.(react|ils)|APPROACH\.|LANDING\.)/.test(k)],
   goAround(g) {
     const { fmc, f } = g, mk = (id, o = {}) => ({ id, x: FIX[id].x, y: FIX[id].y, via: 'DIR', ...o }), L = fmc.build(), i = L.findIndex(l => l.id === 'DL902'), tail = L.slice(i).map(l => ({ ...l, gap: false })), alt = m => ['@', Math.round(m / FT / 10) * 10];
     fmc.tmp = null; fmc.legs = [{ id: 'PPOS', x: f.x, y: f.y, via: 'DIR' }, mk('DL501', { alt: alt(1860) }), ...tail]; fmc.idx = 1; fmc.fromPt = { x: f.x, y: f.y, df: true }; fmc.hold = null; fmc.prof = null; g.keep = null;

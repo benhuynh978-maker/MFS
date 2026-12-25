@@ -64,7 +64,7 @@ export class Fm {
   // ---- Tốc độ managed ----
   econ(p) { const c = this.ci ?? 30; return p === 'clb' ? { spd: Math.round(clamp(278 + c * .5, 270, 330)), mach: .76 } : p === 'des' ? { spd: Math.round(clamp(270 + c * .5, 260, 320)), mach: .76 } : { spd: Math.round(clamp(282 + c * .45, 270, 330)), mach: +clamp(.76 + c * .0004, .76, .8).toFixed(3) }; }
   managed(f, ac, env, fac) {
-    const alt = f.h / FT, P = this.ph, leg = this.legs[this.idx], cst = leg?.spd && !leg.gap && ['CLIMB', 'TAKEOFF', 'DESCENT'].includes(P) ? leg.spd : 999, conf = ac.surf.real; if (P === 'APPROACH') return this.apprSpeed(ac, f, fac, conf); if (P === 'GO AROUND') return conf === '0' ? greenDot(f.mass) : conf === '1' ? fac.s : fac.f;
+    const alt = f.h / FT, P = this.ph, leg = this.legs[this.idx], cst = leg?.spd && !leg.gap && ['CLIMB', 'TAKEOFF', 'DESCENT'].includes(P) ? leg.spd : 999, conf = ac.surf.real; if (P === 'APPROACH') return this.apprSpeed(ac, f, fac, conf); if (P === 'GO AROUND') return conf === '0' || alt > (this.ga.acc ?? this.destElev() + 1500) ? greenDot(f.mass) : conf === '1' ? fac.s : fac.f;
     const [ls, la] = P === 'DESCENT' ? this.lim.des : this.lim.clb, e = this.econ(P === 'DESCENT' ? 'des' : P === 'CRUISE' ? 'crz' : 'clb'), pre = P === 'CLIMB' ? this.sel.clb : P === 'DESCENT' ? this.sel.des : null; let v = pre ?? e.spd; if (P === 'DESCENT' ? alt < la + 350 : alt < la) v = Math.min(v, P === 'DESCENT' ? ls : ls); return Math.min(v, cst);
   }
   apprSpeed(ac, f, fac, conf) { const last = conf === this.appr.conf || conf === 'FULL'; if (last && ac.surf.gearDown) return this.gsMini(f, fac); return conf === '0' ? fac.gd : conf === '1' || conf === '1+F' ? fac.s : Math.max(fac.f, this.vappNow(fac)); }

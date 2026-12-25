@@ -22,7 +22,9 @@ export class Game {
   check(id) { return this.P.CHECK[id || this.phase.check]; }
   checkItems(id) { const c = this.P.CHECK[id]; return c.items.map(([ch, rs, ok, now]) => ({ ch, rs: typeof rs === 'function' ? rs(this) : rs, ok: !!ok(this), now: now(this) })); }
   checkDone(id) { this.checks[id] = this.sim.time; this.emit('check', id); }
-  goAround() { this.P.goAround(this); this.clrAlt = null; this.flag.appr = false; this.flag.ga = true; this.log.add('ga', 'Bay lại (quyết định đúng khi chưa ổn định, không trừ điểm)', 0); }
+  goAround() { this.P.goAround(this); this.clrAlt = null; this.flag.appr = false; this.flag.ga = true; if (this.P.redo) this.again(this.P.redo); this.log.add('ga', 'Bay lại (quyết định đúng khi chưa ổn định, không trừ điểm)', 0); }
+  // Bay lại thì làm lại các bước và checklist của lượt tiếp cận mới. L: [pha quay về, hàm chọn mã bước cần xoá]
+  again([id, pick]) { const S = this.P.PHASES, i = S.findIndex(p => p.id === id); if (this.ph < i) return; for (const k of [...this.latched]) if (pick(k)) this.latched.delete(k); for (const p of S.slice(i)) if (p.check) delete this.checks[p.check]; this.ph = i; this.emit('phase', this.phase); }
   step(dt) {
     const { ac, f, env, flag, sim, P } = this, DR = P.doors, E = ac.engines; this.wt -= dt; if (this.wt <= 0) { this.wt = .5; Object.assign(sim.wx, wxAt(this.plan, f.x, f.y)); sim.applyWx(); if (!this.keep && this.fmc.act) this.keep = this.fmc.legs.map(l => ({ ...l })); }
     P.step?.(this, dt); this.cabin += dt; if (!flag.boarded && this.cabin > (this.boardTime ?? 150)) { flag.boarded = true; this.emit('cabinMsg', 'Khách đã lên đủ, cabin sẵn sàng đóng cửa.'); }

@@ -21,7 +21,7 @@ export class Fcc {
     const ir = adirs.filter(a => a.att).length, adr = adirs.filter(a => a.adr).length, E = this.n('elac'), S = this.n('sec'), F = this.n('fac'); this.ir = ir; this.adrN = adr;
     // Cánh nâng, cánh liệng, spoiler còn thuỷ lực không
     const g = hyd.ok('g'), b = hyd.ok('b'), y = hyd.ok('y'); this.elev = (E || S) && (g || b || y); this.ail = E && (g || b); this.auth = { pitch: this.elev ? g && (b || y) || b && y ? 1 : .75 : 0, roll: this.ail ? (S && (g || b || y) ? 1 : .7) : S && (g || b || y) ? .55 : 0, yaw: g || b || y ? 1 : 0, ths: g || y };
-    let law = 'NORMAL', why = ''; if (!E && !S) law = 'MECH'; else if (ir === 0) { law = 'DIRECT'; why = 'IR'; } else if (adr === 0 || !g && !b || fail.has('slatSfcc')) { law = 'ALTN_NP'; why = adr ? 'HYD' : 'ADR'; } else if (adr === 1 || !E || !S || ir === 1 || !F || fail.has('elevL') || fail.has('elevR')) law = 'ALTN';
+    let law = 'NORMAL', why = ''; if (!E && !S) law = 'MECH'; else if (ir === 0) { law = 'DIRECT'; why = 'IR'; } else if (adr === 0 || !g && !b || fail.has('slatSfcc')) { law = 'ALTN_NP'; why = adr ? 'HYD' : 'ADR'; } else if (adr === 1 || ac.adrBad && !env.onGround || !E || !S || ir === 1 || !F || fail.has('elevL') || fail.has('elevR')) law = 'ALTN';
     // Ở Alternate mà thả càng, tự lái đã tắt: thành Direct cho tới khi chạm đất
     if (env.onGround) this.dir = false; if (law.startsWith('ALTN') && surf.gearDown && !env.onGround && !ac.apOn) this.dir = true; if (law === 'NORMAL') this.dir = false; this.base = law; this.why = why; this.law = this.dir && law.startsWith('ALTN') ? 'DIRECT' : law; this.prot = this.law === 'NORMAL';
   }

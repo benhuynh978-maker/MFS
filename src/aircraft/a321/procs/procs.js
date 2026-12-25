@@ -27,7 +27,7 @@ export const PHASES = [
   ] },
   { id: 'PREFLIGHT', name: 'Chuẩn bị buồng lái', steps: [
     ['oxy', 'CREW SUPPLY ON (tắt đèn OFF trắng)', 'Mặt nạ của tổ bay phải có áp suất trước chuyến bay. Nếp chung trên trần: đèn trắng nào còn sáng là còn việc.', ['crewOxy'], sw(['crewOxy'], 'ON'), S(['crewOxy'], 'ON')],
-    ['pumps', 'Sáu nút dầu: L TK, CTR TK, R TK', 'A321 không có bơm ở bình giữa. Hai nút CTR TK XFR mở van để dầu giữa chảy sang bình cánh.', PUMPS, sw(PUMPS, 'ON'), S(PUMPS, 'ON')],
+    ['pumps', 'Sáu nút dầu: L TK, CTR TK, R TK', 'Máy này không có bơm ở bình giữa. Hai nút CTR TK XFR mở van để dầu giữa chảy sang bình cánh.', PUMPS, sw(PUMPS, 'ON'), S(PUMPS, 'ON')],
     ['fire', 'ENG 1 và ENG 2 FIRE: giữ nút TEST', 'Chuông liên tục, cần FIRE đỏ, SQUIB và DISCH sáng ở cả hai bình.', ['fireTest1', 'fireTest2'], g => g.flag.fire1 && g.flag.fire2, d => { d.act('fireTest1'); d.act('fireTest2'); }],
     ['signs', 'NO SMOKING ở AUTO, EMER EXIT LT ở ARM', 'Mất điện là lối thoát tự sáng. SEAT BELTS để sau khi nạp dầu xong.', ['noSmoking', 'emerExitLt'], g => g.sw.noSmoking !== 'OFF' && g.sw.emerExitLt === 'ARM', d => { d.set('noSmoking', 'AUTO'); d.set('emerExitLt', 'ARM'); }],
     ['strobe', 'STROBE ở AUTO', 'Nháy khi rời đất. Bật ON khi vào đường băng.', ['strobe'], g => g.sw.strobe !== 'OFF', S(['strobe'], 'AUTO')],
@@ -81,7 +81,7 @@ export const PHASES = [
     ['lts', 'STROBE ON, LAND ON, NOSE ở T.O', 'Để máy bay khác và chim thấy mình.', ['strobe', ...LAND, 'noseLt'], g => g.sw.strobe === 'ON' && all(g, LAND, 'ON') && g.sw.noseLt === 'TO', d => { d.set('strobe', 'ON'); S(LAND, 'ON')(d); d.set('noseLt', 'TO'); }],
     ['tkof', 'Chờ lệnh cất cánh', 'Line up and wait nghĩa là vào tim đường băng rồi đứng chờ.', [], g => sec(g, 'TKOF')],
     ['thr', 'Đẩy ga 50 % N1, ổn định, rồi tới nấc FLX/MCT', 'Hai máy lên đều rồi mới đẩy tiếp. FMA phải hiện MAN FLX, SRS, NAV. Cần ga không tự chạy, tay phải đưa.', ['thr1', 'thr2'], g => g.af.srs && g.f.ias > 40 || !g.env.onGround],
-    ['vr', 'ROTATE: kéo êm, 3 độ mỗi giây tới khoảng 10 độ', 'A321 chạm đuôi ở 9,7 độ khi bánh còn trên đường băng. Rời đất rồi theo SRS, khoảng 15 độ.', [], g => !g.env.onGround && g.env.raFt > 35],
+    ['vr', 'ROTATE: kéo êm, 3 độ mỗi giây tới khoảng 10 độ', 'Máy này chạm đuôi ở 9,7 độ khi bánh còn trên đường băng. Rời đất rồi theo SRS, khoảng 15 độ.', [], g => !g.env.onGround && g.env.raFt > 35],
     ['gear', 'Leo dương: càng UP', 'Nhìn kim tốc độ lên và độ cao radio tăng, rồi mới thu.', ['gearLever'], sw(['gearLever'], 'UP'), S(['gearLever'], 'UP')],
   ] },
   { id: 'CLIMB', name: 'Leo ban đầu', steps: [
@@ -107,12 +107,13 @@ export const PHASES = [
     ['q', g => `Dưới 11.000 ft: nhấn núm BARO, QNH ${aQ(g)}`, 'Rời STD, về QNH sân đến, cả ISIS. Quên bước này là sai độ cao so với núi.', BARO, g => qnhOk(aQ)(g), (d, g) => { if (ft(g) < 11200) setQnh(aQ)(d, g); }],
     ['l10', 'Dưới 10.000 ft: LAND ON, SEAT BELTS ON', 'Khu vực đông máy bay và chim. Cabin bắt đầu dọn.', [...LAND, 'seatBelts'], g => all(g, LAND, 'ON') && g.sw.seatBelts === 'ON', (d, g) => { if (ft(g) < 10000) { S(LAND, 'ON')(d); d.set('seatBelts', 'ON'); } }],
     ['ls', 'Nhấn LS hai bên', 'Hiện thang LOC và G/S trên PFD. Kiểm tần số 110.90 và chữ nhận diện ở góc dưới.', ['lsL', 'lsR'], g => g.efis.side.every(s => s.ls), (d, g) => g.efis.side.forEach((s, i) => { if (!s.ls) d.act('ls' + 'LR'[i]); })],
+    ['react', 'Đã thu flaps, bay bằng 6.100: PERF, ACTIVATE APPR, CONFIRM', 'Sau khi bay lại, máy tính ở pha GO AROUND và giữ green dot. Phải tự bật lại pha tiếp cận thì tốc độ mới giảm theo flaps.', seq('PERF', 'L6', 'L6'), g => !g.flag.ga || g.fmc.ph === 'APPROACH', null, g => g.flag.ga],
     ['ils', 'Được phép ILS: nhấn APPR, rồi AP2', 'FMA cột ba, bốn hiện LOC và G/S xanh dương là đang chờ bắt. Có APPR mới nối được hai tự lái.', ['fcuAppr', 'fcuAp2'], g => sec(g, 'ILS') && (g.af.armV.has('G/S') || ['G/S*', 'G/S', 'LAND'].includes(g.af.ver)), (d, g) => { if (sec(g, 'ILS')) { if (!g.af.armV.has('G/S') && !/G\/S|LAND/.test(g.af.ver)) d.act('fcuAppr'); if (g.af.engaged && !g.af.ap[1]) d.act('fcuAp2'); } }],
   ], check: 'approach' },
   { id: 'APPROACH', name: 'Tiếp cận', steps: [
     ['act', 'Pha APPR đã bật', 'Qua điểm DECEL máy tính tự vào pha tiếp cận và giảm về green dot. Đang bay HDG thì phải tự ACTIVATE ở trang PERF.', [], g => ['APPROACH', 'GO AROUND'].includes(g.fmc.ph)],
     ['f1', 'FLAPS 1, rồi 2', 'Thả theo vạch VFE NEXT hổ phách trên thang tốc độ. Mỗi nấc máy tính tự hạ đích xuống S rồi F.', ['flapLever'], g => ['2', '3', 'FULL'].includes(g.sw.flapLever)],
-    ['gs', 'FMA: LOC rồi G/S', 'Từ đây xuống 3 độ tới đầu đường băng. Khi G/S xanh lá thì đặt độ cao bay lại 9.000.', ['fcuAlt'], g => ['G/S', 'G/S*', 'LAND', 'FLARE'].includes(g.af.ver) || !g.af.engaged && g.env.raFt < 2500],
+    ['gs', 'FMA: LOC rồi G/S', 'Từ đây xuống 3 độ tới đầu đường băng. Khi G/S xanh lá thì xoay FCU về độ cao bay lại 6.100 (vòng ngoài của núm ở nấc 100).', ['fcuAlt', 'fcuAltStep'], g => ['G/S', 'G/S*', 'LAND', 'FLARE'].includes(g.af.ver) || !g.af.engaged && g.env.raFt < 2500],
     ['gear', 'Càng DOWN', 'Ba tam giác xanh. Khoảng 2.000 ft trên sân.', ['gearLever'], g => g.sw.gearLever === 'DN' && g.ac.surf.gearDown],
     ['spl', 'GND SPLRS ARMED, NOSE ở T.O, RWY TURN ON', 'Không arm thì phải có đảo chiều tấm cản mới bung.', ['gndSplrs', 'noseLt', 'rwyTurn'], g => g.sw.gndSplrs === 'ARM' && g.sw.noseLt !== 'OFF', d => { d.set('gndSplrs', 'ARM'); d.set('noseLt', 'TO'); d.set('rwyTurn', 'ON'); }],
     ['full', 'FLAPS 3, rồi FULL', 'Ổn định ở 1.000 ft: đúng VAPP, càng, flaps, ga không ở idle. Không ổn định thì TOGA, bay lại.', ['flapLever'], g => g.ac.surf.real === 'FULL' || g.sw.gpwsLdg3 === 'ON' && g.ac.surf.real === '3'],

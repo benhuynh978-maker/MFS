@@ -6,7 +6,7 @@ export class Aircraft {
     this.sw = {}; for (const [k, c] of Object.entries(CONTROLS)) if (c.def !== undefined) this.sw[k] = c.def; Object.assign(this.sw, sw); this.fail = new Set();
     this.elec = new Electrical(); this.hyd = new Hydraulics(); this.fuel = new Fuel(); this.apu = new Apu(); this.engines = [new Engine(0), new Engine(1)]; this.air = new Air(); this.adirs = [1, 2, 3].map(n => new Adiru(n)); this.fcc = new Fcc(); this.surf = new Surfaces(); this.ice = new Ice(); this.fire = new Fire(); this.cab = new Cabin(); this.warn = new Fwc();
     // Bốn cặp cửa khách, hai cửa hàng, cửa khoang điện tử. slide: đã gài cầu trượt
-    this.doors = { '1L': true, '1R': true, '2L': false, '2R': false, '3L': false, '3R': false, '4L': false, '4R': true, 'FWD CARGO': true, 'AFT CARGO': true, AVIONICS: false }; this.slide = false; this.cargoMove = false;
+    this.doors = { '1L': true, '1R': false, '2L': false, '2R': false, '3L': false, '3R': false, '4L': false, '4R': true, 'FWD CARGO': true, 'AFT CARGO': true, AVIONICS: false }; this.slide = false; this.cargoMove = false;
     // Số máy tính bay đưa sang, tự động ga đưa lệnh lực
     this.fm = { flex: null, destElev: null, posInit: false, cabReady: false, ldgConf: 'FULL' }; this.athr = { on: false, n1: null, lock: null, floor: false }; this.apOn = false; this.alpha = 2; this.alphaProt = false; this.massKg = 68000; this.decel = this.dragDecel = 0; this.nwPin = false; this.faults = new Map(); this.notes = []; this.time = 0; this.spring = {}; this.winOpen = 0;
   }

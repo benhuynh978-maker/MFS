@@ -21,14 +21,17 @@ export class Rain {
   update(cam, dt, mm, wind, light, vRel) { const k = cl(mm / 7, 0, 1); this.o.visible = k > .02; if (!this.o.visible) { this.pc = null; return; } const v = V(wind[1] || 0, -9, -(wind[0] || 0)); if (this.pc) this.u.uO.value.add(v.clone().multiplyScalar(dt)).sub(V(cam.x - this.pc.x, cam.h - this.pc.h, -(cam.y - this.pc.y))); this.pc = { ...cam }; const o = this.u.uO.value; o.set(o.x % 44, o.y % 30, o.z % 44); const s = v.sub(vRel); if (s.length() > 70) s.setLength(70); this.u.uV.value.copy(s); this.u.uK.value = .25 + .75 * k; this.u.uC.value.setScalar(light); }
 }
 // Nước trên kính: giọt khúc xạ khung hình trước (ảnh lộn ngược), dòng chảy theo gió, cần gạt quét sạch rồi giọt bám lại dần
-const MID = .80, AMP = .76;
+// Bộ cần gạt mặc định: giữa góc quét, nửa góc, trục (dọc mép dưới từ góc ngoài, lên cao so với mép), bán kính trong và ngoài của vệt quét, tay gạt và lưỡi [dài, tâm]
+const WIPE = { mid: .80, amp: .76, u: .16, v: -.055, r: [.115, .625], arm: [[.20, .10], [.20, .29]], hub: .37, blade: [.50, .37], out: .016 };
+// Khung toạ độ một cần gạt: e chạy từ góc ngoài vào góc trong của mép dưới, u2 lên theo mặt kính, n ra ngoài
+export const wipeArm = ({ e, u2, n, pv }, K, dk, rb) => { const s = V(0, 0, 0).crossVectors(e, u2).dot(n) > 0 ? 1 : -1, b = new THREE.Group(); b.matrixAutoUpdate = false; b.matrix.makeBasis(e, u2, V(0, 0, 0).crossVectors(e, u2)).setPosition(pv.clone().addScaledVector(n, K.out)); const g = new THREE.Group(), z = .016 * s, [L, x] = K.blade; b.add(g); g.add(mesh(merge([box(K.arm[0][0], .017, .011, K.arm[0][1], 0, z), box(K.arm[1][0], .011, .008, K.arm[1][1], 0, z), box(.05, .020, .014, K.hub, 0, z * .8), box(L, .0065, .008, x, 0, z * .35)]), dk, false), mesh(box(L + .005, .0035, .013, x, 0, 0), rb, false)); g.rotation.z = K.mid - K.amp; return [b, g]; };
 export class Glass {
   constructor(ck, plane, A) {
-    const { WINDOWS, SEAT } = A, P = [], U = [], W = [], Q = [], n2 = WINDOWS.length / 2; this.wp = [];
+    const { WINDOWS, SEAT } = A, P = [], U = [], W = [], Q = [], n2 = WINDOWS.length / 2, K = this.K = A.WIPE || WIPE, F_ = v => v.toFixed(3); this.wp = []; this.pl = plane;
     WINDOWS.forEach((w, i) => {
       const j = i % n2, c = w.reduce((a, p) => a.clone().add(p), V(0, 0, 0)).divideScalar(w.length), n = w[1].clone().sub(w[0]).cross(w[2].clone().sub(w[0])).normalize(); if (n.dot(V(0, 1.25, .1).sub(c)) > 0) n.negate(); const q = w.map(p => p.clone().addScaledVector(n, .012));
       let uy = V(0, 1, 0).addScaledVector(n, -n.y).normalize(); if (j) uy = uy.multiplyScalar(.35).add(V(0, 0, 1).addScaledVector(n, -n.z).multiplyScalar(.94)).normalize(); const ux = uy.clone().cross(n);
-      const e = w[0].clone().sub(w[1]).normalize(), u2 = w[3].clone().sub(w[0]).addScaledVector(e, -w[3].clone().sub(w[0]).dot(e)).normalize(), pv = w[1].clone().lerp(w[0], .16).addScaledVector(u2, -.055); if (!j) this.wp[i < n2 ? 1 : 0] = { e, u2, n, pv };
+      const e = w[0].clone().sub(w[1]).normalize(), u2 = w[3].clone().sub(w[0]).addScaledVector(e, -w[3].clone().sub(w[0]).dot(e)).normalize(), pv = w[1].clone().lerp(w[0], K.u).addScaledVector(u2, K.v); if (!j) this.wp[i < n2 ? 1 : 0] = { e, u2, n, pv };
       for (const t of [[0, 1, 2], [0, 2, 3]]) for (const k of t) { const r = q[k].clone().sub(pv); P.push(...q[k].toArray()); U.push(q[k].dot(ux), q[k].dot(uy)); W.push(j ? 0 : i < n2 ? 2 : 1); Q.push(r.dot(e), r.dot(u2)); }
     });
     const T = v => ({ value: v }), V4 = () => new THREE.Vector4(0, 1, 999, 0); this.u = { tS: T(null), uPx: T(new THREE.Vector2(1, 1)), uT: T(0), uF: T(0), uR: T(0), uS: T(0), uWL: T(V4()), uWR: T(V4()), uHi: T(new THREE.Color()) };
@@ -38,7 +41,7 @@ vec3 h3(vec2 p){ vec3 q=vec3(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),d
 vec3 sc(vec2 p){ return texture2D(tS,clamp(p,vec2(.01),vec2(.99))).rgb; }
 void main(){
  // thời gian từ lần gạt gần nhất đi qua điểm này
- float tw=99.; if(vW>.5){ float L=length(vQ), th=atan(vQ.y,vQ.x), k=(${MID.toFixed(2)}-th)/${AMP.toFixed(2)}; if(L>.115&&L<.625&&abs(k)<1.){ vec4 w=vW<1.5?uWL:uWR; float s0=acos(k)/6.2831853; tw=min(fract(w.x-s0),fract(w.x-1.+s0))/w.y+w.z; tw=mix(tw,99.,smoothstep(.612,.625,L)+smoothstep(.127,.115,L)); } }
+ float tw=99.; if(vW>.5){ float L=length(vQ), th=atan(vQ.y,vQ.x), k=(${K.mid.toFixed(2)}-th)/${K.amp < 0 ? `(${K.amp.toFixed(2)})` : K.amp.toFixed(2)}; if(L>${F_(K.r[0])}&&L<${F_(K.r[1])}&&abs(k)<1.){ vec4 w=vW<1.5?uWL:uWR; float s0=acos(k)/6.2831853; tw=min(fract(w.x-s0),fract(w.x-1.+s0))/w.y+w.z; tw=mix(tw,99.,smoothstep(${F_(K.r[1] - .013)},${F_(K.r[1])},L)+smoothstep(${F_(K.r[0] + .012)},${F_(K.r[0])},L)); } }
  float pr=uR*(1.-exp(-tw*(.35+.5*uR))), film=uR*(1.-exp(-tw*1.2));
  vec2 fu=gl_FragCoord.xy*uPx; mat2 J=inverse(mat2(dFdx(vU),dFdy(vU))); vec4 acc=vec4(0.);
  { vec2 w=vec2(sin(vU.y*61.+uF*.7)+sin(vU.x*47.),sin(vU.x*53.)+sin(vU.y*39.-uF)); acc=vec4(sc(fu+w*.0028),film*mix(.34,.20,uS)); }
@@ -55,11 +58,15 @@ void main(){
     // Cửa sổ khách: mặt kính ngoài, dòng nước chạy về phía đuôi
     { const z0 = SEAT.z - .8, z1 = SEAT.z + .8, X = A.cabX, p = []; for (let i = 0; i < 4; i++) { const a = SEAT.y - .2 + i * .1, b = a + .1; p.push([X(a), a, z0], [X(b), b, z0], [X(b), b, z1], [X(a), a, z0], [X(b), b, z1], [X(a), a, z1]); } this.cab = mk(p.flat(), p.flatMap(a => [a[1] * 1.7, a[2] * 1.7]), p.map(() => 0), p.flatMap(() => [0, 0])); plane.cab.add(this.cab); }
     // Cần gạt thật: trục, tay gạt, lưỡi cao su
-    const dk = std('#1b1c1f', .42, .3), rb = std('#0b0b0c', .85); this.arm = this.wp.map(({ e, u2, n, pv }) => { const s = V(0, 0, 0).crossVectors(e, u2).dot(n) > 0 ? 1 : -1, b = new THREE.Group(); b.matrixAutoUpdate = false; b.matrix.makeBasis(e, u2, V(0, 0, 0).crossVectors(e, u2)).setPosition(pv.clone().addScaledVector(n, .016)); const g = new THREE.Group(); b.add(g); const z = .016 * s; g.add(mesh(merge([box(.20, .017, .011, .10, 0, z), box(.20, .011, .008, .29, 0, z), box(.05, .020, .014, .37, 0, z * .8), box(.50, .0065, .008, .37, 0, z * .35)]), dk, false), mesh(box(.505, .0035, .013, .37, 0, 0), rb, false)); ck.group.add(b); return g; }); this.arm.forEach(g => g.rotation.z = MID - AMP); this.wet = 0; this.w = [0, 0].map(() => ({ s: 0, v: 1, t: 999, z: 0 }));
+    const dk = std('#1b1c1f', .42, .3), rb = std('#0b0b0c', .85); this.arm = this.wp.map(w => { const [b, g] = wipeArm(w, K, dk, rb); ck.group.add(b); return g; }); this.wet = 0; this.w = [0, 0].map(() => ({ s: 0, v: 1, t: 999, z: 0 }));
   }
   update(dt, mm, ias, sel, pow, hi, gfx, k = 1) {
     const tg = cl(mm / 6, 0, 1), u = this.u; this.wet += (tg - this.wet) * Math.min(1, dt * k * (tg > this.wet ? .5 : .06 + cl(ias / 250, 0, 1.2) * .5)); u.uT.value = (u.uT.value + dt) % 4000; u.uR.value = this.wet; const S = u.uS.value = cl((ias - 45) / 90, 0, 1); u.uF.value += dt * (S < .35 ? -.35 : S * 9); if (Math.abs(u.uF.value) > 4000) u.uF.value = 0; this.o.visible = this.cab.visible = this.wet > .01; u.uHi.value.copy(hi); u.tS.value = gfx.bl[2].texture; u.uPx.value.set(1 / gfx.w, 1 / gfx.h);
-    this.w.forEach((w, i) => { const p = sel[i], v = !pow || !p || p === 'PARK' ? 0 : p === 'HIGH' ? 1.6 : p === 'LOW' ? 1.0 : .8; if (v) w.v = v; w.z += dt; if (w.s > 0 || (v && (p !== 'INT' || w.z > 6))) { if (w.s === 0) w.z = 0; w.t = 0; w.s += pow ? dt * w.v : 0; if (w.s >= 1) { w.s = v && p !== 'INT' ? w.s % 1 : 0; w.t = 0; } } else w.t = Math.min(999, w.t + dt); (i ? u.uWR : u.uWL).value.set(w.s, w.v, w.t, 0); this.arm[i].rotation.z = MID - AMP * Math.cos(w.s * 2 * Math.PI); }); this.on = this.w.some(w => w.s > 0);
+    this.wipe(dt, sel, pow);
+  }
+  // Riêng cần gạt: chạy cả khi nhìn từ ngoài nếu vỏ máy bay có cần gạt (plane.wip)
+  wipe(dt, sel, pow) { const { K, u } = this;
+    this.w.forEach((w, i) => { const p = sel[i], v = !pow || !p || p === 'PARK' ? 0 : p === 'HIGH' ? 1.6 : p === 'LOW' ? 1.0 : .8; if (v) w.v = v; w.z += dt; if (w.s > 0 || (v && (p !== 'INT' || w.z > 6))) { if (w.s === 0) w.z = 0; w.t = 0; w.s += pow ? dt * w.v : 0; if (w.s >= 1) { w.s = v && p !== 'INT' ? w.s % 1 : 0; w.t = 0; } } else w.t = Math.min(999, w.t + dt); (i ? u.uWR : u.uWL).value.set(w.s, w.v, w.t, 0); this.arm[i].rotation.z = K.mid - K.amp * Math.cos(w.s * 2 * Math.PI); if (this.pl.wip) this.pl.wip[i].rotation.z = this.arm[i].rotation.z; }); this.on = this.w.some(w => w.s > 0);
   }
 }
 export class Smoke {

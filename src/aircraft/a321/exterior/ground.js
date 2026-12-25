@@ -1,7 +1,19 @@
 // Quanh Hạc 220 khi đậu: chỗ đứng của xe và người (m từ gốc mô hình tới trước, sang phải), dấu hiệu hỏng hóc lúc đi kiểm tra.
-import * as THREE from 'three'; import { propMat, P, J } from '../../../world/props.js'; import { box, cyl, loft, V } from '../../../world/kit.js'; import { fusePt, NOSE, CARGO } from './form.js';
+import * as THREE from 'three'; import { propMat, P, J } from '../../../world/props.js'; import { box, cyl, loft, V } from '../../../world/kit.js'; import { fusePt, NOSE, CARGO, DOORS } from './form.js';
 const C = CARGO.map(c => NOSE - c.s);
-export const X = [['gpu', 17.6, 5.2, 195], ['belt', C[0], 6.6, -90], ['dolly', C[0], 12.0, 0], ['dolly', C[0] + 3.4, 12.0, 0], ['tractor', C[0] + 7.2, 12.0, 0], ['belt', C[1], 7.4, -90], ['dolly', C[1] - .2, 12.9, 0], ['fuel', -2.2, 14.2, 6], ['catering', -15.5, 6.8, -90], ['cone', 21.8, 0, 0], ['cone', -5.6, -19.2, 0], ['cone', -5.6, 19.2, 0], ['cone', -25.2, 0, 0]], MEN = [[15.0, 4.2, 230, 0], [C[0] + 1.8, 7.7, 215, 0], [C[1] - 1.8, 9.7, 40, 0], [18.6, -3.2, 180, 0]];
+export const X = [['gpu', 17.6, 5.2, 195], ['beltH', C[0] - .35, 5.85, -90], ['dolly', C[0], 11.2, 0], ['dolly', C[0] + 3.4, 11.2, 0], ['tractor', C[0] + 7.2, 11.2, 0], ['beltH', C[1] - .35, 5.85, -90], ['dolly', C[1] - .6, 11.2, 0], ['fuel', -2.2, 14.2, 6], ['cateringH', NOSE - DOORS[3].s, 6.12, -90], ['cone', 21.8, 0, 0], ['cone', -5.6, -19.2, 0], ['cone', -5.6, 19.2, 0], ['cone', -25.2, 0, 0]], MEN = [[15.0, 4.2, 230, 0], [C[0] + 1.8, 7.7, 215, 0], [C[1] - 1.8, 9.7, 40, 0], [18.6, -3.2, 180, 0]];
+// Đang phục vụ: hai cửa khoang hàng mở lên, cửa khách sau bên phải mở về trước, hiện theo trạng thái cửa của hệ thống; vòi dầu cắm dưới cánh, cáp điện cắm dưới mũi thì gỡ khi báo đóng cửa.
+// Khoang sau bị kẹt đệm (lỗi 'door') thì defects() vẽ cánh cửa hở, ở đây không vẽ nữa. Chỗ cắm dầu và điện ước theo ảnh, chưa đối chiếu
+export function service(g, plane, df) {
+  const d = DOORS[3], fl = -.41 / 2.02, up = d.h / 2.02, L = [], add = (l, k) => { const m = new THREE.Mesh(J(l), propMat()); m.castShadow = m.receiveShadow = true; m.userData.k = k; g.add(m); };
+  CARGO.slice(0, 2).forEach((c, i) => { if (i && df?.has('door')) return; const H = fusePt(c.s, (-1.52 + c.h / 2) / 2.02), q = hatch(c.s, c.h, c.w, .02, .02, i ? '#0d4438' : '#e4e2da'); q.translate(-H.x, -H.y, 0); q.rotateZ(1.75); q.translate(H.x, H.y, 0); add([hatch(c.s, c.h, c.w, .007, .007, '#0b0d0e'), q], i ? 'AFT CARGO' : 'FWD CARGO'); });
+  const cua = (s, o, k, col) => { const row = (t, e) => Array.from({ length: 5 }, (_, i) => { const a = fl + up * t; return fusePt(s - d.w / 2 + d.w * i / 4, a).add(V(Math.cos(a), Math.sin(a), 0).multiplyScalar(o - e)); }), T = Array.from({ length: 9 }, (_, i) => i / 8); return P(loft([...T.map(t => row(t, 0)), ...T.map(t => row(1 - t, k))], { closed: false, crease: .5 }), col, .45); };
+  add([cua(d.s, .007, .003, '#191614'), cua(d.s - d.w - .12, .2, .1, '#0d4438')], '4R');
+  const day = (p, r, col) => P(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(v => V(...v))), 40, r, 7).toNonIndexed(), col, .6), b = fusePt(2.6, -Math.PI / 2);
+  L.push(day([[4.53, -2.98, -15.1], [3.0, -3.29, -15.7], [1.2, -3.27, -17.1], [.25, -2.5, -17.9], [b.x, b.y + .03, b.z]], .035, '#17191b'));
+  plane.group.updateMatrixWorld(true); const R = new THREE.Raycaster(V(10, -3.2, .9).applyMatrix4(plane.group.matrixWorld), V(0, 1, 0).transformDirection(plane.group.matrixWorld), 0, 6), w = R.intersectObject(plane.group, true)[0]; if (w) { const y = -3.2 + w.distance; L.push(day([[10, y + .02, .9], [10.03, y - .5, .95], [10.5, -2.6, 1.3], [11.6, -3.1, 1.9], [13.1, -2.5, 2.2]], .045, '#1c1e20'), P(cyl(V(10, y - .16, .9), V(10, y + .02, .9), .075, .075, 12), '#b9bcbf', .3, 0, .8)); }
+  add(L, 'day');
+}
 // Cửa khoang hàng sau hở mép: tấm cong ôm thân
 const hatch = (s, h, w, o1, o2, col, pad = 0) => { const row = (t, k) => Array.from({ length: 9 }, (_, i) => { const q = s - w / 2 - pad + (w + pad * 2) * i / 8, a = (-1.52 + (h / 2 + pad) * (1 - 2 * t)) / 2.02; return fusePt(q, a).addScaledVector(V(Math.cos(a), Math.sin(a), 0), o1 + (o2 - o1) * t - k); }); return P(loft([...[0, 1, 2, 3, 4, 5, 6].map(j => row(j / 6, 0)), ...[0, 1, 2, 3, 4, 5, 6].map(j => row(1 - j / 6, .05))], { closed: false, crease: .5 }), col, .42); };
 export function defects(g, d, plane) {

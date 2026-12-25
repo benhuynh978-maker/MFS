@@ -100,6 +100,13 @@ Các ảnh dưới đây chỉ để nhìn và so, nằm trong `data/raw/a321` (
 | [Cockpit of Airbus A320-211 Air France (F-GFKH)](https://commons.wikimedia.org/wiki/File:Cockpit_of_Airbus_A320-211_Air_France_(F-GFKH).jpg) | Louis from Paris, France | CC BY-SA 2.0 |
 | [Cockpit of Kam Air Airbus A320](https://commons.wikimedia.org/wiki/File:Cockpit_of_Kam_Air_Airbus_A320.jpeg) | UR-SDV | GFDL |
 | [EZY nose close up](https://commons.wikimedia.org/wiki/File:EZY_nose_close_up.jpg) | PierreSelim | CC BY 3.0 |
+| [1549Overhead](https://commons.wikimedia.org/wiki/File:1549Overhead.jpg) | Sadorsch | CC0 |
+| [Airbus A319 Overhead Panel (14759350062)](https://commons.wikimedia.org/wiki/File:Airbus_A319_Overhead_Panel_(14759350062).jpg) | Linus Follert | CC BY-SA 2.0 |
+| [Overhead panel of A320 aircraft at parking stand](https://commons.wikimedia.org/wiki/File:Overhead_panel_of_A320_aircraft_at_parking_stand.jpg) | Olivier Cleynen | CC BY-SA 3.0 |
+| [Overhead panel of an Airbus A320 during cruise](https://commons.wikimedia.org/wiki/File:Overhead_panel_of_an_Airbus_A320_during_cruise.jpg) | Olivier Cleynen | CC BY-SA 3.0 |
+| [Cockpit of Virgin America Airbus A319-112 N529VA](https://commons.wikimedia.org/wiki/File:Cockpit_of_Virgin_America_Airbus_A319-112_N529VA_SNA_1.jpg) | Mathieu Marquer | CC BY-SA 2.0 |
+| [Airbus 319 cockpit 2 rr](https://commons.wikimedia.org/wiki/File:Airbus_319_cockpit_2_rr.jpg) | Ralf Roletschek | GFDL 1.2 |
+| [9H-AVK Airbus A319-115(CJ)](https://commons.wikimedia.org/wiki/File:9H-AVK_Airbus_A319-115(CJ)_(11423400424).jpg) | Robert Frola | GFDL |
 | [Final runway 02, Night Procedures (5668883239)](https://commons.wikimedia.org/wiki/File:Final_runway_02,_Night_Procedures_(5668883239).jpg) | Curimedia | CC BY 2.0 |
 | [Flight Controls Check (6544305263)](https://commons.wikimedia.org/wiki/File:Flight_Controls_Check_(6544305263).jpg) | Joao Carlos Medau from Campinas, Brazil | CC BY 2.0 |
 | [Flight Deck (5669063517)](https://commons.wikimedia.org/wiki/File:Flight_Deck_(5669063517).jpg) | Curimedia | CC BY 2.0 |

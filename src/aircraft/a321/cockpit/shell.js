@@ -6,6 +6,8 @@ export const AT = [0, -.04, -18.37], Z0 = NOSE + AT[2];
 // Ba ô kính bên phải đo từ cùng bản vẽ, thứ tự: dưới trong, dưới ngoài, trên ngoài, trên trong
 export const WR = [[V(.03, .985, -.874), V(.87, 1.025, -.43), V(.75, 1.46, -.04), V(.03, 1.43, -.42)], [V(.93, 1.02, -.39), V(1.33, .925, .35), V(.99, 1.48, .35), V(.80, 1.47, -.01)], [V(1.40, .925, .42), V(1.55, .97, .92), V(1.25, 1.37, .92), V(1.06, 1.48, .42)]];
 export const WINDOWS = [...WR, ...WR.map(mx)];
+// Cần gạt nước: trục cách mép trong chừng một phần tư bề ngang, lúc nghỉ nằm dọc dưới mép kính và chìa ra ngoài, quét lên quá phương đứng một chút (vị trí theo ảnh thật, góc quét chưa đối chiếu)
+export const WIPE = { mid: 2.27, amp: -.87, u: .74, v: -.045, r: [.150, .640], arm: [[.24, .12], [.18, .32]], hub: .395, blade: [.49, .395], out: .010 };
 // Nửa bề ngang lòng khoang ở cao y, dọc z, lùi vào o
 export const sk = (y, z, o = .05) => { const s = Z0 + z, h = y + AT[1], t = F.pT(s), b = F.pB(s), c = F.mid(s, t, b), k = (h - c) / (h > c ? t - c : c - b); return F.pW(s) * Math.sqrt(Math.max(0, 1 - k * k)) - o; };
 // Mốc bảng: đỉnh bảng chính, dải dưới kính chắn, bảng trần, mặt bệ giữa

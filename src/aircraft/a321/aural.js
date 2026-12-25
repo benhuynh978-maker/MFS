@@ -10,6 +10,8 @@ export function aural(a, { V, on, run }) {
   if (W.stall) { tick('tCri', .058, () => a.hit({ n: 'white', f: 4300, Q: 9, d: .026, v: .34, to: a.warn })); tick('tStl', 1.45, () => a.call('stall')); }
   // Độ cao: ba nốt đều kéo dài tới khi máy bay về lại độ cao đã đặt hoặc nhấn MASTER WARN
   if (sim.efis.cChord && !W.crc) tick('tAlt', .95, () => a.alt());
+  // Bơm chuyển PTU: tiếng sủa đều dưới sàn giữa thân, khoang khách nghe rõ, buồng lái chỉ thoáng, ngoài trời nghe khi đứng gần
+  if (sim.ac.hyd.ptu && run && app.warpK < 3) { const m = app.view.mode, c = app.cam, f = sim.f, v = m === 'win' ? .30 : m === 'ck' ? .05 : .55 * Math.min(1, 18 / Math.max(18, Math.hypot(c.x - f.x, c.y - f.y, c.h - f.h))); if (t >= (a.tPtu || 0)) { a.tPtu = t + .78; const to = m === 'win' || m === 'ck' ? a.cab : a.shellG; a.hit({ f: 168, f2: 96, d: .26, v, a: .03, w: 'sawtooth', to }); a.hit({ n: 'pink', f: 420, f2: 240, Q: 2.2, d: .24, v: v * 1.3, a: .03, to }); a.hit({ f: 340, f2: 200, d: .16, v: v * .3, a: .02, w: 'triangle', to }); } }
   // Núm loa trên bảng phi công chỉnh tiếng vô tuyến; cửa sổ trượt mở thì nghe gió ngoài
   a.set(a.radio.gain, S.radio / 100 * (.12 + .88 * Math.min(1, sim.ac.sw.spkL / .7)), .1); if (on && sim.ac.winOpen) V(a.acG.gain, .10 + sim.f.ias / 900, .3);
   if (pv.sc !== undefined && W.sc > pv.sc && on) chime(a); pv.sc = W.sc; const hs = !on && !run; if (hs) V(a.hornG.gain, 0, .02);

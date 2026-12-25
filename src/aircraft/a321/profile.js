@@ -13,7 +13,7 @@ export const P = {
   start(ac, kg, fast) { ac.fuel.load(kg); if (fast) ac.adirs.forEach(a => a.alignTime = 60); },
   // Câu hỏi trạng thái
   q: {
-    park: ac => ac.sw.parkBrk === 'ON', beacon: ac => ac.sw.beacon === 'ON', gearUp: ac => ac.sw.gearLever === 'UP', ias: v => v < 30 ? '--' : Math.round(v), onLoc: g => ['LOC', 'LOC*'].includes(g.af.lat), flapText: ac => ac.surf.real, trim: ac => ac.sw.pitchTrim,
+    park: ac => ac.sw.parkBrk === 'ON', beacon: ac => ac.sw.beacon === 'ON', gearUp: ac => ac.sw.gearLever === 'UP', ias: v => v < 30 ? '--' : Math.round(v), onLoc: g => ['LOC', 'LOC*'].includes(g.af.lat), flapText: ac => ac.surf.real, trim: ac => ac.sw.pitchTrim, clack: false,
     epumps: ac => [!!ac.hyd.bRun, !!ac.hyd.yRun], signs: ac => [ac.cab.smoke, ac.cab.belts], wipers: ac => [ac.sw.wiperL, ac.sw.wiperR].map(v => ({ SLOW: 'LOW', FAST: 'HIGH' })[v] || 'PARK'), wiperPow: ac => ac.elec.dc[0],
     lights(ac) { const c = ac.cab; return { nav: c.nav, strobe: c.strobe, beacon: c.beacon, ldg: c.landOn || [false, false], turn: [c.turn, c.turn], taxi: c.nose === 'TAXI' || c.nose === 'TO', to: c.nose === 'TO', logo: c.logo, wing: c.wing, well: false }; },
   },

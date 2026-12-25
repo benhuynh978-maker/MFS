@@ -1,7 +1,9 @@
 // Quanh Hạc 220 khi đậu: chỗ đứng của xe và người (m từ gốc mô hình tới trước, sang phải), dấu hiệu hỏng hóc lúc đi kiểm tra.
 import * as THREE from 'three'; import { propMat, P, J } from '../../../world/props.js'; import { box, cyl, loft, V } from '../../../world/kit.js'; import { fusePt, NOSE, CARGO, DOORS } from './form.js';
 const C = CARGO.map(c => NOSE - c.s);
-export const X = [['gpu', 17.6, 5.2, 195], ['beltH', C[0] - .35, 5.85, -90], ['dolly', C[0], 11.2, 0], ['dolly', C[0] + 3.4, 11.2, 0], ['tractor', C[0] + 7.2, 11.2, 0], ['beltH', C[1] - .35, 5.85, -90], ['dolly', C[1] - .6, 11.2, 0], ['fuel', -2.2, 14.2, 6], ['cateringH', NOSE - DOORS[3].s, 6.12, -90], ['cone', 21.8, 0, 0], ['cone', -5.6, -19.2, 0], ['cone', -5.6, 19.2, 0], ['cone', -25.2, 0, 0]], MEN = [[15.0, 4.2, 230, 0], [C[0] + 1.8, 7.7, 215, 0], [C[1] - 1.8, 9.7, 40, 0], [18.6, -3.2, 180, 0]];
+// Bánh mũi máy này nằm xa gốc mô hình hơn chỗ đứng chuẩn của bãi 1,35 m nên cả máy bay đậu lùi lại từng ấy; xe và người lùi theo
+const LUI = 15.55 - 14.2, lui = ([k, f, ...q]) => [k, f - LUI, ...q];
+export const X = [['gpu', 17.6, 5.2, 195], ['beltH', C[0] - .35, 5.85, -90], ['dolly', C[0], 11.2, 0], ['dolly', C[0] + 3.4, 11.2, 0], ['tractor', C[0] + 7.2, 11.2, 0], ['beltH', C[1] - .35, 5.85, -90], ['dolly', C[1] - .6, 11.2, 0], ['fuel', -2.2, 14.2, 6], ['cateringH', NOSE - DOORS[3].s, 6.12, -90], ['cone', 21.8, 0, 0], ['cone', -5.6, -19.2, 0], ['cone', -5.6, 19.2, 0], ['cone', -25.2, 0, 0]].map(lui), MEN = [[15.0, 4.2, 230, 0], [C[0] + 1.8, 7.7, 215, 0], [C[1] - 1.8, 9.7, 40, 0], [18.6, -3.2, 180, 0]].map(([f, ...q]) => [f - LUI, ...q]);
 // Đang phục vụ: hai cửa khoang hàng mở lên, cửa khách sau bên phải mở về trước, hiện theo trạng thái cửa của hệ thống; vòi dầu cắm dưới cánh, cáp điện cắm dưới mũi thì gỡ khi báo đóng cửa.
 // Khoang sau bị kẹt đệm (lỗi 'door') thì defects() vẽ cánh cửa hở, ở đây không vẽ nữa. Chỗ cắm dầu và điện ước theo ảnh, chưa đối chiếu
 export function service(g, plane, df) {

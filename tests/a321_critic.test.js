@@ -61,3 +61,12 @@ test('hạ cánh bằng phím S, người bấm trễ 0,35 giây: không bồng 
   while (!s.env.onGround && t < 25) { const v = s.env.vsFpm, r = s.env.raFt; q.push(v < -120 - r * 12 && s.f.pitch < 7.5 ? 1 : 0); if (q.length > .35 * 30) P = q.shift(); hands.fly(I, 1 / 30, { ax: () => 0, g: null, P, R: 0, Y: 0, an: false, sn: 1, br: false, th: 0, shift: false, rev: false }); if (r < 20) S(s.ac, { thr1: 0, thr2: 0 }); s.tick(); s.tick(); t += 1 / 30; lo = Math.min(lo, s.env.raFt); len = Math.max(len, s.env.raFt - lo); }
   ok(len < 10, 'bồng ' + len.toFixed(1)); ok(t < 12, 'lơ lửng ' + t.toFixed(1));
 });
+test('bơm PTU chạy thì nghe tiếng sủa đều, dừng thì im; bánh trim không kêu lách cách', async () => {
+  globalThis.localStorage ??= { getItem: () => null, setItem() {} }; const { aural } = await import('../src/aircraft/a321/aural.js'), s = base(); let n = 0; const G = { gain: {} }, a = { app: { sim: s, warpK: 1, view: { mode: 'win' }, cam: { x: 0, y: 0, h: 0 } }, pv: {}, c: { currentTime: 0 }, hit: o => { if (o.w === 'sawtooth') n++; }, set() {}, call() {}, alt() {}, radio: G, acG: G, hornG: G, cab: 1, shellG: 1, warn: 1 };
+  const chay = giay => { n = 0; for (let t = 0; t < giay; t += .05) { a.c.currentTime += .05; aural(a, { V() {}, on: 1, run: true }); } return n; }; s.ac.hyd.ptu = false; eq(chay(4), 0); s.ac.hyd.ptu = true; const k = chay(4); ok(k >= 4 && k <= 7, 'số tiếng ' + k); eq(P.q.clack, false);
+});
+test('xe phục vụ đứng đúng cửa: bệ suất ăn, băng chuyền so với cửa trên thân', () => {
+  const src = f => readFileSync(new URL('../src/aircraft/a321/exterior/' + f, import.meta.url), 'utf8'), F = src('form.js'), G = src('ground.js'), so = (t, r) => new Function('return ' + t.match(r)[1])(), NOSE = so(F, /NOSE = ([\d.]+)/), DOORS = so(F, /DOORS = (\[.*?\]),/), CARGO = so(F, /CARGO = (\[.*?\]),/), C = CARGO.map(c => NOSE - c.s);
+  const LUI = so(G, /const LUI = ([^,]+),/), X = new Function('C', 'NOSE', 'DOORS', 'lui', 'return ' + G.match(/X = (\[\[.*?\]\])\.map\(lui\)/)[1])(C, NOSE, DOORS, 0), cho = k => X.filter(v => v[0] === k).map(v => v[1]);
+  ok(Math.abs(LUI - (P.geom.nose - 14.2)) < 1e-9); ok(Math.abs(cho('cateringH')[0] - (NOSE - DOORS[3].s)) < .05); cho('beltH').forEach((f, i) => ok(Math.abs(f + .35 - C[i]) < .05)); // 14,2 m: chỗ đứng chuẩn của bãi; 0,35 m: băng nằm lệch trên xe
+});

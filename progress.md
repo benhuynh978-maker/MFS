@@ -62,3 +62,12 @@ Cột "bình thường": CPU chạy đủ tốc độ. Mức Cao, 25L, trừ khi
 
 ## Có thể xoá
 `data/work` (3,9 GB) và `data/raw` (700 MB) chỉ để dựng lại dữ liệu thế giới. Chơi thì không cần.
+
+## Máy bay thứ hai (PROMPT_A321.md)
+- [x] Bước 1: `systems_a321.md` (351 mục), `ke_hoach_a321.md`, nguồn trong `sources.md`, `tools/a321_ratio.mjs` tính tỉ lệ. **Đang chờ duyệt**, chưa sửa code game. Mốc trước khi sửa: thẻ git `truoc-a321`
+- [ ] Bước 2: ghi chuẩn máy cũ, tách code, màn hình chọn máy bay
+- [ ] Bước 3: hệ thống và kiểm thử
+- [ ] Bước 4: luật điều khiển, khí động, tự lái
+- [ ] Bước 5: buồng lái, màn hình, MCDU, ngoại hình
+- [ ] Bước 6: checklist, huấn luyện, chấm điểm
+- [ ] Kiểm tra cuối: bấm từng nút, ba chuyến, hai vòng phi công chê, báo cáo tỉ lệ

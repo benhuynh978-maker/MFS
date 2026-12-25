@@ -15,6 +15,29 @@ Quy ước: "đã đọc" là đã mở và trích số liệu. "Qua tóm tắt 
 
 Không dùng b737.org.uk vì trang này dùng chứng chỉ tự ký, công cụ đọc web từ chối.
 
+## Máy bay thứ hai (A321-200)
+Ký hiệu dưới đây dùng trong `systems_a321.md`, khác với ký hiệu của máy cũ ở trên. Bản tải về nằm trong `data/raw/a321/`, không đưa lên git.
+
+| Ký hiệu | Nguồn | Dùng cho | Tình trạng |
+|---|---|---|---|
+| T | EASA TCDS EASA.A.064 bản 63 (24/11/2026), https://www.easa.europa.eu/en/downloads/16507/en | Khối lượng, tốc độ, cánh tà, dung tích dầu, trần bay | Đã đọc phần A321 |
+| TE | EASA TCDS E.003 bản 06 (9/1/2023), https://www.easa.europa.eu/en/downloads/7797/en | Lực đẩy, EGT, N1, N2, dầu nhờn của CFM56-5B3/P | Đã đọc |
+| M | FAA MMEL A-320 bản 31, bản nháp, https://www.faa.gov/aircraft/draft_docs/mmel/MMEL_A-320_Rev_31_Draft.pdf | Thiết bị nào có trên A321 | Đã tra từng mục |
+| C | Airbus A321 Aircraft Characteristics (3/2022), https://aviation.hawaii.gov/wp-content/uploads/2025/06/Airbus-techdata-AC_A321_0322-2.pdf | Kích thước, cửa, quay đầu, dịch vụ mặt đất | Đã đọc phần cần |
+| S | Airbus Safety First, các bài: [bơm dầu để OFF](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/fuel-pumps-left-in-off-position.pdf), [tràn dầu](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/avoiding-fuel-spills-on-a320-family-aircraft.pdf), [xoay mũi](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/a-focus-on-the-takeoff-rotation.pdf), [flare](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/a-focus-on-the-landing-flare.pdf), [chạm đuôi khi bay lại](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/preventing-tailstrike-during-go-around-near-the-ground.pdf), [tốc độ cất cánh](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/control-your-speed-at-take-off.pdf), [lấy độ cao](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/control-your-speed-during-climb.pdf), [tiếp cận](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/control-your-speed-during-descent-approach-and-landing.pdf), [đảo chiều](https://mms-safetyfirst.s3.eu-west-3.amazonaws.com/pdf/safety+first/thrust-reverser-selection-means-full-stop.pdf) | Hệ dầu, tốc độ, chạm đuôi | Đã đọc |
+| A1 | AAIB AAR 1/2021, A321-211 G-POWN, https://assets.publishing.service.gov.uk/media/6087c670e90e076ab1e3492c/1-2021_Airbus_A321-211_G-POWN.pdf | Bình dầu, tự nổ máy của FADEC, ngưỡng rung | Đã đọc |
+| A2 | AAIB 7/2016, A321-231 G-EUXF, https://assets.publishing.service.gov.uk/media/5768084ced915d622c000052/Airbus_A321-231_G-EUXF_07-16.pdf | Chạm đuôi khi hạ cánh, VLS | Đã đọc |
+| A3 | AAIB 5/2001, A321 D-AIRE, https://assets.publishing.service.gov.uk/media/5422f33a40f0b613420003fb/dft_avsafety_pdf_501655.pdf | Góc chạm đuôi, logic hai sidestick | Đã đọc |
+| A4 | AAIB 12/2011, A321-211 G-NIKO, https://assets.publishing.service.gov.uk/media/5423010740f0b613420009dd/Airbus_A321-211__G-NIKO_12-11.pdf | V1, VR, V2, green dot ở hai khối lượng | Đã đọc |
+| A5 | AAIB 9/2017, A319-111 G-EZEW, https://assets.publishing.service.gov.uk/media/59afe4d540f0b6173e8d2d6f/Airbus_A319-111_G-EZEW_09-17.pdf | Logic cần flaps, khoá slats | Đã đọc. Số là của A319 |
+| N | NTSB AAR-10/03, https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1003.pdf | Góc tấn bảo vệ, flare, cảnh báo tốc độ | Đã đọc phần cần. A320 |
+| FA | FAA Special Conditions A320, https://www.faa.gov/sites/faa.gov/files/A320%20Final%20Special%20Condition.pdf | Giới hạn tải, nghiêng | Đã đọc. A320 |
+| E | EASA SIN 2008-10, https://ad.easa.europa.eu/blob/SIN%202008-10%20Airbus%20A318_A319_A320_A321%20Standard%20Operating%20Procedures.pdf/SIB_2008-10_1 | Ground spoiler, phanh tự động, cần ga khi hạ cánh | Đã đọc |
+| B | Tài liệu FlyByWire, https://docs.flybywiresim.com | Tác dụng từng nút, màn hình, FMA, MCDU, quy trình | Đã đọc. Thứ cấp, viết cho A320neo mô phỏng. Kho không ghi giấy phép nên chỉ lấy dữ kiện, không chép câu chữ hay hình |
+| K, U | Kiến thức chung, ước lượng | Mục 24 của `systems_a321.md` | **Chưa đối chiếu** |
+
+Không dùng: các bản FCOM, FCTM, AMM đăng lậu, kể cả khi hiện trong kết quả tìm kiếm. Chưa lấy được: báo cáo của ATSB (máy chủ không trả lời) và BEA về A321.
+
 ## Sân bay và đường bay
 Bản dùng: AIP Việt Nam, AIRAC 18/4/2024, đọc tại https://aim.vatm.vn/ (thư mục AIPVietNam/AIP/2024-04-18-AIRAC). Sân bay có thể đã đổi sau ngày đó.
 

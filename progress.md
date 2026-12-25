@@ -61,13 +61,34 @@ Cột "bình thường": CPU chạy đủ tốc độ. Mức Cao, 25L, trừ khi
 - Vào game lần đầu lâu nhất ở khâu biên dịch shader (khoảng 23 giây khi CPU tự hãm). Đã thử biên dịch trước, chỉ lợi khoảng 10% nên bỏ.
 
 ## Có thể xoá
-`data/work` (3,9 GB) và `data/raw` (700 MB) chỉ để dựng lại dữ liệu thế giới. Chơi thì không cần.
+`data/work` (3,9 GB) và `data/raw` (700 MB) chỉ để dựng lại dữ liệu thế giới. Chơi thì không cần. Riêng `data/raw/a321` giữ lại tới khi xong máy bay thứ hai.
 
 ## Máy bay thứ hai (PROMPT_A321.md)
-- [x] Bước 1: `systems_a321.md` (351 mục), `ke_hoach_a321.md`, nguồn trong `sources.md`, `tools/a321_ratio.mjs` tính tỉ lệ. **Đang chờ duyệt**, chưa sửa code game. Mốc trước khi sửa: thẻ git `truoc-a321`
+**Hiện trạng 25/12/2026: dừng sau bước 1, chờ duyệt. Chưa sửa dòng code nào của game.** 82 kiểm thử cũ qua hết.
+
+- [x] Bước 1: `systems_a321.md` (351 mục; đích đợt 1: 301 đủ, 31 giản lược, 19 chưa làm; hiện tất cả là chưa làm), `ke_hoach_a321.md`, nguồn trong `sources.md`, `tools/a321_ratio.mjs` tính tỉ lệ (`--ghi` để ghi vào đặc tả)
 - [ ] Bước 2: ghi chuẩn máy cũ, tách code, màn hình chọn máy bay
-- [ ] Bước 3: hệ thống và kiểm thử
+- [ ] Bước 3: hệ thống và kiểm thử, gồm thao tác sai
 - [ ] Bước 4: luật điều khiển, khí động, tự lái
 - [ ] Bước 5: buồng lái, màn hình, MCDU, ngoại hình
 - [ ] Bước 6: checklist, huấn luyện, chấm điểm
 - [ ] Kiểm tra cuối: bấm từng nút, ba chuyến, hai vòng phi công chê, báo cáo tỉ lệ
+
+### Năm điểm đã hỏi, chưa có câu trả lời
+1. Biến thể A321-211, CFM56-5B3/P, cất cánh tối đa 93,5 tấn, đầu cánh kiểu hàng rào, không bình phụ.
+2. Tên trong game: đề xuất "Hạc 220".
+3. Chuyển tệp máy cũ sang `src/aircraft/ng/`, chỉ sửa đường dẫn import.
+4. Danh sách chưa làm và giản lược của đợt 1.
+5. Dùng tài liệu FlyByWire làm nguồn thứ cấp, chỉ lấy dữ kiện.
+
+### Git
+- Nhánh `a321` ở máy, chưa đẩy lên GitHub. `main` vẫn ở `d2d45ee`, thẻ `truoc-a321` cũng ở đó.
+- `PROMPT_A321.md` được loại khỏi git qua `.git/info/exclude`.
+- Commit dùng email ẩn danh dạng noreply của GitHub, không dùng email thật.
+
+### Mở session mới
+1. Đọc `PROMPT_A321.md`, tệp này, `ke_hoach_a321.md`, `systems_a321.md`, rồi `DESIGN.md` trước khi làm giao diện.
+2. Xem người dùng đã trả lời năm điểm trên chưa.
+3. Khi được duyệt, việc đầu tiên là viết `tools/golden.mjs` và ghi chuẩn máy cũ **trước khi** chuyển tệp nào (mục 5 của kế hoạch).
+4. Chạy `npm test` theo ba phần song song: `full_flight`, `shift` (mỗi phần khoảng 73 giây), phần còn lại (khoảng 18 giây).
+5. Nguồn đã tải nằm trong `data/raw/a321/` (git bỏ qua). Đừng xoá `data/raw` khi chưa làm xong máy mới.

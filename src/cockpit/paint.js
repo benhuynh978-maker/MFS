@@ -1,5 +1,5 @@
 // Vẽ mặt bảng điều khiển: nền sơn, khe ghép, vít, nhãn khắc, mặt đồng hồ, bóng dưới núm.
-import { canvasTex } from '../../../world/kit.js';
+import { canvasTex } from '../world/kit.js';
 const W = '#efece2', F = (s, b = 700) => `${b} ${s}px B612`;
 export const text = (c, t, x, y, s, col = W, al = 'center') => { c.font = F(s); c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; const l = t.split('|'); l.forEach((q, i) => c.fillText(q, x, y + (i - (l.length - 1) / 2) * s * 1.12)); };
 export const ang = (it, i, n) => { if (it.a) return it.a[i]; const sp = it.sp ?? 90; return -sp / 2 + sp * i / (n - 1); }; export const toggleTxt = it => it.p || it.v;

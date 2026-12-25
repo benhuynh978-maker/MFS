@@ -1,4 +1,4 @@
-import { toward, LB } from './atmos.js';
+import { toward, LB } from '../../../systems/atmos.js';
 export const CAP = { l: 8630 * LB, r: 8630 * LB, c: 28803 * LB };
 export class Fuel {
   constructor() { this.q = { l: 2500, r: 2500, c: 0 }; this.pump = {}; this.src = ['l', 'r']; this.press = [0, 0]; this.temp = 28; this.apuFeed = true; this.valve = [0, 0]; this.xf = 0; this.used = [0, 0]; this.alert = { low: [false, false], imbal: false, config: false }; }

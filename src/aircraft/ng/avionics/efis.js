@@ -1,5 +1,5 @@
 // Trạng thái màn hình: bảng EFIS, bảng giữa, đồng hồ, cảnh báo gần đất và các câu đọc độ cao.
-import { clamp } from '../systems/atmos.js'; import { AIRPORTS } from './navdata.js'; import { dist, FT } from '../flight/geo.js';
+import { clamp } from '../../../systems/atmos.js'; import { AIRPORTS } from '../../../avionics/navdata.js'; import { dist, FT } from '../../../flight/geo.js';
 export const RANGES = [5, 10, 20, 40, 80, 160, 320], MODES = ['APP', 'VOR', 'MAP', 'PLN'];
 export class Efis {
   constructor() { Object.assign(this, { mins: 200, minsType: 'BARO', minsSet: false, baro: 1013, unit: 'HPA', std: false, stbyBaro: 1013, mode: 'MAP', range: 20, ctr: false, fpv: false, mtrs: false, wxr: false, sta: false, wpt: false, arpt: true, data: false, pos: false, terr: false, tfc: true, mfd: 'ENG', n1Set: 'AUTO', spdRef: 'AUTO', ffUsed: [0, 0], ffMode: 'RATE', gpwsFlap: false, gpwsGear: false, gpwsTerr: false, bgInh: false, chr: null, chrRun: false, et: 0, etRun: false, isApp: false, door: 'AUTO' }); this.said = new Set(); this.say = []; this.gpws = null; this.maxRa = 0; this.lastRa = 9999; this.test = 0; }

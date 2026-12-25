@@ -1,8 +1,8 @@
 // Máy tính bay: tuyến, hiệu năng, LNAV, VNAV. Trang CDU nằm ở cdu.js.
-import { FIX, AIRPORTS, SID, STAR, APPR } from './navdata.js';
-import { dist, brg, wrap180, NM, FT, KT } from '../flight/geo.js';
+import { FIX, AIRPORTS, SID, STAR, APPR } from '../../../avionics/navdata.js';
+import { dist, brg, wrap180, NM, FT, KT } from '../../../flight/geo.js';
 import { vSpeeds, vRef, MTOW, MZFW } from '../flight/model.js';
-import { clamp } from '../systems/atmos.js';
+import { clamp } from '../../../systems/atmos.js';
 const con = a => a && [a[0], Math.round(a[1] / FT / 10) * 10], D = Math.PI / 180;
 export class Fmc {
   constructor() { this.route = { origin: null, dest: null, flt: '', depRwy: null, sid: null, star: null, trans: null, appr: null }; this.act = null; this.mod = false; this.legs = []; this.idx = 0; this.perf = { zfw: null, reserves: null, ci: null, crz: null }; this.to = { flaps: null, v1: null, vr: null, v2: null, selTemp: null, trim: null }; this.apprRef = { flaps: null, vref: null }; this.thrust = 'TO'; this.climb = { spd: 280, mach: 0.74 }; this.des = { spd: 280, mach: 0.74 }; this.msg = null; this.phase = 'PRE'; this.speedLimit = 250; this.accelHt = 1000; this.drag = false; this.passed = []; }

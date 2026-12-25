@@ -1,4 +1,4 @@
-import { toward, lag, clamp } from './atmos.js';
+import { toward, lag, clamp } from '../../../systems/atmos.js';
 export class Engine {
   constructor(i) { this.i = i; this.n1 = 0; this.n2 = 0; this.egt = 28; this.ff = 0; this.oilP = 0; this.oilT = 28; this.oilQ = 17; this.lit = false; this.startValve = 0; this.wetT = 0; this.peakEgt = 0; this.startT = 0; this.runT = 0; this.offT = 0; this.rev = 0; this.vib = 0; this.hot = false; this.log = []; this.n1Cmd = 0; this.damaged = false; this.sucT = 0; this.ice = 0; }
   get running() { return this.lit && this.n2 > 50; }

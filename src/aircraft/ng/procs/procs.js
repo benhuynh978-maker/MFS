@@ -1,6 +1,6 @@
 // Quy trình theo từng pha. Mỗi bước đọc trạng thái thật của hệ thống; ok() quyết định, không đếm lần bấm.
 // Bước: [mã, tên, vì sao, nút, ok(g), do(d, g)]. do chỉ dùng cho kiểm thử tự động.
-import { blockFuel } from './brief.js';
+import { blockFuel } from '../../../game/brief.js';
 const W = (f, k, v) => Object.assign(f, { want: Object.fromEntries(k.map(i => [i, v])) }), sw = (k, v) => W(g => k.every(i => g.sw[i] === v), k, v), S = (k, v) => W(d => k.forEach(i => d.set(i, v)), k, v), near = (a, b, e) => Math.abs(a - b) <= e, seq = (...a) => a.flatMap(k => k.startsWith('"') ? [...k.slice(1)].map(c => 'cdu:' + (c === ' ' ? 'SP' : c)) : ['cdu:' + k]);
 const turn = (id, get, val, big = 1) => (d, g) => { for (let n = 0; n < 900 && Math.abs(get(g) - val(g)) > 1e-6; n++) { const e = val(g) - get(g); d.act(id, Math.sign(e) * (big > 1 && Math.abs(e) >= big ? big : 1)); } };
 export const runway = g => g.plan.dep, depCrs = g => g.plan.dep.startsWith('25') ? 250 : 70, DA = 3570, LANDALT = 3150;

@@ -1,4 +1,4 @@
-import { Aircraft, defaultEnv } from '../src/systems/aircraft.js';
+import { Aircraft, defaultEnv } from '../src/aircraft/ng/systems/aircraft.js';
 export const DT = 0.05;
 export function rig(sw, env) { const ac = new Aircraft(sw), e = { ...defaultEnv(), ...env }; ac.easyPark = true; const r = { ac, env: e, run(s, f) { for (let t = 0; t < s; t += DT) { f?.(t); ac.step(e, DT); } return r; }, set(o) { for (const k in o) ac.set(k, o[k]); return r; }, until(p, max = 300) { let t = 0; while (!p(ac) && t < max) { ac.step(e, DT); t += DT; } return t < max ? t : Infinity; }, L: n => { const l = ac.warn.L[n]; if (!l) throw new Error('Không có đèn ' + n); return l.on; } }; r.run(0.1); return r; }
 export const pumps = { fuelL1Aft: 'ON', fuelL1Fwd: 'ON', fuelR2Aft: 'ON', fuelR2Fwd: 'ON' };

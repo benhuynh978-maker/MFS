@@ -1,4 +1,4 @@
-import { toward, lag, clamp } from './atmos.js';
+import { toward, lag, clamp } from '../../../systems/atmos.js';
 export const FLAP_LIMIT = { 1: 250, 2: 250, 5: 250, 10: 210, 15: 200, 25: 190, 30: 175, 40: 162 };
 export class Surfaces {
   constructor() { this.flap = 0; this.le = 0; this.leFull = 0; this.gear = [1, 1, 1]; this.gearDoorT = 0; this.spoiler = 0; this.brake = [0, 0]; this.brakeP = 0; this.ab = { armed: null, active: false, disarm: false, rtoReady: false }; this.sbArmed = false; this.wasAir = false; this.autoSb = false; this.brakeTemp = 40; this.pedal = [0, 0]; this.handAcc = 0; this.leStuck = false; }

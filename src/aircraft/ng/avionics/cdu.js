@@ -1,5 +1,5 @@
 // Khối điều khiển máy tính bay: các trang và bàn phím. Mỗi trang trả tiêu đề và 6 hàng {tl, tr, l, r} (chữ nhỏ, chữ lớn).
-import { FIX, AIRPORTS, SID, STAR, APPR } from './navdata.js'; import { dist, brg, wrap360, NM, FT } from '../flight/geo.js';
+import { FIX, AIRPORTS, SID, STAR, APPR } from '../../../avionics/navdata.js'; import { dist, brg, wrap360, NM, FT } from '../../../flight/geo.js';
 const B = n => '□'.repeat(n), D = n => '-'.repeat(n), pad = (n, k) => String(Math.round(n)).padStart(k, '0'), ll = (v, p, n, w) => { const a = Math.abs(v), d = Math.floor(a), m = ((a - d) * 60).toFixed(1); return (v < 0 ? n : p) + String(d).padStart(w, '0') + '°' + m.padStart(4, '0'); };
 export const posStr = (la, lo) => ll(la, 'N', 'S', 2) + ' ' + ll(lo, 'E', 'W', 3); const alt = a => a >= 18000 ? 'FL' + Math.round(a / 100) : String(Math.round(a)), con = c => c ? (c[0] === '@' ? alt(c[1]) : alt(c[1]) + (c[0] === '+' ? 'A' : 'B')) : null;
 export class Cdu {

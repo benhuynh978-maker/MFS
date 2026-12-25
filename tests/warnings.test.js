@@ -1,11 +1,11 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { CONTROLS } from '../src/systems/controls.js'; import { rig, running, onApu } from './helpers.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { CONTROLS } from '../src/aircraft/ng/systems/controls.js'; import { rig, running, onApu } from './helpers.js';
 test('mọi nút trong danh mục đều có trong systems.md', () => { const md = fs.readFileSync(new URL('../systems.md', import.meta.url), 'utf8'); const miss = Object.keys(CONTROLS).filter(k => !new RegExp('\\b' + k + '\\b').test(md)); assert.deepEqual(miss, []); });
 // Nút có tác dụng ở lớp hình ảnh, âm thanh, màn hình hoặc vật lý bay, chưa nối. Nối xong nút nào thì xoá khỏi đây.
 // Nút có vẽ nhưng chưa có tác dụng, đã ghi trong systems.md và lời chỉ khi huấn luyện
 const PENDING = ['ovhtDet1', 'ovhtDet2'], SKIP = ['controls.js', 'deck.js', 'layout.js', 'ui.js', 'procs.js', 'input.js'];
 test('không có nút chết: mọi nút đều được mã mô phỏng, hình hoặc tiếng đọc tới', () => {
-  const dirs = ['systems', 'flight', 'cockpit', 'avionics', 'world', 'game', 'app'].map(d => new URL(`../src/${d}/`, import.meta.url)).filter(d => fs.existsSync(d));
-  const src = dirs.flatMap(d => fs.readdirSync(d).filter(f => f.endsWith('.js') && !SKIP.includes(f)).map(f => fs.readFileSync(new URL(f, d), 'utf8'))).join('\n');
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? e.name === 'dev' ? [] : walk(new URL(e.name + '/', d)) : e.name.endsWith('.js') && !SKIP.includes(e.name) ? [new URL(e.name, d)] : []);
+  const src = walk(new URL('../src/', import.meta.url)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
   const used = k => new RegExp('\\b' + k + '\\b').test(src) || new RegExp("'" + k.replace(/([12]|[ABLR]|LS|LF|RF|RS)$/, '') + "' \\+").test(src);
   assert.deepEqual(Object.keys(CONTROLS).filter(k => !used(k)), PENDING);
 });

@@ -1,7 +1,7 @@
 // Vật lý bay 6 bậc tự do. Trục thân: x trước, y phải, z xuống. Vị trí: x đông, y bắc (m), h (m trên mực biển).
 // Hệ số khí động là ước lượng cho phản lực thân hẹp, chỉnh theo tốc độ thất tốc, tốc độ V và góc chúi đã biết.
-import { FT, KT } from './geo.js';
-import { clamp, lag, toward } from '../systems/atmos.js';
+import { FT, KT } from '../../../flight/geo.js';
+import { clamp, lag, toward } from '../../../systems/atmos.js';
 const G = 9.80665, R2D = 180 / Math.PI, S = 124.6, B = 34.3, C = 3.96;
 export const OEW = 41800, MTOW = 79015, MLW = 66360, MZFW = 62731;
 const tab = (xs, ys) => x => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys.at(-1); };

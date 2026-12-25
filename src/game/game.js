@@ -1,5 +1,5 @@
 // Trọng tài của ca bay: pha, bước, checklist, mặt đất, hậu quả. Không phụ thuộc đồ hoạ, chạy được trong kiểm thử.
-import { PHASES, CHECK } from './procs.js'; import { Atc } from './atc.js'; import { FlightLog } from './log.js'; import { TaxiNet, pushPlan, follow } from './taxi.js'; import { gate } from '../flight/sim.js'; import { wxAt, blockFuel } from './brief.js'; import { FIX, APPR, AIRPORTS } from '../avionics/navdata.js'; import { KT, FT } from '../flight/geo.js';
+import { PHASES, CHECK } from '../aircraft/ng/procs/procs.js'; import { Atc } from './atc.js'; import { FlightLog } from './log.js'; import { TaxiNet, pushPlan, follow } from './taxi.js'; import { gate } from '../flight/sim.js'; import { wxAt, blockFuel } from './brief.js'; import { FIX, APPR, AIRPORTS } from '../avionics/navdata.js'; import { KT, FT } from '../flight/geo.js';
 export const FAULT_VI = { hotStart: 'Đề máy quá nhiệt', tireBurst: 'Nổ lốp' };
 export class Game {
   constructor({ sim, deck, apt, plan, mode = 'line', emit = () => {}, rnd, fastIrs = true }) {

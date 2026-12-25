@@ -1,5 +1,5 @@
 // Người chơi máy: chỉ dùng nút và cần lái như người thật. Dùng để kiểm thử cả ca bay, trong Node lẫn trong trình duyệt.
-import { AIRPORTS } from '../avionics/navdata.js'; import { FT, KT, wrap180 } from '../flight/geo.js'; import { clamp } from '../systems/atmos.js'; import { tuneSteps } from '../game/procs.js'; import { FREQ } from '../game/atc.js'; import { follow } from '../game/taxi.js';
+import { AIRPORTS } from '../../../avionics/navdata.js'; import { FT, KT, wrap180 } from '../../../flight/geo.js'; import { clamp } from '../../../systems/atmos.js'; import { tuneSteps } from '../procs/procs.js'; import { FREQ } from '../../../game/atc.js'; import { follow } from '../../../game/taxi.js';
 export class Robot {
   constructor(g, o = {}) { this.g = g; this.o = o; this.t = 0; this.w = 0; this.tr = 0; this.last = {}; this.log = []; this.say = o.say || (() => {}); }
   every(k, s) { const t = this.g.sim.time; if ((this.last[k] ?? -1e9) + s > t) return false; this.last[k] = t; return true; }

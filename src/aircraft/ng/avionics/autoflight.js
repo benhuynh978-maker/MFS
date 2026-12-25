@@ -1,5 +1,5 @@
 // Bảng MCP, flight director, autopilot, auto-throttle. Chế độ chỉ gài được khi đủ điều kiện thật.
-import { wrap180, wrap360, FT, KT, NM } from '../flight/geo.js'; import { clamp, toward, lag } from '../systems/atmos.js';
+import { wrap180, wrap360, FT, KT, NM } from '../../../flight/geo.js'; import { clamp, toward, lag } from '../../../systems/atmos.js';
 export class AutoFlight {
   constructor() { this.fd = [false, false]; this.atArm = false; this.at = null; this.ap = { a: false, b: false }; this.cws = null; this.roll = null; this.pitch = null; this.armR = null; this.armP = null; this.mcp = { crs: [250, 250], spd: 110, mach: null, hdg: 250, alt: 5000, vs: 0, bank: 25 }; this.th = 3; this.bankCmd = 0; this.warnAp = 0; this.warnAt = 0; this.fma = {}; this.out = { pitch: 0, roll: 0, yaw: 0 }; this.log = []; this.spdBlank = false; this.vnavSpd = false; this.master = 'a'; }
   get engaged() { return this.ap.a || this.ap.b; } get fdOn() { return this.fd[0] || this.fd[1]; }

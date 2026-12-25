@@ -1,6 +1,6 @@
 // Ghép lõi hệ thống, vật lý bay và điện tử hàng không. Không phụ thuộc đồ hoạ.
-import { Aircraft, defaultEnv } from '../systems/aircraft.js'; import { FlightModel, GEAR } from './model.js'; import { Fmc } from '../avionics/fmc.js'; import { AutoFlight } from '../avionics/autoflight.js'; import { Radios } from '../avionics/radios.js';
-import { Efis } from '../avionics/efis.js'; import { Cdu } from '../avionics/cdu.js'; import { AIRPORTS } from '../avionics/navdata.js'; import { toXY, toLL, dms, FT, KT } from './geo.js'; import { clamp } from '../systems/atmos.js';
+import { Aircraft, defaultEnv } from '../aircraft/ng/systems/aircraft.js'; import { FlightModel, GEAR } from '../aircraft/ng/flight/model.js'; import { Fmc } from '../aircraft/ng/avionics/fmc.js'; import { AutoFlight } from '../aircraft/ng/avionics/autoflight.js'; import { Radios } from '../avionics/radios.js';
+import { Efis } from '../aircraft/ng/avionics/efis.js'; import { Cdu } from '../aircraft/ng/avionics/cdu.js'; import { AIRPORTS } from '../avionics/navdata.js'; import { toXY, toLL, dms, FT, KT } from './geo.js'; import { clamp } from '../systems/atmos.js';
 export const HZ = 60;
 const D = Math.PI / 180;
 // Mặt sân bay: mặt phẳng theo độ dốc đường băng, trộn vào địa hình ở rìa

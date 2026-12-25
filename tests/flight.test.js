@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { running } from './helpers.js'; import { FlightModel, vRef, vSpeeds, vStall, quat } from '../src/flight/model.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { running } from './helpers.js'; import { FlightModel, vRef, vSpeeds, vStall, quat } from '../src/aircraft/ng/flight/model.js';
 import { clamp } from '../src/systems/atmos.js'; const DT = 1 / 60;
 export function sim(o = {}) { const r = running(o.sw); r.set({ parkBrake: 'OFF' }); r.ac.easyPark = true; const f = new FlightModel(r.ac); f.zfw = o.zfw ?? 57000; f.place(0, 0, 90); const c = { pitch: 0, roll: 0, yaw: 0, tiller: 0 }; const run = (t, cb) => { for (let i = 0; i < t / DT; i++) { cb?.(i * DT); f.step(c, r.env, DT); r.ac.step(r.env, DT); } }; return { r, f, c, run, ac: r.ac }; }
 const holdPitch = (s, th) => { s.c.pitch = clamp((th - s.f.pitch) * 0.09 - s.f.w[1] * 1.6, -1, 1); s.c.roll = clamp(-s.f.roll * 0.03 - s.f.w[0] * 0.6, -1, 1); };

@@ -1,5 +1,5 @@
 // Một mảng vách cabin quanh cửa sổ khách, chỉ hiện ở góc nhìn cửa sổ. Trục cục bộ như máy bay.
-import * as THREE from 'three'; import { V, loft, box, rbox, mesh, merge, canvasTex } from './kit.js';
+import * as THREE from 'three'; import { V, loft, box, rbox, mesh, merge, canvasTex } from '../../../world/kit.js';
 export const SEAT = { x: -1.515, y: .98, z: 6.62 }, WINY = .98, PITCH = .508;
 const rr = (w, h, r, n = 7) => { const P = []; for (const [cx, cy, a] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]]) for (let i = 0; i <= n; i++) { const t = (a + i / n * 90) * Math.PI / 180; P.push([cx * (w / 2 - r) + Math.cos(t) * r, cy * (h / 2 - r) + Math.sin(t) * r]); } return P; };
 export function cabin() {

@@ -1,4 +1,4 @@
-import { LB } from './atmos.js';
+import { LB } from '../../../systems/atmos.js';
 const A = 'amber', B = 'blue', G = 'green', R = 'red', W = 'white';
 // Mỗi đèn: [mã, màu, nhóm six-pack hoặc null, điều kiện, đèn mờ khi]
 export const GROUPS = ['FLT CONT', 'IRS', 'FUEL', 'ELEC', 'APU', 'OVHT/DET', 'ANTI-ICE', 'HYD', 'DOORS', 'ENG', 'OVERHEAD', 'AIR COND'];

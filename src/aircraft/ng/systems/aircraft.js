@@ -1,6 +1,6 @@
 import { CONTROLS } from './controls.js'; import { Electrical } from './electrical.js'; import { Apu } from './apu.js'; import { Fuel } from './fuel.js';
 import { Engine } from './engine.js'; import { Air } from './air.js'; import { Hydraulics } from './hydraulics.js'; import { Surfaces } from './surfaces.js';
-import { Irs, Ice, Fire } from './misc.js'; import { Warnings } from './warnings.js'; import { clamp } from './atmos.js';
+import { Irs, Ice, Fire } from './misc.js'; import { Warnings } from './warnings.js'; import { clamp } from '../../../systems/atmos.js';
 export const defaultEnv = () => ({ onGround: true, altFt: 33, raFt: 0, iasKt: 0, tasKt: 0, mach: 0, gsKt: 0, wheelKt: 0, vsFpm: 0, oatC: 28, icing: false, humid: false, gpu: false });
 export class Aircraft {
   constructor(sw = {}) {

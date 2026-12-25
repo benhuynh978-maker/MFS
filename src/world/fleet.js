@@ -1,5 +1,5 @@
 // Máy bay đỗ: một khối gộp, một tấm atlas sơn cho mỗi hãng hư cấu. Hai cỡ: thân hẹp (1.0) và thân rộng (phóng 1.5, cửa sổ vẽ nhỏ lại).
-import * as THREE from 'three'; import { V, loft, lathe, cyl, mergeGeometries, canvasTex } from './kit.js'; import { fusePt, wp, ring, mirror, NOSE } from './plane.js'; import { FL, R, COL, frame, text, rr, wins, base, horns, COCKPIT_WIN, DOORS, CARGO, EXITS } from './livery.js'; import { patch, shared } from './gfx.js';
+import * as THREE from 'three'; import { V, loft, lathe, cyl, mergeGeometries, canvasTex } from './kit.js'; import { fusePt, wp, ring, mirror, NOSE } from '../aircraft/ng/exterior/plane.js'; import { FL, R, COL, frame, text, rr, wins, base, horns, COCKPIT_WIN, DOORS, CARGO, EXITS } from '../aircraft/ng/exterior/livery.js'; import { patch, shared } from './gfx.js';
 const S = (f, r, u) => V(r, u, -f), D = Math.PI / 180, lerp = (a, b, t) => a + (b - a) * t;
 // Ô màu trong atlas: 0 động cơ/cánh vểnh, 1 kim loại, 2 lốp, 3 càng, 4 tối, 5 bụng, 6 trắng
 const SW = i => [(3072 + 64 + i * 128) / 4096, 1 - (1024 + 512) / 2048];

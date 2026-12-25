@@ -1,4 +1,4 @@
-import { toward, lag, clamp, psiAt, altAt } from './atmos.js';
+import { toward, lag, clamp, psiAt, altAt } from '../../../systems/atmos.js';
 export class Air {
   constructor() { this.duct = [0, 0]; this.iso = 0; this.apuValve = false; this.apuLoad = 0; this.trip = [false, false]; this.packTrip = [false, false]; this.packFlow = [0, 0]; this.engValve = [false, false]; this.leak = [false, false]; this.leakT = [40, 40];
     this.cabP = 14.69; this.cabAlt = 33; this.cabVs = 0; this.valvePos = 1; this.autoFail = false; this.altnActive = false; this.offSched = false; this.maxAlt = 0; this.horn = false; this.hornCut = false; this.masks = false; this.cabT = [28, 28, 28]; this.ctrlFail = [false, false]; this.fieldAlt = null; }

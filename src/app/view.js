@@ -1,5 +1,5 @@
 // Góc nhìn: buồng lái, ngoài, đài quan sát, cửa sổ khách, máy ảnh tự do.
-import * as THREE from 'three'; import { EYE } from '../cockpit/build.js'; import { SEAT } from '../world/cabin.js';
+import * as THREE from 'three'; import { EYE } from '../aircraft/ng/cockpit/build.js'; import { SEAT } from '../aircraft/ng/exterior/cabin.js';
 const D = Math.PI / 180, cl = (v, a, b) => Math.max(a, Math.min(b, v)), V = (x, y, z) => new THREE.Vector3(x, y, z), E = (p, y, r = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(p * D, -y * D, r * D, 'YXZ'));
 export const LOOKS = { 1: [0, -12.5, 56, 0, 0, 0], 2: [7, 50, 60, .40, -.04, .14], 3: [28, -17, 34, .06, 0, -.05], 4: [20, -50, 50, .34, .06, .10], 5: [10, -47, 34, .28, .04, .02], 6: [-62, -8, 66, 0, 0, 0], 7: [44, -9, 48, .06, 0, 0], 8: [0, -28, 25, 0, 0, 0] };
 export const LOOKN = { 1: 'Phía trước', 2: 'Bảng trên đầu', 3: 'Bảng autopilot', 4: 'Bệ giữa', 5: 'Máy tính bay (CDU)', 6: 'Cửa kính trái', 7: 'Màn hình giữa', 8: 'PFD và ND nhìn gần' };

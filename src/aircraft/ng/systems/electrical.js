@@ -1,4 +1,4 @@
-import { clamp, toward } from './atmos.js';
+import { clamp, toward } from '../../../systems/atmos.js';
 export class Electrical {
   constructor() {
     this.battAh = 46; this.battV = 25; this.sel = [null, null]; this.feed = [null, null];

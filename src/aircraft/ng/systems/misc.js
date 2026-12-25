@@ -1,4 +1,4 @@
-import { toward, lag, clamp } from './atmos.js';
+import { toward, lag, clamp } from '../../../systems/atmos.js';
 export class Irs {
   constructor(side) { this.side = side; this.state = 'OFF'; this.t = 0; this.posOk = false; this.fault = false; this.offT = 0; this.alignTime = 600; }
   get nav() { return this.state === 'NAV'; }

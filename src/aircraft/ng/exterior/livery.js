@@ -1,5 +1,5 @@
 // Sơn Sao La Airways: vẽ bằng canvas. Kích thước theo mét trên thân, mỗi bên một nửa.
-import * as THREE from 'three'; import { canvasTex } from './kit.js';
+import * as THREE from 'three'; import { canvasTex } from '../../../world/kit.js';
 export const COL = { green: '#0d4438', deep: '#08302a', gold: '#dca046', cream: '#f3eee2', red: '#a43c28' };
 export const FL = 39.5, R = 1.95;
 export async function fonts() { const F = [['Be Vietnam Pro', 'BeVietnamPro-Medium', 500], ['Be Vietnam Pro', 'BeVietnamPro-ExtraBold', 800], ['Be Vietnam Pro', 'BeVietnamPro-SemiBold', 600], ['Be Vietnam Pro', 'BeVietnamPro-Regular', 400], ['B612 Mono', 'B612Mono-Regular', 400], ['B612 Mono', 'B612Mono-Bold', 700], ['B612', 'B612-Regular', 400], ['B612', 'B612-Bold', 700]]; await Promise.all(F.map(async ([n, f, w]) => { const x = new FontFace(n, `url(/web/fonts/${f}.ttf)`, { weight: w }); document.fonts.add(await x.load()); })); }

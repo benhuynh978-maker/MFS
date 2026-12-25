@@ -5,7 +5,7 @@ test('cần đẩy ngược bị khoá khi ga chưa về idle; đang đẩy ngư
   r.set({ throttle1: 0, throttle2: 0 }); r.set({ reverse1: 0.6, reverse2: 0.6 }); assert.equal(s.reverse1, 0.6);
   r.set({ throttle1: 0.7 }); assert.ok(s.throttle1 <= 0.04, 'ga vẫn phải nằm ở idle'); r.set({ reverse1: 0 }); r.set({ throttle1: 0.7 }); assert.equal(s.throttle1, 0.7);
 });
-import { FlightModel } from '../src/flight/model.js'; import { keyPitch } from '../src/flight/assist.js';
+import { FlightModel } from '../src/aircraft/ng/flight/model.js'; import { keyPitch } from '../src/flight/assist.js';
 test('lái bằng phím: giữ kéo 1,2 giây thì mũi lên 2 tới 5 độ, nhả ra vọt lố dưới 1 độ rồi giữ yên', () => {
   const r = running(), T = 1 / 60, f = new FlightModel(r.ac), m = { pitch: 0 }, st = { p: 3 }, c = { pitch: 0, roll: 0, yaw: 0, tiller: 0 }; f.zfw = 57000; r.env.onGround = false; r.set({ gearLever: 'UP', throttle1: .55, throttle2: .55, parkBrake: 'OFF' }); f.fly(0, 0, 1500, 90, 250, 3);
   const go = (t, P, cb) => { for (let i = 0; i < t / T; i++) { keyPitch(st, m, f, P, T); if (Math.abs(m.pitch) > .06) r.ac.set('stabTrim', r.ac.sw.stabTrim + m.pitch * T * .22); c.pitch = m.pitch; c.roll = Math.max(-1, Math.min(1, -f.roll * .03 - f.w[0] * .6)); f.step(c, r.env, T); r.ac.step(r.env, T); cb?.(); } };

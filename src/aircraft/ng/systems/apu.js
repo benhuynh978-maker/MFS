@@ -1,4 +1,4 @@
-import { toward, lag } from './atmos.js';
+import { toward, lag } from '../../../systems/atmos.js';
 export class Apu {
   constructor() { this.n = 0; this.egt = 25; this.door = 0; this.state = 'OFF'; this.t = 0; this.readyT = 0; this.fault = false; this.lowOilTrip = false; this.starterOn = false; this.offT = 1e9; this.earlyBleed = false; }
   get ready() { return this.state === 'RUN' && this.n >= 0.95; }

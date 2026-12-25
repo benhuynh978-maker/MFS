@@ -1,5 +1,5 @@
 // Đèn máy bay, mưa, giọt nước trên kính và cần gạt, khói lốp.
-import * as THREE from 'three'; import { LightSet } from './lights.js'; import { shared } from './gfx.js'; import { WINDOWS } from '../cockpit/build.js'; import { std } from '../cockpit/mat.js'; import { box, merge, mesh } from './kit.js'; import { SEAT } from './cabin.js';
+import * as THREE from 'three'; import { LightSet } from './lights.js'; import { shared } from './gfx.js'; import { WINDOWS } from '../aircraft/ng/cockpit/build.js'; import { std } from '../cockpit/mat.js'; import { box, merge, mesh } from './kit.js'; import { SEAT } from '../aircraft/ng/exterior/cabin.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), cl = (v, a, b) => Math.max(a, Math.min(b, v)), D = Math.PI / 180;
 export class AcLights {
   constructor(scene, plane) {

@@ -1,5 +1,5 @@
 // Bấm phím thật: ga R F, Shift, phím phụ, Space đảo chiều và không bấm nhầm nút đang được chọn, L nhìn tới nút. node tools/keys.mjs <thư mục ảnh>
-import { open } from './chrome.mjs'; const out = process.argv[2] || 'keys'; let sai = 0; const chk = (n, v) => { console.log(v ? 'đạt' : 'SAI', n); if (!v) sai++; };
+import { open } from './chrome.mjs'; const out = process.argv[2] || (process.env.TEMP || '/tmp') + '/catcanh-keys'; let sai = 0; const chk = (n, v) => { console.log(v ? 'đạt' : 'SAI', n); if (!v) sai++; };
 const o = await open('?fly=train&robot&hour=8.5', { out }), { p, E } = o, w = t => p.waitForTimeout(t), kb = p.keyboard, giu = async (k, t) => { await kb.down(k); await w(t); await kb.up(k); }, ga = () => E(() => app.sim.ac.sw.throttle1), dao = () => E(() => app.sim.ac.sw.reverse1);
 try {
   chk('tới lúc lăn', await o.to('g.phase.id=="TAXI"') === 'ok'); await E(() => { app.robot = null; app.view.set('ck'); app.view.preset(1); app.sim.ac.set('parkBrake', 'ON'); for (const i of [1, 2]) app.sim.ac.set('throttle' + i, 0); }); await w(500);

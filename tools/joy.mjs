@@ -1,5 +1,5 @@
 // Cần lái giả trong Chrome: góc nhìn đứng yên, thử cánh lái xong, gán trục, nút bỏ qua, phím ga = và -. node tools/joy.mjs <thư mục ảnh>
-import { open } from './chrome.mjs'; const out = process.argv[2] || 'joy'; let sai = 0; const chk = (n, v) => { console.log(v ? 'đạt' : 'SAI', n); if (!v) sai++; };
+import { open } from './chrome.mjs'; const out = process.argv[2] || (process.env.TEMP || '/tmp') + '/catcanh-joy'; let sai = 0; const chk = (n, v) => { console.log(v ? 'đạt' : 'SAI', n); if (!v) sai++; };
 const fake = () => { const a = [0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2857], b = Array.from({ length: 12 }, () => ({ value: 0, pressed: false })); window.J = { a, b, set: (i, v) => a[i] = v, bt: (i, v) => b[i] = { value: +v, pressed: !!v } }; navigator.getGamepads = () => [{ id: 'Joystick (STANDARD GAMEPAD không phải) (Vendor: 046d Product: c215)', index: 0, connected: true, mapping: '', axes: a, buttons: b }]; };
 const o = await open('?fly=train&robot&hour=8.5', { out, init: fake }), { p, E } = o, w = t => p.waitForTimeout(t);
 try {

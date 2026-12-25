@@ -4,7 +4,7 @@
 
 **Chuẩn tham khảo:** A321-200, biến thể A321-211, động cơ CFM56-5B3/P, đầu cánh kiểu hàng rào (không phải sharklet), một bình nhiên liệu giữa, không có bình phụ trong khoang hàng, APU 131-9[A], bản trọng lượng 011 của EASA.
 
-**Trạng thái lúc này:** mới có đặc tả, chưa có dòng code nào. Vì vậy cột "Nay" ghi "chưa làm" ở mọi hàng. Cột "Đích" là mức cam kết cho đợt 1.
+**Trạng thái lúc này:** xong bước 3, tức là phần logic của các hệ thống (mục 2 tới 11), động cơ, cánh tà, càng, phanh và máy tính cảnh báo, đã chạy qua kiểm thử. Chưa có luật lái, máy tính bay, màn hình và buồng lái. Cột "Đích" là mức cam kết cho đợt 1, cột "Nay" là mức đang có.
 
 ## 0. Cách đọc
 
@@ -159,34 +159,34 @@ Mạng: AC 1, AC 2, AC ESS (bình thường lấy AC 1), AC ESS SHED, DC 1, DC 2
 
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `bat1` | BAT 1, trần, nút AUTO/OFF | Ắc quy có điện áp | AUTO: tự nối vào DC BAT khi mất nguồn, khi khởi động APU, khi dưới 26,5 V thì nạp. OFF: tách ra | Dòng nạp bất thường | FAULT, OFF; ECAM ELEC | P1, P16 | M, B | Vừa | đủ | chưa làm |
-| `bat2` | BAT 2, trần, nút AUTO/OFF | như BAT 1 | như BAT 1 | như BAT 1 | FAULT, OFF | P1, P16 | M, B | Vừa | đủ | chưa làm |
-| `batV` | Hai ô số điện áp ắc quy | Luôn có | Hiện điện áp hot bus. Dưới 25,5 V thì phải nạp trước | - | số trắng | P1 | B | Vừa | đủ | chưa làm |
-| `extPwr` | EXT PWR, trần, nút bấm nhả | Xe điện đã cắm, điện đạt chuẩn | Nối điện mặt đất vào hai bus AC, đẩy APU ra | Điện không đạt thì không có AVAIL | AVAIL xanh lá, ON xanh dương | P1, P3 | M, B | Vừa | đủ | chưa làm |
-| `apuGen` | APU GEN, trần, nút ON/OFF | APU đạt tốc độ | Cấp cả mạng khi không có nguồn ưu tiên hơn | Mất kích từ, quá tải | FAULT, OFF | P1, P3 | M, B | Vừa | đủ | chưa làm |
-| `gen1` | GEN 1, trần, nút ON/OFF | Động cơ 1 trên ga nhỏ, IDG còn nối | Cấp AC 1 | Tự ngắt khi sai điện áp, tần số | FAULT, OFF | P2, P5 | M, B | Vừa | đủ | chưa làm |
-| `gen2` | GEN 2, trần, nút ON/OFF | như GEN 1, động cơ 2 | Cấp AC 2 | như GEN 1 | FAULT, OFF | P2, P5 | M, B | Vừa | đủ | chưa làm |
-| `busTie` | BUS TIE, trần, nút AUTO/OFF | - | AUTO: cho một nguồn nuôi hai bên. OFF: tách hai bên | - | OFF | P2 | M, B | Vừa | đủ | chưa làm |
-| `acEss` | AC ESS FEED, trần, nút NORMAL/ALTN | - | ALTN: AC ESS lấy từ AC 2. Tự chuyển sau 5 giây khi mất AC 1 | AC ESS mất điện | FAULT, ALTN | P2, X | B | Vừa | đủ | chưa làm |
-| `idg1` | IDG 1, trần, nút có nắp | Động cơ quay | Ngắt IDG, không nối lại được trong chuyến bay | Dầu trên 185 °C hoặc áp thấp (bỏ qua khi N2 dưới 14 %) | FAULT | X | M, B | Vừa | đủ | chưa làm |
-| `idg2` | IDG 2, trần, nút có nắp | như IDG 1 | như IDG 1 | như IDG 1 | FAULT | X | M, B | Vừa | đủ | chưa làm |
-| `galley` | GALY & CAB, trần, nút AUTO/OFF | AC 1, AC 2 | Cấp bếp. Tự cắt khi chỉ còn một máy phát trên không | Quá tải | FAULT, OFF | P2 | B | Vừa | giản lược (chỉ là tải điện, không mô phỏng từng bếp) | chưa làm |
-| `commercial` | COMMERCIAL, trần, nút ON/OFF | - | Tắt tải khoang khách, đèn khoang, nước | - | OFF | P2 | B | Vừa | giản lược (chỉ là tải điện và đèn khoang) | chưa làm |
+| `bat1` | BAT 1, trần, nút AUTO/OFF | Ắc quy có điện áp | AUTO: tự nối vào DC BAT khi mất nguồn, khi khởi động APU, khi dưới 26,5 V thì nạp. OFF: tách ra | Dòng nạp bất thường | FAULT, OFF; ECAM ELEC | P1, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `bat2` | BAT 2, trần, nút AUTO/OFF | như BAT 1 | như BAT 1 | như BAT 1 | FAULT, OFF | P1, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `batV` | Hai ô số điện áp ắc quy | Luôn có | Hiện điện áp hot bus. Dưới 25,5 V thì phải nạp trước | - | số trắng | P1 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `extPwr` | EXT PWR, trần, nút bấm nhả | Xe điện đã cắm, điện đạt chuẩn | Nối điện mặt đất vào hai bus AC, đẩy APU ra | Điện không đạt thì không có AVAIL | AVAIL xanh lá, ON xanh dương | P1, P3 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `apuGen` | APU GEN, trần, nút ON/OFF | APU đạt tốc độ | Cấp cả mạng khi không có nguồn ưu tiên hơn | Mất kích từ, quá tải | FAULT, OFF | P1, P3 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `gen1` | GEN 1, trần, nút ON/OFF | Động cơ 1 trên ga nhỏ, IDG còn nối | Cấp AC 1 | Tự ngắt khi sai điện áp, tần số | FAULT, OFF | P2, P5 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `gen2` | GEN 2, trần, nút ON/OFF | như GEN 1, động cơ 2 | Cấp AC 2 | như GEN 1 | FAULT, OFF | P2, P5 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `busTie` | BUS TIE, trần, nút AUTO/OFF | - | AUTO: cho một nguồn nuôi hai bên. OFF: tách hai bên | - | OFF | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `acEss` | AC ESS FEED, trần, nút NORMAL/ALTN | - | ALTN: AC ESS lấy từ AC 2. Tự chuyển sau 5 giây khi mất AC 1 | AC ESS mất điện | FAULT, ALTN | P2, X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `idg1` | IDG 1, trần, nút có nắp | Động cơ quay | Ngắt IDG, không nối lại được trong chuyến bay | Dầu trên 185 °C hoặc áp thấp (bỏ qua khi N2 dưới 14 %) | FAULT | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `idg2` | IDG 2, trần, nút có nắp | như IDG 1 | như IDG 1 | như IDG 1 | FAULT | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `galley` | GALY & CAB, trần, nút AUTO/OFF | AC 1, AC 2 | Cấp bếp. Tự cắt khi chỉ còn một máy phát trên không | Quá tải | FAULT, OFF | P2 | B | Vừa | giản lược (chỉ là tải điện, không mô phỏng từng bếp) | giản lược |
+| `commercial` | COMMERCIAL, trần, nút ON/OFF | - | Tắt tải khoang khách, đèn khoang, nước | - | OFF | P2 | B | Vừa | giản lược (chỉ là tải điện và đèn khoang) | giản lược |
 | `emerTest` | EMER GEN TEST, trần, có nắp, bấm giữ | AC có điện, hệ xanh dương có áp | Thử máy phát khẩn | - | ECAM ELEC | - | B | Vừa | chưa làm | chưa làm |
-| `gen1Line` | GEN 1 LINE, trần, nút ON/OFF | GEN 1 chạy | OFF: tách GEN 1 khỏi AC 1 nhưng vẫn nuôi một bơm mỗi cánh | - | SMOKE hổ phách, OFF | X | B | Vừa | đủ | chưa làm |
-| `ratEmer` | RAT & EMER GEN MAN ON, trần, có nắp | Trên không | Bung RAT, chạy máy phát khẩn | Mất cả AC 1 và AC 2 trên 100 kt thì tự bung | FAULT đỏ | X | B | Vừa | đủ | chưa làm |
+| `gen1Line` | GEN 1 LINE, trần, nút ON/OFF | GEN 1 chạy | OFF: tách GEN 1 khỏi AC 1 nhưng vẫn nuôi một bơm mỗi cánh | - | SMOKE hổ phách, OFF | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ratEmer` | RAT & EMER GEN MAN ON, trần, có nắp | Trên không | Bung RAT, chạy máy phát khẩn | Mất cả AC 1 và AC 2 trên 100 kt thì tự bung | FAULT đỏ | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 
 ## 3. Thuỷ lực
 Ba hệ độc lập: xanh lá (bơm động cơ 1), xanh dương (bơm điện, dự phòng RAT), vàng (bơm động cơ 2, bơm điện, bơm tay). PTU nối xanh lá với vàng, không trộn dầu. Áp suất chuẩn 3.000 psi, dưới 1.450 psi báo thấp (B).
 
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `engPump1` | ENG 1 PUMP, trần, nút ON/OFF | Động cơ 1 quay | Tăng áp hệ xanh lá | Áp thấp, dầu ít, quá nhiệt | FAULT, OFF; HYD G ENG 1 PUMP LO PR | P2, P5 | M, B | Vừa | đủ | chưa làm |
-| `engPump2` | ENG 2 PUMP, trần, nút ON/OFF | Động cơ 2 quay | Tăng áp hệ vàng | như trên | FAULT, OFF | P2, P5 | M, B | Vừa | đủ | chưa làm |
-| `bluePump` | BLUE ELEC PUMP, trần, nút AUTO/OFF có nắp | AC; một động cơ chạy hoặc đang bay | Tăng áp hệ xanh dương | Áp thấp, quá nhiệt | FAULT, OFF | P2 | M, B | Vừa | đủ | chưa làm |
-| `yellowPump` | YELLOW ELEC PUMP, trần, nút ON/tự động | AC 2 hoặc điện mặt đất | Tăng áp hệ vàng khi động cơ 2 tắt. Tự chạy khi mở cửa hàng | Áp thấp, quá nhiệt | FAULT, ON xanh dương | P3, P15 | M, B | Vừa | đủ | chưa làm |
-| `ptu` | PTU, trần, nút AUTO/OFF | Hai hệ lệch hơn 500 psi | Tăng áp hệ yếu hơn. Khoá khi nổ máy thứ nhất, tự thử khi nổ máy thứ hai | Quá nhiệt, dầu ít | FAULT, OFF; tiếng PTU đặc trưng | P2, P4 | M, B | Vừa | đủ | chưa làm |
-| `ratHyd` | RAT MAN ON, trần, có nắp | Bất kỳ lúc nào | Bung RAT, tăng áp hệ xanh dương | - | ECAM HYD | X | B | Vừa | đủ | chưa làm |
+| `engPump1` | ENG 1 PUMP, trần, nút ON/OFF | Động cơ 1 quay | Tăng áp hệ xanh lá | Áp thấp, dầu ít, quá nhiệt | FAULT, OFF; HYD G ENG 1 PUMP LO PR | P2, P5 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `engPump2` | ENG 2 PUMP, trần, nút ON/OFF | Động cơ 2 quay | Tăng áp hệ vàng | như trên | FAULT, OFF | P2, P5 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `bluePump` | BLUE ELEC PUMP, trần, nút AUTO/OFF có nắp | AC; một động cơ chạy hoặc đang bay | Tăng áp hệ xanh dương | Áp thấp, quá nhiệt | FAULT, OFF | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `yellowPump` | YELLOW ELEC PUMP, trần, nút ON/tự động | AC 2 hoặc điện mặt đất | Tăng áp hệ vàng khi động cơ 2 tắt. Tự chạy khi mở cửa hàng | Áp thấp, quá nhiệt | FAULT, ON xanh dương | P3, P15 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ptu` | PTU, trần, nút AUTO/OFF | Hai hệ lệch hơn 500 psi | Tăng áp hệ yếu hơn. Khoá khi nổ máy thứ nhất, tự thử khi nổ máy thứ hai | Quá nhiệt, dầu ít | FAULT, OFF; tiếng PTU đặc trưng | P2, P4 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ratHyd` | RAT MAN ON, trần, có nắp | Bất kỳ lúc nào | Bung RAT, tăng áp hệ xanh dương | - | ECAM HYD | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `blueOvrd` | BLUE PUMP OVRD, trần sau, bảo dưỡng | Trên mặt đất | Chạy bơm xanh dương khi động cơ tắt | - | ON | - | B | Vừa | chưa làm | chưa làm |
 | `leakMeas` | LEAK MEASUREMENT VALVES G, B, Y, trần sau | Trên mặt đất | Cách ly dầu tới cánh lái để đo rò | - | OFF | - | B | Vừa | chưa làm | chưa làm |
 
@@ -197,156 +197,156 @@ Tắt cả bốn bơm cánh: động cơ tự hút (gravity feed). Lên cao, b�
 
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `lPump1` | L TK PUMPS 1, trần, nút ON/OFF | AC hoặc DC theo bơm | Cấp động cơ 1 từ bình trái và chạy bơm phản lực trái | Áp thấp | FAULT, OFF; FUEL L TK PUMP 1 LO PR | P2, P15 | M, S | Khá | đủ | chưa làm |
-| `lPump2` | L TK PUMPS 2, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2, P15 | M, S | Khá | đủ | chưa làm |
-| `rPump1` | R TK PUMPS 1, trần, nút ON/OFF | như trên | Cấp động cơ 2 từ bình phải | như trên | FAULT, OFF | P2, P15 | M, S | Khá | đủ | chưa làm |
-| `rPump2` | R TK PUMPS 2, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2, P15 | M, S | Khá | đủ | chưa làm |
-| `ctrXfrL` | CTR TK L XFR, trần, nút ON/OFF. **Không phải bơm như A320** | Bơm cánh trái có áp | ON: van chuyển trái theo MODE SEL. OFF: đóng van | Van không theo lệnh | FAULT, OFF | P2, P15 | M, S | Cao | đủ | chưa làm |
-| `ctrXfrR` | CTR TK R XFR, trần, nút ON/OFF | Bơm cánh phải có áp | như bên trái | như trên | FAULT, OFF | P2, P15 | M, S | Cao | đủ | chưa làm |
-| `fuelMode` | MODE SEL, trần, nút AUTO/MAN | - | AUTO: van chuyển tự động. MAN: hai van mở suốt, bình cánh đầy thì dầu tràn qua lỗ thông hơi đầu cánh | Bình giữa còn hơn mức cần khi bình cánh đã vơi | FAULT, MAN trắng | P2, P15 | M, S | Cao | đủ | chưa làm |
-| `xfeed` | X FEED, trần, nút OFF/ON | DC | Nối hai bên đường cấp | Van lệch lệnh | ON trắng, OPEN xanh lá | P2, X | M, B | Khá | đủ | chưa làm |
-| `fuelLo` | Báo L(R) TK LO LVL | Cảm biến khô 30 giây | Báo khi mỗi cánh còn khoảng 750 kg | - | hổ phách, một tiếng chime | X | S | Khá | đủ | chưa làm |
-| `refuelPnl` | Bảng nạp dầu ngoài thân | Trên mặt đất | Nạp đúng số đã chọn | MODE SEL ở MAN lúc nạp: tràn dầu | - | P2 | S, C | Khá | giản lược (xe nạp tự làm, có tràn dầu khi MAN) | chưa làm |
+| `lPump1` | L TK PUMPS 1, trần, nút ON/OFF | AC hoặc DC theo bơm | Cấp động cơ 1 từ bình trái và chạy bơm phản lực trái | Áp thấp | FAULT, OFF; FUEL L TK PUMP 1 LO PR | P2, P15 | M, S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `lPump2` | L TK PUMPS 2, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2, P15 | M, S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `rPump1` | R TK PUMPS 1, trần, nút ON/OFF | như trên | Cấp động cơ 2 từ bình phải | như trên | FAULT, OFF | P2, P15 | M, S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `rPump2` | R TK PUMPS 2, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2, P15 | M, S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ctrXfrL` | CTR TK L XFR, trần, nút ON/OFF. **Không phải bơm như A320** | Bơm cánh trái có áp | ON: van chuyển trái theo MODE SEL. OFF: đóng van | Van không theo lệnh | FAULT, OFF | P2, P15 | M, S | Cao | đủ | đủ (phần logic, chưa có hình) |
+| `ctrXfrR` | CTR TK R XFR, trần, nút ON/OFF | Bơm cánh phải có áp | như bên trái | như trên | FAULT, OFF | P2, P15 | M, S | Cao | đủ | đủ (phần logic, chưa có hình) |
+| `fuelMode` | MODE SEL, trần, nút AUTO/MAN | - | AUTO: van chuyển tự động. MAN: hai van mở suốt, bình cánh đầy thì dầu tràn qua lỗ thông hơi đầu cánh | Bình giữa còn hơn mức cần khi bình cánh đã vơi | FAULT, MAN trắng | P2, P15 | M, S | Cao | đủ | đủ (phần logic, chưa có hình) |
+| `xfeed` | X FEED, trần, nút OFF/ON | DC | Nối hai bên đường cấp | Van lệch lệnh | ON trắng, OPEN xanh lá | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `fuelLo` | Báo L(R) TK LO LVL | Cảm biến khô 30 giây | Báo khi mỗi cánh còn khoảng 750 kg | - | hổ phách, một tiếng chime | X | S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `refuelPnl` | Bảng nạp dầu ngoài thân | Trên mặt đất | Nạp đúng số đã chọn | MODE SEL ở MAN lúc nạp: tràn dầu | - | P2 | S, C | Khá | giản lược (xe nạp tự làm, có tràn dầu khi MAN) | giản lược |
 
 ## 5. APU
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `apuMaster` | APU MASTER SW, trần, nút ON/OFF | DC BAT, dầu từ bên trái | ON: cấp điện ECB, mở cửa gió, SD tự hiện trang APU. OFF: chạy nguội 60 giây nếu vừa lấy khí nén, sau đó tắt, cửa đóng khi dưới 7 % | Tự tắt khi quá nhiệt, dầu thấp, cháy trên mặt đất | FAULT, ON xanh dương | P1, P3, P5, P15 | M, B | Vừa | đủ | chưa làm |
-| `apuStart` | APU START, trần, nút | MASTER ON, cửa gió mở | Đề nổ. Ngắt đề ở 55 %. Sẵn sàng khi trên 99,5 % hoặc 2 giây sau 95 % | Không nổ, treo vòng quay | ON xanh dương, AVAIL xanh lá | P1, P3 | B | Vừa | đủ | chưa làm |
+| `apuMaster` | APU MASTER SW, trần, nút ON/OFF | DC BAT, dầu từ bên trái | ON: cấp điện ECB, mở cửa gió, SD tự hiện trang APU. OFF: chạy nguội 60 giây nếu vừa lấy khí nén, sau đó tắt, cửa đóng khi dưới 7 % | Tự tắt khi quá nhiệt, dầu thấp, cháy trên mặt đất | FAULT, ON xanh dương | P1, P3, P5, P15 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `apuStart` | APU START, trần, nút | MASTER ON, cửa gió mở | Đề nổ. Ngắt đề ở 55 %. Sẵn sàng khi trên 99,5 % hoặc 2 giây sau 95 % | Không nổ, treo vòng quay | ON xanh dương, AVAIL xanh lá | P1, P3 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 
 ## 6. Khí nén, điều hoà, thông gió, tăng áp
 **Khác A320:** A321 chưa có mod 157080 dùng nút **ECON FLOW**, không có núm PACK FLOW ba nấc LO, NORM, HI (M). Phần trăm lưu lượng ở ECON trên A321: chưa đối chiếu, dùng 80 % (U).
 
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `engBleed1` | ENG 1 BLEED, trần, nút ON/OFF | Áp động cơ 1 trên 8 psi | Mở van lấy khí. Tự đóng khi mở khí APU, kéo cần chữa cháy, rò khí, quá nhiệt, quá áp | như mô tả | FAULT, OFF | P2 | M, B | Vừa | đủ | chưa làm |
-| `engBleed2` | ENG 2 BLEED, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2 | M, B | Vừa | đủ | chưa làm |
-| `apuBleed` | APU BLEED, trần, nút ON/OFF | APU trên 95 % | Mở van khí APU, mở X BLEED ở AUTO | Rò khí | FAULT, ON xanh dương | P3, P5 | B | Vừa | đủ | chưa làm |
-| `xBleed` | X BLEED, trần, núm SHUT/AUTO/OPEN | DC | AUTO: mở theo van khí APU | Van lệch lệnh | ECAM BLEED | P2, X | B | Vừa | đủ | chưa làm |
-| `pack1` | PACK 1, trần, nút ON/OFF | Có khí nén | Cấp khí lạnh. Tự đóng khi nổ máy, kéo cần chữa cháy, bật DITCHING | Van lệch lệnh, quá nhiệt | FAULT, OFF | P2, P7 | M, B | Vừa | đủ | chưa làm |
-| `pack2` | PACK 2, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2, P7 | M, B | Vừa | đủ | chưa làm |
-| `econFlow` | ECON FLOW, trần, nút ON/OFF. **Riêng A321** | - | ON: giảm lưu lượng khi ít khách. OFF: lưu lượng thường | - | ON trắng (màu chưa đối chiếu) | P2 | M | Khá | đủ | chưa làm |
-| `hotAir` | HOT AIR, trần, nút ON/OFF | Có khí nén | Cho khí nóng vào van chỉnh từng vùng | Ống trên 88 °C thì khoá, dưới 70 °C mới mở lại | FAULT, OFF | P2 | M, B | Vừa | đủ | chưa làm |
-| `tempCkpt` | Núm nhiệt COCKPIT, trần | - | 18 °C, 24 °C, 30 °C | - | ECAM COND | P2 | B | Vừa | đủ | chưa làm |
-| `tempFwd` | Núm nhiệt FWD CABIN, trần | - | như trên | - | ECAM COND | P2 | B | Vừa | đủ | chưa làm |
-| `tempAft` | Núm nhiệt AFT CABIN, trần | - | như trên | - | ECAM COND | P2 | B | Vừa | đủ | chưa làm |
-| `ramAir` | RAM AIR, trần, nút có nắp | Chênh áp dưới 1 psi | Mở cửa lấy gió ngoài | - | ON trắng | X | B | Vừa | đủ | chưa làm |
-| `blower` | VENTILATION BLOWER, trần, nút AUTO/OVRD | AC 1 | OVRD: dừng quạt thổi, thêm khí điều hoà vào khoang điện tử | Quạt hỏng, luồng gió yếu | FAULT, OVRD | P2, X | M, B | Vừa | giản lược (có nhiệt khoang điện tử, không mô phỏng từng van da) | chưa làm |
-| `extract` | VENTILATION EXTRACT, trần, nút AUTO/OVRD | AC 2 | OVRD: quạt hút chạy theo lệnh trực tiếp | như trên | FAULT, OVRD | P2, X | M, B | Vừa | giản lược (như trên) | chưa làm |
-| `cabFans` | CAB FANS, trần, nút ON/OFF | AC | Hai quạt tuần hoàn khoang | - | OFF | P2 | M, B | Vừa | đủ | chưa làm |
+| `engBleed1` | ENG 1 BLEED, trần, nút ON/OFF | Áp động cơ 1 trên 8 psi | Mở van lấy khí. Tự đóng khi mở khí APU, kéo cần chữa cháy, rò khí, quá nhiệt, quá áp | như mô tả | FAULT, OFF | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `engBleed2` | ENG 2 BLEED, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `apuBleed` | APU BLEED, trần, nút ON/OFF | APU trên 95 % | Mở van khí APU, mở X BLEED ở AUTO | Rò khí | FAULT, ON xanh dương | P3, P5 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `xBleed` | X BLEED, trần, núm SHUT/AUTO/OPEN | DC | AUTO: mở theo van khí APU | Van lệch lệnh | ECAM BLEED | P2, X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `pack1` | PACK 1, trần, nút ON/OFF | Có khí nén | Cấp khí lạnh. Tự đóng khi nổ máy, kéo cần chữa cháy, bật DITCHING | Van lệch lệnh, quá nhiệt | FAULT, OFF | P2, P7 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `pack2` | PACK 2, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, OFF | P2, P7 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `econFlow` | ECON FLOW, trần, nút ON/OFF. **Riêng A321** | - | ON: giảm lưu lượng khi ít khách. OFF: lưu lượng thường | - | ON trắng (màu chưa đối chiếu) | P2 | M | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `hotAir` | HOT AIR, trần, nút ON/OFF | Có khí nén | Cho khí nóng vào van chỉnh từng vùng | Ống trên 88 °C thì khoá, dưới 70 °C mới mở lại | FAULT, OFF | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `tempCkpt` | Núm nhiệt COCKPIT, trần | - | 18 °C, 24 °C, 30 °C | - | ECAM COND | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `tempFwd` | Núm nhiệt FWD CABIN, trần | - | như trên | - | ECAM COND | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `tempAft` | Núm nhiệt AFT CABIN, trần | - | như trên | - | ECAM COND | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ramAir` | RAM AIR, trần, nút có nắp | Chênh áp dưới 1 psi | Mở cửa lấy gió ngoài | - | ON trắng | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `blower` | VENTILATION BLOWER, trần, nút AUTO/OVRD | AC 1 | OVRD: dừng quạt thổi, thêm khí điều hoà vào khoang điện tử | Quạt hỏng, luồng gió yếu | FAULT, OVRD | P2, X | M, B | Vừa | giản lược (có nhiệt khoang điện tử, không mô phỏng từng van da) | giản lược |
+| `extract` | VENTILATION EXTRACT, trần, nút AUTO/OVRD | AC 2 | OVRD: quạt hút chạy theo lệnh trực tiếp | như trên | FAULT, OVRD | P2, X | M, B | Vừa | giản lược (như trên) | giản lược |
+| `cabFans` | CAB FANS, trần, nút ON/OFF | AC | Hai quạt tuần hoàn khoang | - | OFF | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `cargoVent` | CARGO HEAT, AFT ISOL VALVE, HOT AIR khoang hàng (tuỳ chọn) | - | Thông gió, sưởi khoang hàng | - | FAULT, OFF | - | M, B | Vừa | chưa làm | chưa làm |
-| `ldgElev` | LDG ELEV, trần, núm AUTO, -2 tới 14 nghìn ft | - | AUTO: độ cao sân đến từ máy tính bay | Không có dữ liệu sân đến | LDG ELEV AUTO hoặc MAN trên ECAM | P2, P11 | B | Vừa | đủ | chưa làm |
-| `pressMode` | MODE SEL tăng áp, trần, nút AUTO/MAN | - | MAN: tự chỉnh van xả bằng cần | Cả hai bộ điều khiển hỏng | FAULT, MAN | P2, X | M, B | Vừa | đủ | chưa làm |
-| `manVs` | MAN V/S CTL, trần, cần UP/DN | MODE SEL ở MAN | Mở, đóng van xả | - | ECAM PRESS | X | B | Vừa | đủ | chưa làm |
-| `ditching` | DITCHING, trần, nút có nắp | - | Đóng van xả, RAM AIR, van thông gió, van pack | - | ON trắng | X | B | Vừa | đủ | chưa làm |
-| `pressAuto` | Tăng áp tự động | Một trong hai bộ điều khiển | Tiền tăng áp 400 ft/phút tới 0,1 psi khi đặt lực cất cánh, xuống tối đa 750 ft/phút, van xả mở 55 giây sau chạm đất, van an toàn 8,6 psi | Trên 9.550 ft cabin: báo động đỏ | CAB PR EXCESS CAB ALT | P8, P13 | B | Vừa | đủ | chưa làm |
+| `ldgElev` | LDG ELEV, trần, núm AUTO, -2 tới 14 nghìn ft | - | AUTO: độ cao sân đến từ máy tính bay | Không có dữ liệu sân đến | LDG ELEV AUTO hoặc MAN trên ECAM | P2, P11 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `pressMode` | MODE SEL tăng áp, trần, nút AUTO/MAN | - | MAN: tự chỉnh van xả bằng cần | Cả hai bộ điều khiển hỏng | FAULT, MAN | P2, X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `manVs` | MAN V/S CTL, trần, cần UP/DN | MODE SEL ở MAN | Mở, đóng van xả | - | ECAM PRESS | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ditching` | DITCHING, trần, nút có nắp | - | Đóng van xả, RAM AIR, van thông gió, van pack | - | ON trắng | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `pressAuto` | Tăng áp tự động | Một trong hai bộ điều khiển | Tiền tăng áp 400 ft/phút tới 0,1 psi khi đặt lực cất cánh, xuống tối đa 750 ft/phút, van xả mở 55 giây sau chạm đất, van an toàn 8,6 psi | Trên 9.550 ft cabin: báo động đỏ | CAB PR EXCESS CAB ALT | P8, P13 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 
 ## 7. Chống băng, mưa
 Điều kiện đóng băng: nhiệt độ ngoài trời (mặt đất) hoặc nhiệt độ tổng (trên không) từ 10 °C trở xuống và có hơi ẩm nhìn thấy (B).
 
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `wingAi` | WING A.ICE, trần, nút ON/OFF | Khí nén | Sưởi cánh trước. Trên mặt đất chỉ mở 30 giây để thử | Van lệch lệnh, áp thấp | FAULT, ON xanh dương; memo WING A. ICE | P2, P9, P12 | B | Vừa | đủ | chưa làm |
-| `engAi1` | ENG 1 A.ICE, trần, nút ON/OFF | Khí của chính động cơ | Sưởi miệng hút, tự bật đánh lửa liên tục, nâng ga nhỏ | Van lệch lệnh. Mất điện thì van mở | FAULT, ON; memo ENG A. ICE | P5, P9, P12 | B | Vừa | đủ | chưa làm |
-| `engAi2` | ENG 2 A.ICE, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, ON | P5, P9, P12 | B | Vừa | đủ | chưa làm |
-| `probeHeat` | PROBE/WINDOW HEAT, trần, nút AUTO/ON | AC | AUTO: tự sưởi khi một động cơ chạy hoặc đang bay | Ống đo đóng băng khi không sưởi | ON xanh dương | P2 | B | Vừa | đủ | chưa làm |
-| `wiperL` | WIPER trái, trần, núm OFF/SLOW/FAST | Dưới 230 kt | Gạt kính trái | - | - | P7, P12 | M, B | Vừa | đủ | chưa làm |
-| `wiperR` | WIPER phải, trần, núm OFF/SLOW/FAST | như trên | Gạt kính phải | - | - | P7, P12 | M, B | Vừa | đủ | chưa làm |
-| `rainRepL` | RAIN RPLNT trái, trần, nút | Mưa vừa trở lên | Phun chất đẩy nước | Phun lên kính khô thì bám mờ | - | P12 | B | Vừa | giản lược (một nút cho mỗi bên, lượng chai không cạn) | chưa làm |
-| `rainRepR` | RAIN RPLNT phải, trần, nút | Mưa vừa trở lên | Phun chất đẩy nước | Phun lên kính khô thì bám mờ | - | P12 | B | Vừa | giản lược (một nút cho mỗi bên, lượng chai không cạn) | chưa làm |
+| `wingAi` | WING A.ICE, trần, nút ON/OFF | Khí nén | Sưởi cánh trước. Trên mặt đất chỉ mở 30 giây để thử | Van lệch lệnh, áp thấp | FAULT, ON xanh dương; memo WING A. ICE | P2, P9, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `engAi1` | ENG 1 A.ICE, trần, nút ON/OFF | Khí của chính động cơ | Sưởi miệng hút, tự bật đánh lửa liên tục, nâng ga nhỏ | Van lệch lệnh. Mất điện thì van mở | FAULT, ON; memo ENG A. ICE | P5, P9, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `engAi2` | ENG 2 A.ICE, trần, nút ON/OFF | như trên | như trên | như trên | FAULT, ON | P5, P9, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `probeHeat` | PROBE/WINDOW HEAT, trần, nút AUTO/ON | AC | AUTO: tự sưởi khi một động cơ chạy hoặc đang bay | Ống đo đóng băng khi không sưởi | ON xanh dương | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `wiperL` | WIPER trái, trần, núm OFF/SLOW/FAST | Dưới 230 kt | Gạt kính trái | - | - | P7, P12 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `wiperR` | WIPER phải, trần, núm OFF/SLOW/FAST | như trên | Gạt kính phải | - | - | P7, P12 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `rainRepL` | RAIN RPLNT trái, trần, nút | Mưa vừa trở lên | Phun chất đẩy nước | Phun lên kính khô thì bám mờ | - | P12 | B | Vừa | giản lược (một nút cho mỗi bên, lượng chai không cạn) | giản lược |
+| `rainRepR` | RAIN RPLNT phải, trần, nút | Mưa vừa trở lên | Phun chất đẩy nước | Phun lên kính khô thì bám mờ | - | P12 | B | Vừa | giản lược (một nút cho mỗi bên, lượng chai không cạn) | giản lược |
 
 ## 8. Chữa cháy
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `engFire1` | ENG 1 FIRE, trần, nút có nắp | Luôn có | Nhả nút: tắt còi, mở kíp nổ bình, đóng van dầu, van thuỷ lực, van khí, van pack, ngắt máy phát, cắt điện FADEC | - | FIRE đỏ | P2, X | M, B | Vừa | đủ | chưa làm |
-| `agent1a` | AGENT 1 động cơ 1, trần, nút | Đã nhả nút FIRE | Xả bình 1 | Hết áp bình | SQUIB trắng, DISCH hổ phách | X | M, B | Vừa | đủ | chưa làm |
-| `agent1b` | AGENT 2 động cơ 1, trần, nút | như trên | Xả bình 2 | như trên | SQUIB, DISCH | X | M, B | Vừa | đủ | chưa làm |
-| `fireTest1` | TEST động cơ 1, trần, nút giữ | DC | Thử vòng dò, kíp, đèn, còi | Vòng dò hỏng | FIRE, SQUIB, DISCH, MASTER WARN, FIRE trên bảng ENG | P2 | M, B | Vừa | đủ | chưa làm |
-| `engFire2` | ENG 2 FIRE, trần, nút có nắp | như động cơ 1 | như động cơ 1 | - | FIRE đỏ | P2, X | M, B | Vừa | đủ | chưa làm |
-| `agent2a` | AGENT 1 động cơ 2 | như trên | như trên | như trên | SQUIB, DISCH | X | M, B | Vừa | đủ | chưa làm |
-| `agent2b` | AGENT 2 động cơ 2 | như trên | như trên | như trên | SQUIB, DISCH | X | M, B | Vừa | đủ | chưa làm |
-| `fireTest2` | TEST động cơ 2 | như trên | như trên | như trên | như trên | P2 | M, B | Vừa | đủ | chưa làm |
-| `apuFire` | APU FIRE, trần, nút có nắp | Luôn có | Tắt APU, đóng van dầu và van khí, ngắt máy phát. Trên mặt đất cháy thì tự tắt và tự xả | - | FIRE đỏ | P1, X | M, B | Vừa | đủ | chưa làm |
-| `apuAgent` | AGENT APU | Đã nhả nút | Xả bình APU | - | SQUIB, DISCH | X | M, B | Vừa | đủ | chưa làm |
-| `apuTest` | TEST APU | DC | Thử. Không có AC thì chỉ đèn trên bảng sáng | - | như động cơ | P1 | M, B | Vừa | đủ | chưa làm |
-| `cargoFwd` | CARGO SMOKE DISCH FWD, trần, có nắp | - | Xả bình vào khoang trước | - | SMOKE đỏ, DISCH | X | M, B | Vừa | đủ | chưa làm |
-| `cargoAft` | CARGO SMOKE DISCH AFT, trần, có nắp | - | Xả bình vào khoang sau và khoang rời | - | SMOKE đỏ, DISCH | X | M, B | Vừa | đủ | chưa làm |
-| `cargoTest` | CARGO SMOKE TEST, trần, nút giữ | DC | Thử đầu dò và đèn | - | SMOKE, DISCH | P2 | B | Vừa | đủ | chưa làm |
+| `engFire1` | ENG 1 FIRE, trần, nút có nắp | Luôn có | Nhả nút: tắt còi, mở kíp nổ bình, đóng van dầu, van thuỷ lực, van khí, van pack, ngắt máy phát, cắt điện FADEC | - | FIRE đỏ | P2, X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `agent1a` | AGENT 1 động cơ 1, trần, nút | Đã nhả nút FIRE | Xả bình 1 | Hết áp bình | SQUIB trắng, DISCH hổ phách | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `agent1b` | AGENT 2 động cơ 1, trần, nút | như trên | Xả bình 2 | như trên | SQUIB, DISCH | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fireTest1` | TEST động cơ 1, trần, nút giữ | DC | Thử vòng dò, kíp, đèn, còi | Vòng dò hỏng | FIRE, SQUIB, DISCH, MASTER WARN, FIRE trên bảng ENG | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `engFire2` | ENG 2 FIRE, trần, nút có nắp | như động cơ 1 | như động cơ 1 | - | FIRE đỏ | P2, X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `agent2a` | AGENT 1 động cơ 2 | như trên | như trên | như trên | SQUIB, DISCH | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `agent2b` | AGENT 2 động cơ 2 | như trên | như trên | như trên | SQUIB, DISCH | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fireTest2` | TEST động cơ 2 | như trên | như trên | như trên | như trên | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `apuFire` | APU FIRE, trần, nút có nắp | Luôn có | Tắt APU, đóng van dầu và van khí, ngắt máy phát. Trên mặt đất cháy thì tự tắt và tự xả | - | FIRE đỏ | P1, X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `apuAgent` | AGENT APU | Đã nhả nút | Xả bình APU | - | SQUIB, DISCH | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `apuTest` | TEST APU | DC | Thử. Không có AC thì chỉ đèn trên bảng sáng | - | như động cơ | P1 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `cargoFwd` | CARGO SMOKE DISCH FWD, trần, có nắp | - | Xả bình vào khoang trước | - | SMOKE đỏ, DISCH | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `cargoAft` | CARGO SMOKE DISCH AFT, trần, có nắp | - | Xả bình vào khoang sau và khoang rời | - | SMOKE đỏ, DISCH | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `cargoTest` | CARGO SMOKE TEST, trần, nút giữ | DC | Thử đầu dò và đèn | - | SMOKE, DISCH | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 
 ## 9. ADIRS, máy tính điều khiển, GPWS, ghi âm
 Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR). Căn chỉnh khoảng 10 phút ở vĩ độ này là số của K. Game có chế độ căn nhanh như máy bay cũ, và ghi rõ là đã rút ngắn.
 
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `ir1` | IR 1 MODE, trần, núm OFF/NAV/ATT | AC, DC hoặc ắc quy | NAV: căn chỉnh rồi dẫn đường. ATT: chỉ còn tư thế và hướng nhập tay | Dời máy bay khi đang căn thì phải căn lại | ALIGN, FAULT, OFF; ON BAT hổ phách khi thử ắc quy lúc bật | P2, P16 | M, B | Vừa | đủ | chưa làm |
-| `ir2` | IR 2 MODE, trần, núm OFF/NAV/ATT | như IR 1 | như IR 1 | như IR 1 | như IR 1 | P2, P16 | M, B | Vừa | đủ | chưa làm |
-| `ir3` | IR 3 MODE, trần, núm OFF/NAV/ATT | như IR 1 | Dự phòng cho hai bên qua núm chuyển | như IR 1 | như IR 1 | P2, P16 | M, B | Vừa | đủ | chưa làm |
-| `irPb1` | IR 1 pb, trần | IR 1 ở NAV | Ngắt dữ liệu quán tính 1 | Hỏng: FAULT sáng. Nháy: chỉ còn dùng được ở ATT | FAULT, OFF | X | B | Vừa | đủ | chưa làm |
-| `irPb2` | IR 2 pb, trần | như trên | như trên cho bộ 2 | như trên | FAULT, OFF | X | B | Vừa | đủ | chưa làm |
-| `irPb3` | IR 3 pb, trần | như trên | như trên cho bộ 3 | như trên | FAULT, OFF | X | B | Vừa | đủ | chưa làm |
-| `adr1` | ADR 1 pb, trần | Bộ 1 có điện | Ngắt dữ liệu khí 1 | Hỏng dữ liệu khí | FAULT, OFF | X | M, B | Vừa | đủ | chưa làm |
-| `adr2` | ADR 2 pb, trần | như trên | như trên cho bộ 2 | như trên | FAULT, OFF | X | M, B | Vừa | đủ | chưa làm |
-| `adr3` | ADR 3 pb, trần | như trên | như trên cho bộ 3 | như trên | FAULT, OFF | X | M, B | Vừa | đủ | chưa làm |
-| `adirsKbd` | Màn hình và bàn phím ADIRS, trần (đời CDU cũ) | - | Đọc vị trí, gió, hướng, lỗi; nhập vị trí | - | số trên màn | - | K | Thấp | giản lược (đọc được dữ liệu, nhập vị trí chỉ qua MCDU) | chưa làm |
-| `elac1` | ELAC 1, trần, nút ON/OFF | DC ESS | Lái cánh liệng và cánh nâng. Tắt rồi bật để đặt lại | Hỏng: ELAC 2 thay | FAULT, OFF | P2, X | M, B | Khá | đủ | chưa làm |
-| `elac2` | ELAC 2, trần, nút ON/OFF | DC 2 | Bình thường giữ phần cánh nâng | Hỏng: ELAC 1 thay | FAULT, OFF | P2, X | M, B | Khá | đủ | chưa làm |
-| `sec1` | SEC 1, trần, nút ON/OFF | DC ESS | Lái spoiler, dự phòng cánh nâng | Mất cặp spoiler tương ứng | FAULT, OFF | P2, X | M, B | Khá | đủ | chưa làm |
-| `sec2` | SEC 2, trần, nút ON/OFF | DC 2 | như SEC 1 | như trên | FAULT, OFF | P2, X | M, B | Khá | đủ | chưa làm |
-| `sec3` | SEC 3, trần, nút ON/OFF | DC 2 | Lái spoiler | như trên. Mất cả ba SEC: Alternate | FAULT, OFF | P2, X | M, B | Khá | đủ | chưa làm |
-| `fac1` | FAC 1, trần, nút ON/OFF | AC ESS, DC ESS | Giảm lắc, phối hợp rẽ, trim bánh lái hướng, tính tốc độ giới hạn, phát hiện alpha floor | Hỏng: FAC 2 thay | FAULT, OFF | P2, X | M, B | Khá | đủ | chưa làm |
-| `fac2` | FAC 2, trần, nút ON/OFF | AC 2, DC 2 | như FAC 1 | như trên | FAULT, OFF | P2, X | M, B | Khá | đủ | chưa làm |
-| `gpwsSys` | GPWS SYS, trần, nút ON/OFF | AC | Bật các chế độ 1 tới 5 | Mất độ cao vô tuyến 1 | FAULT, OFF | P2 | M, B | Khá | đủ | chưa làm |
-| `gpwsTerr` | GPWS TERR, trần, nút ON/OFF | Vị trí tốt | Cảnh báo địa hình phía trước | Vị trí kém | FAULT, OFF | P2 | M, B | Khá | đủ | chưa làm |
-| `gpwsGs` | GPWS G/S MODE, trần, nút ON/OFF | - | Tắt cảnh báo dưới glideslope | - | OFF | X | M, B | Khá | đủ | chưa làm |
-| `gpwsFlap` | GPWS FLAP MODE, trần, nút ON/OFF | - | Tắt cảnh báo TOO LOW FLAPS | - | OFF | X | M, B | Khá | đủ | chưa làm |
-| `gpwsLdg3` | LDG FLAP 3, trần, nút ON/OFF | - | Cho hạ cánh CONF 3: không báo flaps, memo đổi thành CONF 3 | Quên bấm khi hạ CONF 3: có tiếng TOO LOW FLAPS | ON trắng | P11, P12 | M, B | Khá | đủ | chưa làm |
-| `rcdrGnd` | RCDR GND CTL, trần, nút ON/AUTO | Trên mặt đất | ON: bật máy ghi trước khi nổ máy | - | ON xanh dương | P2 | M, B | Vừa | đủ | chưa làm |
-| `cvrErase` | CVR ERASE, trần, giữ 2 giây | Mặt đất, phanh đỗ | Xoá băng ghi âm | - | tiếng tút | - | B | Vừa | giản lược (không có băng thật) | chưa làm |
-| `cvrTest` | CVR TEST, trần, giữ | Mặt đất, phanh đỗ | Thử máy ghi | - | tiếng tút | P2 | M, B | Vừa | đủ | chưa làm |
-| `evacCmd` | EVAC COMMAND, trần, nút có nắp | - | Còi sơ tán trong khoang | - | EVAC đỏ, ON | X | B | Vừa | đủ | chưa làm |
-| `evacHorn` | EVAC HORN SHUT OFF | - | Tắt còi trong buồng lái | - | - | X | B | Vừa | đủ | chưa làm |
-| `evacSw` | Công tắc CAPT & PURS / CAPT | - | Chọn ai được ra lệnh sơ tán | - | - | P2 | B | Vừa | giản lược (không có tiếp viên trưởng ra lệnh) | chưa làm |
+| `ir1` | IR 1 MODE, trần, núm OFF/NAV/ATT | AC, DC hoặc ắc quy | NAV: căn chỉnh rồi dẫn đường. ATT: chỉ còn tư thế và hướng nhập tay | Dời máy bay khi đang căn thì phải căn lại | ALIGN, FAULT, OFF; ON BAT hổ phách khi thử ắc quy lúc bật | P2, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ir2` | IR 2 MODE, trần, núm OFF/NAV/ATT | như IR 1 | như IR 1 | như IR 1 | như IR 1 | P2, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ir3` | IR 3 MODE, trần, núm OFF/NAV/ATT | như IR 1 | Dự phòng cho hai bên qua núm chuyển | như IR 1 | như IR 1 | P2, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `irPb1` | IR 1 pb, trần | IR 1 ở NAV | Ngắt dữ liệu quán tính 1 | Hỏng: FAULT sáng. Nháy: chỉ còn dùng được ở ATT | FAULT, OFF | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `irPb2` | IR 2 pb, trần | như trên | như trên cho bộ 2 | như trên | FAULT, OFF | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `irPb3` | IR 3 pb, trần | như trên | như trên cho bộ 3 | như trên | FAULT, OFF | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `adr1` | ADR 1 pb, trần | Bộ 1 có điện | Ngắt dữ liệu khí 1 | Hỏng dữ liệu khí | FAULT, OFF | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `adr2` | ADR 2 pb, trần | như trên | như trên cho bộ 2 | như trên | FAULT, OFF | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `adr3` | ADR 3 pb, trần | như trên | như trên cho bộ 3 | như trên | FAULT, OFF | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `adirsKbd` | Màn hình và bàn phím ADIRS, trần (đời CDU cũ) | - | Đọc vị trí, gió, hướng, lỗi; nhập vị trí | - | số trên màn | - | K | Thấp | giản lược (đọc được dữ liệu, nhập vị trí chỉ qua MCDU) | giản lược |
+| `elac1` | ELAC 1, trần, nút ON/OFF | DC ESS | Lái cánh liệng và cánh nâng. Tắt rồi bật để đặt lại | Hỏng: ELAC 2 thay | FAULT, OFF | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `elac2` | ELAC 2, trần, nút ON/OFF | DC 2 | Bình thường giữ phần cánh nâng | Hỏng: ELAC 1 thay | FAULT, OFF | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `sec1` | SEC 1, trần, nút ON/OFF | DC ESS | Lái spoiler, dự phòng cánh nâng | Mất cặp spoiler tương ứng | FAULT, OFF | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `sec2` | SEC 2, trần, nút ON/OFF | DC 2 | như SEC 1 | như trên | FAULT, OFF | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `sec3` | SEC 3, trần, nút ON/OFF | DC 2 | Lái spoiler | như trên. Mất cả ba SEC: Alternate | FAULT, OFF | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `fac1` | FAC 1, trần, nút ON/OFF | AC ESS, DC ESS | Giảm lắc, phối hợp rẽ, trim bánh lái hướng, tính tốc độ giới hạn, phát hiện alpha floor | Hỏng: FAC 2 thay | FAULT, OFF | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `fac2` | FAC 2, trần, nút ON/OFF | AC 2, DC 2 | như FAC 1 | như trên | FAULT, OFF | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `gpwsSys` | GPWS SYS, trần, nút ON/OFF | AC | Bật các chế độ 1 tới 5 | Mất độ cao vô tuyến 1 | FAULT, OFF | P2 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `gpwsTerr` | GPWS TERR, trần, nút ON/OFF | Vị trí tốt | Cảnh báo địa hình phía trước | Vị trí kém | FAULT, OFF | P2 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `gpwsGs` | GPWS G/S MODE, trần, nút ON/OFF | - | Tắt cảnh báo dưới glideslope | - | OFF | X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `gpwsFlap` | GPWS FLAP MODE, trần, nút ON/OFF | - | Tắt cảnh báo TOO LOW FLAPS | - | OFF | X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `gpwsLdg3` | LDG FLAP 3, trần, nút ON/OFF | - | Cho hạ cánh CONF 3: không báo flaps, memo đổi thành CONF 3 | Quên bấm khi hạ CONF 3: có tiếng TOO LOW FLAPS | ON trắng | P11, P12 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `rcdrGnd` | RCDR GND CTL, trần, nút ON/AUTO | Trên mặt đất | ON: bật máy ghi trước khi nổ máy | - | ON xanh dương | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `cvrErase` | CVR ERASE, trần, giữ 2 giây | Mặt đất, phanh đỗ | Xoá băng ghi âm | - | tiếng tút | - | B | Vừa | giản lược (không có băng thật) | giản lược |
+| `cvrTest` | CVR TEST, trần, giữ | Mặt đất, phanh đỗ | Thử máy ghi | - | tiếng tút | P2 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `evacCmd` | EVAC COMMAND, trần, nút có nắp | - | Còi sơ tán trong khoang | - | EVAC đỏ, ON | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `evacHorn` | EVAC HORN SHUT OFF | - | Tắt còi trong buồng lái | - | - | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `evacSw` | Công tắc CAPT & PURS / CAPT | - | Chọn ai được ra lệnh sơ tán | - | - | P2 | B | Vừa | giản lược (không có tiếp viên trưởng ra lệnh) | giản lược |
 
 ## 10. Oxy, tín hiệu khoang, liên lạc, đèn
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `crewOxy` | CREW SUPPLY, trần, nút ON/OFF | DC | Mở van oxy tổ bay | Áp chai thấp | OFF trắng; OXY LO PR trên trang DOOR | P2, P16 | M, B | Vừa | đủ | chưa làm |
-| `maskMan` | MASK MAN ON, trần, nút có nắp | DC | Thả mặt nạ khoang khách. Tự thả khi cabin trên 14.000 ft | - | PASSENGER SYS ON | X | B | Vừa | đủ | chưa làm |
-| `oxyMask` | Mặt nạ tổ bay (hai hộp cạnh ghế, bấm thử) | Có áp oxy | Thử dòng oxy | Không có áp | cờ vàng | P2 | B | Thấp | giản lược (chỉ có bước thử) | chưa làm |
-| `seatBelts` | SEAT BELTS, trần, công tắc ON/OFF (hoặc AUTO) | - | Báo thắt dây | - | memo SEAT BELTS xanh lá | P3, P15 | M, B | Vừa | đủ | chưa làm |
-| `noSmoking` | NO SMOKING, trần, công tắc ON/AUTO/OFF | - | Báo cấm hút, đèn EXIT | - | memo NO SMOKING | P2, P16 | M, B | Vừa | đủ | chưa làm |
-| `emerExitLt` | EMER EXIT LT, trần, công tắc ON/ARM/OFF | - | ARM: tự sáng khi mất điện | Ở OFF: đèn OFF nhắc | OFF hổ phách | P2, P16 | M, B | Vừa | đủ | chưa làm |
-| `callMech` | CALLS MECH, trần, nút giữ | DC | Còi gọi thợ máy ngoài thân | - | - | P3 | B | Vừa | đủ | chưa làm |
-| `callFwd` | CALLS FWD, trần | DC | Gọi tiếp viên trước | - | ATT trên bảng âm thanh | P7 | B | Vừa | đủ | chưa làm |
-| `callAft` | CALLS AFT, trần | DC | Gọi tiếp viên sau | - | như trên | P7 | B | Vừa | đủ | chưa làm |
+| `crewOxy` | CREW SUPPLY, trần, nút ON/OFF | DC | Mở van oxy tổ bay | Áp chai thấp | OFF trắng; OXY LO PR trên trang DOOR | P2, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `maskMan` | MASK MAN ON, trần, nút có nắp | DC | Thả mặt nạ khoang khách. Tự thả khi cabin trên 14.000 ft | - | PASSENGER SYS ON | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `oxyMask` | Mặt nạ tổ bay (hai hộp cạnh ghế, bấm thử) | Có áp oxy | Thử dòng oxy | Không có áp | cờ vàng | P2 | B | Thấp | giản lược (chỉ có bước thử) | giản lược |
+| `seatBelts` | SEAT BELTS, trần, công tắc ON/OFF (hoặc AUTO) | - | Báo thắt dây | - | memo SEAT BELTS xanh lá | P3, P15 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `noSmoking` | NO SMOKING, trần, công tắc ON/AUTO/OFF | - | Báo cấm hút, đèn EXIT | - | memo NO SMOKING | P2, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `emerExitLt` | EMER EXIT LT, trần, công tắc ON/ARM/OFF | - | ARM: tự sáng khi mất điện | Ở OFF: đèn OFF nhắc | OFF hổ phách | P2, P16 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `callMech` | CALLS MECH, trần, nút giữ | DC | Còi gọi thợ máy ngoài thân | - | - | P3 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `callFwd` | CALLS FWD, trần | DC | Gọi tiếp viên trước | - | ATT trên bảng âm thanh | P7 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `callAft` | CALLS AFT, trần | DC | Gọi tiếp viên sau | - | như trên | P7 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `callExit` | CALLS EXIT, trần (A321 có cửa giữa thân, sự tồn tại của nút trên cấu hình này chưa đối chiếu) | DC | Gọi tiếp viên khu cửa 2, 3 | - | như trên | - | K | Thấp | chưa làm | chưa làm |
-| `callAll` | CALLS ALL, trần | DC | Gọi mọi trạm | - | như trên | P7 | B | Vừa | đủ | chưa làm |
-| `callEmer` | CALLS EMER, trần, có nắp | DC | Gọi khẩn | - | ON trắng, CALL hổ phách nháy | X | B | Vừa | đủ | chưa làm |
-| `strobe` | STROBE, trần, ON/AUTO/OFF | AC | AUTO: tự nháy khi rời đất | - | memo STROBE LT OFF khi tắt trên không | P2, P7 | B | Vừa | đủ | chưa làm |
-| `beacon` | BEACON, trần, ON/OFF | AC | Đèn đỏ thân trên và dưới. Phải bật trước khi đẩy hoặc nổ máy | - | - | P3, P15 | B | Vừa | đủ | chưa làm |
-| `navLogo` | NAV & LOGO, trần, 2/1/OFF | AC | Đèn đầu cánh, đuôi. Logo sáng khi càng nén hoặc cánh trước đã thả | - | - | P1, P16 | B | Vừa | đủ | chưa làm |
-| `wingLt` | WING, trần, ON/OFF | AC | Soi mép trước cánh | - | - | P12 | B | Vừa | đủ | chưa làm |
-| `rwyTurn` | RWY TURN OFF, trần, ON/OFF | AC, càng thả | Hai đèn chéo ở càng mũi | - | - | P6, P14 | B | Vừa | đủ | chưa làm |
-| `landLtL` | LAND L, trần, ON/OFF/RETRACT | AC, dưới tốc độ gió cho phép | Thả và bật đèn hạ cánh trái ở gốc cánh | - | memo LDG LT | P7, P9, P14 | B | Vừa | đủ | chưa làm |
-| `landLtR` | LAND R, trần, ON/OFF/RETRACT | như trên | như trên, bên phải | - | memo LDG LT | P7, P9, P14 | B | Vừa | đủ | chưa làm |
-| `noseLt` | NOSE, trần, TO/TAXI/OFF | AC, càng thả | Đèn lăn, đèn cất cánh. Tắt khi thu càng | - | - | P6, P7, P14 | B | Vừa | đủ | chưa làm |
-| `ovhdInteg` | OVHD INTEG LT, trần, núm | AC | Sáng chữ bảng trần | - | - | P2 | B | Vừa | đủ | chưa làm |
-| `annLt` | ANN LT, trần, TEST/BRT/DIM | DC | TEST: mọi đèn báo sáng | Bóng cháy lộ ra khi thử | mọi đèn | P2 | B | Vừa | đủ | chưa làm |
-| `domeLt` | DOME, trần, BRT/DIM/OFF | DC | Đèn trần buồng lái | - | - | P1 | B | Vừa | đủ | chưa làm |
-| `stbyCompass` | STBY COMPASS LT, trần, ON/OFF | DC | Đèn la bàn | - | - | - | B | Vừa | đủ | chưa làm |
-| `readingLt` | Đèn đọc trần, hai núm | DC | Đèn đọc | - | - | - | B | Vừa | giản lược (sáng tối, không xoay hướng) | chưa làm |
+| `callAll` | CALLS ALL, trần | DC | Gọi mọi trạm | - | như trên | P7 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `callEmer` | CALLS EMER, trần, có nắp | DC | Gọi khẩn | - | ON trắng, CALL hổ phách nháy | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `strobe` | STROBE, trần, ON/AUTO/OFF | AC | AUTO: tự nháy khi rời đất | - | memo STROBE LT OFF khi tắt trên không | P2, P7 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `beacon` | BEACON, trần, ON/OFF | AC | Đèn đỏ thân trên và dưới. Phải bật trước khi đẩy hoặc nổ máy | - | - | P3, P15 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `navLogo` | NAV & LOGO, trần, 2/1/OFF | AC | Đèn đầu cánh, đuôi. Logo sáng khi càng nén hoặc cánh trước đã thả | - | - | P1, P16 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `wingLt` | WING, trần, ON/OFF | AC | Soi mép trước cánh | - | - | P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `rwyTurn` | RWY TURN OFF, trần, ON/OFF | AC, càng thả | Hai đèn chéo ở càng mũi | - | - | P6, P14 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `landLtL` | LAND L, trần, ON/OFF/RETRACT | AC, dưới tốc độ gió cho phép | Thả và bật đèn hạ cánh trái ở gốc cánh | - | memo LDG LT | P7, P9, P14 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `landLtR` | LAND R, trần, ON/OFF/RETRACT | như trên | như trên, bên phải | - | memo LDG LT | P7, P9, P14 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `noseLt` | NOSE, trần, TO/TAXI/OFF | AC, càng thả | Đèn lăn, đèn cất cánh. Tắt khi thu càng | - | - | P6, P7, P14 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ovhdInteg` | OVHD INTEG LT, trần, núm | AC | Sáng chữ bảng trần | - | - | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `annLt` | ANN LT, trần, TEST/BRT/DIM | DC | TEST: mọi đèn báo sáng | Bóng cháy lộ ra khi thử | mọi đèn | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `domeLt` | DOME, trần, BRT/DIM/OFF | DC | Đèn trần buồng lái | - | - | P1 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `stbyCompass` | STBY COMPASS LT, trần, ON/OFF | DC | Đèn la bàn | - | - | - | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `readingLt` | Đèn đọc trần, hai núm | DC | Đèn đọc | - | - | - | B | Vừa | giản lược (sáng tối, không xoay hướng) | giản lược |
 
 ## 11. Động cơ trên trần và trần sau
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `manStart1` | ENG MAN START 1, trần, nút có nắp | MODE ở IGN hoặc CRANK, có khí nén, N2 dưới 20 % | Mở van đề cho kiểu nổ máy tay | Van đề không mở | ON xanh dương | X | B | Vừa | đủ | chưa làm |
-| `manStart2` | ENG MAN START 2, trần, nút có nắp | như trên | như trên, động cơ 2 | như trên | ON | X | B | Vừa | đủ | chưa làm |
+| `manStart1` | ENG MAN START 1, trần, nút có nắp | MODE ở IGN hoặc CRANK, có khí nén, N2 dưới 20 % | Mở van đề cho kiểu nổ máy tay | Van đề không mở | ON xanh dương | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `manStart2` | ENG MAN START 2, trần, nút có nắp | như trên | như trên, động cơ 2 | như trên | ON | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `n1Mode1` | ENG N1 MODE 1, trần, nút | Mất EPR (chỉ động cơ khác). Trên CFM56 | Không có tác dụng vì CFM56 vốn điều khiển theo N1. Có lắp trên cấu hình CFM hay không: chưa đối chiếu | - | ON | - | K | Thấp | chưa làm | chưa làm |
 | `n1Mode2` | ENG N1 MODE 2, trần, nút | như trên | như trên | - | ON | - | K | Thấp | chưa làm | chưa làm |
-| `fadecGnd1` | ENG 1 FADEC GND PWR, trần sau, có nắp | Mặt đất | Cấp điện FADEC khi máy tắt | - | ON xanh dương | - | B | Vừa | đủ | chưa làm |
-| `fadecGnd2` | ENG 2 FADEC GND PWR, trần sau, có nắp | như trên | như trên | - | ON | - | B | Vừa | đủ | chưa làm |
+| `fadecGnd1` | ENG 1 FADEC GND PWR, trần sau, có nắp | Mặt đất | Cấp điện FADEC khi máy tắt | - | ON xanh dương | - | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fadecGnd2` | ENG 2 FADEC GND PWR, trần sau, có nắp | như trên | như trên | - | ON | - | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `cbPanel` | Bảng cầu dao trần và sau ghế phải | - | Cắt từng mạch | - | C/B TRIPPED trên ECAM | X | M, B | Vừa | chưa làm | chưa làm |
-| `elt` | ELT, trần sau, ON/ARM/OFF | - | Máy phát định vị khẩn | - | - | P2 | B | Vừa | giản lược (chỉ đổi đèn) | chưa làm |
+| `elt` | ELT, trần sau, ON/ARM/OFF | - | Máy phát định vị khẩn | - | - | P2 | B | Vừa | giản lược (chỉ đổi đèn) | giản lược |
 | `ckptDoorPnl` | Bảng đèn cửa buồng lái, trần | - | Báo khoá, cảm biến áp | - | STRIKE, CHAN | - | M, B | Vừa | chưa làm | chưa làm |
 | `apuAutoext` | APU AUTOEXTING TEST và RESET, trần sau | Mặt đất | Thử tự chữa cháy APU | - | OK, ON | P1 | B | Vừa | chưa làm | chưa làm |
 | `svceInt` | SVCE INT OVRD, trần sau | Mặt đất | Bật thoại nội bộ | - | ON | - | B | Vừa | chưa làm | chưa làm |
@@ -438,19 +438,19 @@ Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR
 ## 14. Bệ giữa và ghế
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `thr1` | Cần ga 1 | FADEC | Đặt giới hạn lực. A/THR hoạt động từ trên 0 tới CL. Trên CL là lực tay | Cần không về 0 lúc chạm đất: không bung spoiler, A/THR vẫn giữ lực | FMA THR CLB, THR MCT, MAN TOGA, LVR CLB; hai vòng tròn trên cung N1 | P7, P8, P9, P13 | M, B, E, S | Khá | đủ | chưa làm |
-| `thr2` | Cần ga 2 | FADEC | Đặt giới hạn lực. A/THR hoạt động từ trên 0 tới CL. Trên CL là lực tay | Cần không về 0 lúc chạm đất: không bung spoiler, A/THR vẫn giữ lực | FMA THR CLB, THR MCT, MAN TOGA, LVR CLB; hai vòng tròn trên cung N1 | P7, P8, P9, P13 | M, B, E, S | Khá | đủ | chưa làm |
+| `thr1` | Cần ga 1 | FADEC | Đặt giới hạn lực. A/THR hoạt động từ trên 0 tới CL. Trên CL là lực tay | Cần không về 0 lúc chạm đất: không bung spoiler, A/THR vẫn giữ lực | FMA THR CLB, THR MCT, MAN TOGA, LVR CLB; hai vòng tròn trên cung N1 | P7, P8, P9, P13 | M, B, E, S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `thr2` | Cần ga 2 | FADEC | Đặt giới hạn lực. A/THR hoạt động từ trên 0 tới CL. Trên CL là lực tay | Cần không về 0 lúc chạm đất: không bung spoiler, A/THR vẫn giữ lực | FMA THR CLB, THR MCT, MAN TOGA, LVR CLB; hai vòng tròn trên cung N1 | P7, P8, P9, P13 | M, B, E, S | Khá | đủ | đủ (phần logic, chưa có hình) |
 | `athrDisc` | Nút ngắt A/THR trên cần ga trái, phải | - | Ngắt có chủ ý. Giữ 15 giây: mất tới hết chuyến | Ngắt mà lực đang cao hơn cần: giảm đột ngột về vị trí cần | ATHR OFF hổ phách | P12, P13 | B | Vừa | đủ | chưa làm |
-| `rev1` | Chốt đảo chiều 1 | Trên mặt đất, cần ở 0 | Kéo vào vùng REV. Đã chọn đảo chiều thì phải dừng hẳn, không bay lại (S) | Bật trên không: không mở | REV hổ phách rồi xanh lá trên N1 | P13 | S, B | Khá | đủ | chưa làm |
-| `rev2` | Chốt đảo chiều 2 | Trên mặt đất, cần ở 0 | Kéo vào vùng REV. Đã chọn đảo chiều thì phải dừng hẳn, không bay lại (S) | Bật trên không: không mở | REV hổ phách rồi xanh lá trên N1 | P13 | S, B | Khá | đủ | chưa làm |
-| `engMaster1` | ENG MASTER 1, công tắc nâng khoá ON/OFF | MODE IGN/START hoặc CRANK | ON: FADEC tự nổ máy. OFF: đóng van dầu HP, đặt lại FADEC | Nổ hụt, nóng, treo: FADEC tự cắt và thử lại | FAULT hổ phách, FIRE đỏ | P4, P15 | M, A1, B | Khá | đủ | chưa làm |
-| `engMaster2` | ENG MASTER 2 | như trên | như trên | như trên | như trên | P4, P15 | M, A1, B | Khá | đủ | chưa làm |
-| `engMode` | ENG MODE SEL, CRANK/NORM/IGN START | FADEC | IGN: đánh lửa liên tục hoặc bắt đầu tự nổ. NORM: tắt. CRANK: thổi khô | Để ở IGN khi bay: chỉ đánh lửa thêm | memo IGNITION | P4, P5 | M, A1, B | Khá | đủ | chưa làm |
-| `flapLever` | FLAPS, 0/1/2/3/FULL, có cổng ở 1 và 3 | Xanh lá, xanh dương, vàng | Nấc 1 cho 1+F khi mặt đất, 1 khi trên không và nhanh. 1+F tự thu flaps ở tốc độ của A320 là 210 kt. Tốc độ của A321: chưa đối chiếu. Trên không, trên 100 kt, từ 0 lên 1 chỉ ra slats (A5) | Vượt VFE: OVERSPEED VFE. Hai cánh lệch: khoá wing tip brake. Góc tấn cao hoặc quá chậm: slats không thu từ 1 về 0 (A5: 8,5° hoặc 148 kt trên A319, A321 chưa đối chiếu) | E/WD hiện 1, 1+F, 2, 3, FULL xanh lá, xanh dương khi đang chạy | P7, P9, P12, P14 | T, A5, M, B | Khá | đủ | chưa làm |
-| `speedbrake` | SPEED BRAKE, kéo dài và kéo lên để arm | SEC, thuỷ lực | Đẩy spoiler. Kéo lên: arm ground spoiler. Trên A321 bị khoá từ CONF 3 trở lên, A320 chỉ khoá ở FULL (K). Khoá khi alpha prot, alpha floor hoặc cần ga trên MCT (K) | Khi khoá, spoiler tự thu dù cần còn kéo, phải đẩy cần về rồi kéo lại | memo SPEED BRK, GND SPLRS ARMED | P2, P7, P12, P14 | S, E, B, K | Vừa | đủ | chưa làm |
+| `rev1` | Chốt đảo chiều 1 | Trên mặt đất, cần ở 0 | Kéo vào vùng REV. Đã chọn đảo chiều thì phải dừng hẳn, không bay lại (S) | Bật trên không: không mở | REV hổ phách rồi xanh lá trên N1 | P13 | S, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `rev2` | Chốt đảo chiều 2 | Trên mặt đất, cần ở 0 | Kéo vào vùng REV. Đã chọn đảo chiều thì phải dừng hẳn, không bay lại (S) | Bật trên không: không mở | REV hổ phách rồi xanh lá trên N1 | P13 | S, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `engMaster1` | ENG MASTER 1, công tắc nâng khoá ON/OFF | MODE IGN/START hoặc CRANK | ON: FADEC tự nổ máy. OFF: đóng van dầu HP, đặt lại FADEC | Nổ hụt, nóng, treo: FADEC tự cắt và thử lại | FAULT hổ phách, FIRE đỏ | P4, P15 | M, A1, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `engMaster2` | ENG MASTER 2 | như trên | như trên | như trên | như trên | P4, P15 | M, A1, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `engMode` | ENG MODE SEL, CRANK/NORM/IGN START | FADEC | IGN: đánh lửa liên tục hoặc bắt đầu tự nổ. NORM: tắt. CRANK: thổi khô | Để ở IGN khi bay: chỉ đánh lửa thêm | memo IGNITION | P4, P5 | M, A1, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `flapLever` | FLAPS, 0/1/2/3/FULL, có cổng ở 1 và 3 | Xanh lá, xanh dương, vàng | Nấc 1 cho 1+F khi mặt đất, 1 khi trên không và nhanh. 1+F tự thu flaps ở tốc độ của A320 là 210 kt. Tốc độ của A321: chưa đối chiếu. Trên không, trên 100 kt, từ 0 lên 1 chỉ ra slats (A5) | Vượt VFE: OVERSPEED VFE. Hai cánh lệch: khoá wing tip brake. Góc tấn cao hoặc quá chậm: slats không thu từ 1 về 0 (A5: 8,5° hoặc 148 kt trên A319, A321 chưa đối chiếu) | E/WD hiện 1, 1+F, 2, 3, FULL xanh lá, xanh dương khi đang chạy | P7, P9, P12, P14 | T, A5, M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `speedbrake` | SPEED BRAKE, kéo dài và kéo lên để arm | SEC, thuỷ lực | Đẩy spoiler. Kéo lên: arm ground spoiler. Trên A321 bị khoá từ CONF 3 trở lên, A320 chỉ khoá ở FULL (K). Khoá khi alpha prot, alpha floor hoặc cần ga trên MCT (K) | Khi khoá, spoiler tự thu dù cần còn kéo, phải đẩy cần về rồi kéo lại | memo SPEED BRK, GND SPLRS ARMED | P2, P7, P12, P14 | S, E, B, K | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `pitchTrim` | Hai bánh trim nâng mũi và vạch CG | Xanh lá hoặc vàng | Normal law tự trim. Quay tay thắng tự động. Trên đất đặt THS theo CG | Đặt sai: mũi khó nhấc hoặc tự ngóc | vạch xanh lá, TO CONFIG khi ngoài dải | P7, P14 | B, M | Khá | đủ | chưa làm |
 | `rudTrim` | RUD TRIM, núm và nút RESET | FAC | Chỉnh trim hướng, số hiện độ. RESET về 0 | Quá lệch: TO CONFIG RUD TRIM | số | P2, P7 | B, M | Khá | đủ | chưa làm |
-| `parkBrk` | PARKING BRK, núm xoay ON/OFF | Xanh lá hoặc tích trữ | Khoá phanh | Đang bật khi đẩy ga: TO CONFIG PARK BRK ON đỏ. Bật khi lăn: dừng khẩn | memo PARK BRK xanh lá | P1, P7, P15 | B, M | Khá | đủ | chưa làm |
+| `parkBrk` | PARKING BRK, núm xoay ON/OFF | Xanh lá hoặc tích trữ | Khoá phanh | Đang bật khi đẩy ga: TO CONFIG PARK BRK ON đỏ. Bật khi lăn: dừng khẩn | memo PARK BRK xanh lá | P1, P7, P15 | B, M | Khá | đủ | đủ (phần logic, chưa có hình) |
 | `nwDisc` | Tay lái mũi trái, phải (±75°), NW STRG DISC ngoài càng | Xanh lá, A/SKID ON | Lái mũi. Bàn đạp chỉ ±6° (K) và giảm theo tốc độ | Cài chốt đẩy lùi: NW STRG DISC memo | memo NW STRG DISC | P3, P6 | C, B | Khá | đủ | chưa làm |
 | `sideL` | Sidestick trái, nút AP đỏ, công tắc thoại | ELAC | Lệnh nghiêng và tải trọng | Hai người cùng đẩy: cộng lại, kêu DUAL INPUT | đèn mũi tên | P8, P12, X | A3, M, B | Khá | đủ | chưa làm |
 | `sideR` | Sidestick phải | như trái | như trái | như trái | như trái | X | A3, M, B | Khá | giản lược (không có cơ phó thật cầm, chỉ có lỗi do test và người chơi) | chưa làm |
@@ -463,24 +463,24 @@ Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR
 | `xpdr` | Transponder: STBY/AUTO/ON, chọn 1/2, mã, IDENT, CLR | AC | Phát mã. AUTO: tự bật khi rời đất | Quên bật: đài không thấy | ATC FAULT | P2, P7, P14 | M, B | Khá | đủ | chưa làm |
 | `tcas` | TCAS: STBY/TA/TA-RA, THRT/ALL/ABV/BLW | Máy phát đáp AUTO hoặc ON | Cảnh báo va chạm | - | TCAS STBY memo | P7, P14 | M, B | Khá | đủ | chưa làm |
 | `wxr` | Radar thời tiết: 1/OFF/2, mode, GAIN, TILT, PWS AUTO/OFF | AC, không quay về người gần | Hiện mưa trên ND, gió giật | Bật trên bãi đỗ: phạt an toàn | W/S AHEAD | P2, P7 | M, B | Vừa | đủ | chưa làm |
-| `ecpEng` | ECP ENG, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpBleed` | ECP BLEED, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpPress` | ECP PRESS, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpElec` | ECP ELEC, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpHyd` | ECP HYD, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpFuel` | ECP FUEL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpApu` | ECP APU, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpCond` | ECP COND, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpDoor` | ECP DOOR, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpWheel` | ECP WHEEL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpFCtl` | ECP F/CTL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `ecpAll` | ECP ALL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | chưa làm |
-| `clrL` | ECP CLR trái | như trên | Xoá dòng lỗi đang hiện, lần lượt tới STATUS | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | chưa làm |
-| `clrR` | ECP CLR phải | như trên | như CLR trái | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | chưa làm |
-| `rcl` | ECP RCL | như trên | Gọi lại lỗi đã xoá. Không có lỗi: NORMAL trong 5 giây (K) | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | chưa làm |
-| `sts` | ECP STS | như trên | Mở trang STATUS | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | chưa làm |
-| `emerCanc` | ECP EMER CANC, có nắp | như trên | Tắt âm và đèn đang kêu. Với lỗi hổ phách: tắt hẳn tới hết chuyến | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | chưa làm |
-| `toCfg` | ECP TO CONFIG | như trên | Thử cấu hình cất cánh như lúc đẩy ga | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | chưa làm |
+| `ecpEng` | ECP ENG, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpBleed` | ECP BLEED, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpPress` | ECP PRESS, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpElec` | ECP ELEC, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpHyd` | ECP HYD, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpFuel` | ECP FUEL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpApu` | ECP APU, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpCond` | ECP COND, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpDoor` | ECP DOOR, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpWheel` | ECP WHEEL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpFCtl` | ECP F/CTL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `ecpAll` | ECP ALL, nút | AC ESS | Gọi trang SD. Bấm lần nữa quay về tự động | - | nút sáng | P1, P2, P7 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `clrL` | ECP CLR trái | như trên | Xoá dòng lỗi đang hiện, lần lượt tới STATUS | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `clrR` | ECP CLR phải | như trên | như CLR trái | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `rcl` | ECP RCL | như trên | Gọi lại lỗi đã xoá. Không có lỗi: NORMAL trong 5 giây (K) | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `sts` | ECP STS | như trên | Mở trang STATUS | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `emerCanc` | ECP EMER CANC, có nắp | như trên | Tắt âm và đèn đang kêu. Với lỗi hổ phách: tắt hẳn tới hết chuyến | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `toCfg` | ECP TO CONFIG | như trên | Thử cấu hình cất cánh như lúc đẩy ga | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
 | `ecpBrt` | Hai núm sáng UPPER, LOWER | - | Độ sáng ECAM. Tắt màn trên: ảnh nhảy xuống dưới | - | - | P2 | B | Vừa | đủ | chưa làm |
 | `dfdrEvent` | DFDR EVENT, bệ giữa | - | Đánh dấu băng ghi | - | - | - | B | Vừa | giản lược (ghi vào nhật ký chấm điểm) | chưa làm |
 | `aidsPrint` | AIDS PRINT và máy in | AC | In báo cáo | - | giấy | - | B | Vừa | chưa làm | chưa làm |
@@ -504,10 +504,10 @@ Hai màn: trên là E/WD, dưới là SD. Màu: đỏ làm ngay, hổ phách c�
 | `ewdFob` | E/WD: FOB | FQI | Tổng dầu. Nửa khung hổ phách khi có phần không dùng được | Mất đo: XX | số xanh lá | mọi bước | B | Vừa | đủ | chưa làm |
 | `ewdFlap` | E/WD: hình cánh, S, F, nấc | SFCC | Vị trí thật và vị trí đang tới | Kẹt: hổ phách | S, F, số nấc | P7, P12 | B | Vừa | đủ | chưa làm |
 | `ewdMemo` | E/WD: MEMO trái và phải | FWC | Việc đang bật: PARK BRK, SEAT BELTS, NO SMOKING, APU AVAIL, ENG A.ICE, WING A.ICE, LDG LT, GND SPLRS ARMED, IGNITION, NW STRG DISC, HYD PTU, SPEED BRK, TCAS STBY, STROBE LT OFF, FOB BELOW 3 T, CTR TK FEEDG, REFUELG, IR IN ALIGN, AUTO BRK, LAND ASAP | - | xanh lá, hổ phách, đỏ | mọi bước | B | Vừa | đủ | chưa làm |
-| `memoTo` | MEMO cất cánh: AUTO BRK MAX, SIGNS ON, CABIN READY, SPLRS ARM, FLAPS TO, TO CONFIG NORMAL | 2 phút sau nổ máy thứ hai (K), hoặc bấm TO CONFIG | Dòng còn thiếu màu xanh dương, đã xong màu xanh lá | - | - | P7 | B | Vừa | đủ | chưa làm |
-| `memoLdg` | MEMO hạ cánh: LDG GEAR DN, SIGNS ON, CABIN READY, SPLRS ARM, FLAPS FULL hoặc CONF 3 | Dưới 2.000 ft (K) | như trên | - | - | P12 | B | Vừa | đủ | chưa làm |
-| `toConfig` | Kiểm cấu hình cất cánh: flaps, slats, speedbrake, trim, rud trim, phanh đỗ, phanh nóng, cửa, sidestick, và bơm dầu, thuỷ lực, IDG, máy phát ở bản FWC mới | Bấm TO CONFIG hoặc đẩy ga | Sai mục nào báo mục đó, đỏ hoặc hổ phách | - | CONFIG ... đỏ, chuông | P7, P8 | S, B | Khá | đủ | chưa làm |
-| `sdAuto` | Tự chọn trang SD theo pha: DOOR (trên đất), APU (đang khởi động), ENG (nổ máy, lực cất cánh), WHEEL (lăn), CRUISE (trên không), WHEEL (càng thả, dưới 15.000 ft, số này là K) | - | Trang gọi tay thắng trang tự động. Lỗi kéo đúng trang của hệ thống lên | - | - | mọi bước | B | Vừa | đủ | chưa làm |
+| `memoTo` | MEMO cất cánh: AUTO BRK MAX, SIGNS ON, CABIN READY, SPLRS ARM, FLAPS TO, TO CONFIG NORMAL | 2 phút sau nổ máy thứ hai (K), hoặc bấm TO CONFIG | Dòng còn thiếu màu xanh dương, đã xong màu xanh lá | - | - | P7 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `memoLdg` | MEMO hạ cánh: LDG GEAR DN, SIGNS ON, CABIN READY, SPLRS ARM, FLAPS FULL hoặc CONF 3 | Dưới 2.000 ft (K) | như trên | - | - | P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `toConfig` | Kiểm cấu hình cất cánh: flaps, slats, speedbrake, trim, rud trim, phanh đỗ, phanh nóng, cửa, sidestick, và bơm dầu, thuỷ lực, IDG, máy phát ở bản FWC mới | Bấm TO CONFIG hoặc đẩy ga | Sai mục nào báo mục đó, đỏ hoặc hổ phách | - | CONFIG ... đỏ, chuông | P7, P8 | S, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `sdAuto` | Tự chọn trang SD theo pha: DOOR (trên đất), APU (đang khởi động), ENG (nổ máy, lực cất cánh), WHEEL (lăn), CRUISE (trên không), WHEEL (càng thả, dưới 15.000 ft, số này là K) | - | Trang gọi tay thắng trang tự động. Lỗi kéo đúng trang của hệ thống lên | - | - | mọi bước | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `sdElec` | Trang ELEC | - | Ắc quy, TR, ESS TR, IDG, GEN, APU GEN, EXT, bus | - | hổ phách khi ngoài dải | P1, P5 | B | Vừa | đủ | chưa làm |
 | `sdHyd` | Trang HYD | - | Áp, dầu, bơm, van chữa cháy, PTU, RAT | áp dưới 1.450 psi | hổ phách | P5 | B | Vừa | đủ | chưa làm |
 | `sdFuel` | Trang FUEL kiểu A321: mỗi cánh **một** bình, bình giữa có **hai van chuyển** thay cho hai bơm | - | Lượng, bơm, van chuyển, X FEED, dầu đã dùng, nhiệt độ | LO: bơm mất áp | hổ phách | P2, P5 | S, M | Khá | đủ | chưa làm |
@@ -690,23 +690,23 @@ Bảng này do `node tools/a321_ratio.mjs --ghi` tính từ các bảng ở trê
 <!-- tỉ lệ -->
 | Hệ thống | Số mục | Đích: đủ | Đích: giản lược | Đích: chưa làm | Nay: đủ | Nay: giản lược | Nay: chưa làm | Tin cậy thấp |
 |---|---|---|---|---|---|---|---|---|
-| 2. Điện | 16 | 13 | 2 | 1 | 0 | 0 | 16 | 0 |
-| 3. Thuỷ lực | 8 | 6 | 0 | 2 | 0 | 0 | 8 | 0 |
-| 4. Nhiên liệu | 10 | 9 | 1 | 0 | 0 | 0 | 10 | 0 |
-| 5. APU | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 |
-| 6. Khí nén, điều hoà, thông gió, tăng áp | 21 | 18 | 2 | 1 | 0 | 0 | 21 | 0 |
-| 7. Chống băng, mưa | 8 | 6 | 2 | 0 | 0 | 0 | 8 | 0 |
-| 8. Chữa cháy | 14 | 14 | 0 | 0 | 0 | 0 | 14 | 0 |
-| 9. ADIRS, máy tính điều khiển, GPWS, ghi âm | 28 | 25 | 3 | 0 | 0 | 0 | 28 | 1 |
-| 10. Oxy, tín hiệu khoang, liên lạc, đèn | 25 | 22 | 2 | 1 | 0 | 0 | 25 | 2 |
-| 11. Động cơ trên trần và trần sau | 12 | 4 | 1 | 7 | 0 | 0 | 12 | 2 |
+| 2. Điện | 16 | 13 | 2 | 1 | 13 | 2 | 1 | 0 |
+| 3. Thuỷ lực | 8 | 6 | 0 | 2 | 6 | 0 | 2 | 0 |
+| 4. Nhiên liệu | 10 | 9 | 1 | 0 | 9 | 1 | 0 | 0 |
+| 5. APU | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| 6. Khí nén, điều hoà, thông gió, tăng áp | 21 | 18 | 2 | 1 | 18 | 2 | 1 | 0 |
+| 7. Chống băng, mưa | 8 | 6 | 2 | 0 | 6 | 2 | 0 | 0 |
+| 8. Chữa cháy | 14 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| 9. ADIRS, máy tính điều khiển, GPWS, ghi âm | 28 | 25 | 3 | 0 | 25 | 3 | 0 | 1 |
+| 10. Oxy, tín hiệu khoang, liên lạc, đèn | 25 | 22 | 2 | 1 | 22 | 2 | 1 | 2 |
+| 11. Động cơ trên trần và trần sau | 12 | 4 | 1 | 7 | 4 | 1 | 7 | 2 |
 | 12. Bảng FCU và EFIS (glareshield) | 48 | 47 | 0 | 1 | 0 | 0 | 48 | 0 |
 | 13. Bảng trước | 25 | 23 | 1 | 1 | 0 | 0 | 25 | 0 |
-| 14. Bệ giữa và ghế | 51 | 43 | 7 | 1 | 0 | 0 | 51 | 2 |
-| 15. ECAM | 24 | 23 | 0 | 1 | 0 | 0 | 24 | 1 |
+| 14. Bệ giữa và ghế | 51 | 43 | 7 | 1 | 28 | 0 | 23 | 2 |
+| 15. ECAM | 24 | 23 | 0 | 1 | 4 | 0 | 20 | 1 |
 | 16. PFD, ND và FMA | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
 | 17. MCDU và dẫn đường | 23 | 11 | 9 | 3 | 0 | 0 | 23 | 1 |
 | 18. Luật điều khiển bay | 19 | 19 | 0 | 0 | 0 | 0 | 19 | 0 |
 | 19. Cửa, thân ngoài, khu vực đỗ | 5 | 4 | 1 | 0 | 0 | 0 | 5 | 0 |
-| **Tổng** | 351 | 301 | 31 | 19 | 0 | 0 | 351 | 9 |
+| **Tổng** | 351 | 301 | 31 | 19 | 151 | 13 | 187 | 9 |
 <!-- hết -->

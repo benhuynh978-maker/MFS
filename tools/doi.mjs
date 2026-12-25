@@ -1,5 +1,5 @@
 // Đổi máy bay ngay trong game: gỡ cái cũ, dựng cái mới, lặp lại; bộ nhớ GPU không được phình. node tools/doi.mjs <thư mục ảnh>
-import { open } from './chrome.mjs'; const { E, p, shot, close, err } = await open('', { out: process.argv[2] || 'doi', w: 1600, h: 900 }); let sai = 0; const ok = (t, c, m = '') => { console.log((c ? 'đạt ' : 'SAI ') + t, m); sai += !c; };
+import { open } from './chrome.mjs'; const { E, p, shot, close, err } = await open('', { out: process.argv[2] || (process.env.TEMP || '/tmp') + '/catcanh-doi', w: 1600, h: 900 }); let sai = 0; const ok = (t, c, m = '') => { console.log((c ? 'đạt ' : 'SAI ') + t, m); sai += !c; };
 try {
   // Chờ mặt đất tải xong, số hình khối đứng yên 1 giây rồi mới đếm
   const mem = async () => { let k = '', n = 0; for (let i = 0; i < 60 && n < 4; i++) { const q = await E(() => app.ter.pending + ':' + app.gfx.r.info.memory.geometries); n = q === k && q.startsWith('0:') ? n + 1 : 0; k = q; await p.waitForTimeout(250); } return dem(); }, dem = () => E(() => { const i = app.gfx.r.info; return { g: i.memory.geometries, t: i.memory.textures, p: i.programs.length }; }), ids = await E(async () => (await import('/src/aircraft/index.js')).CRAFT.map(c => c.id)); await p.waitForTimeout(1500); await shot('menu0'); const a = await mem(), M = [a];

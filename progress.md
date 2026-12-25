@@ -7,8 +7,8 @@ Máy bay cũ (tên trong game: Nhạn 180) xong. Đang làm máy bay thứ hai (
 |---|---|
 | 1. Đặc tả, kế hoạch | Đã duyệt |
 | 2. Tách code, màn chọn máy bay | Xong. Golden trùng cả 3 ca, 92 kiểm thử đạt, bay trọn chuyến trong Chrome 100 điểm, bản web dựng và nạp được |
-| 3. Hệ thống | Đang làm |
-| 4. Luật lái, khí động, tự lái | Chưa |
+| 3. Hệ thống | Xong phần logic. 87 ca kiểm thử riêng, gồm tắt hẳn tới nổ máy rồi về tắt hẳn, và thao tác sai. Chưa nối vào game |
+| 4. Luật lái, khí động, tự lái | Đang làm |
 | 5. Buồng lái, màn hình, ngoại hình | Chưa |
 | 6. Quy trình, huấn luyện, chấm điểm | Chưa |
 
@@ -86,22 +86,12 @@ Cột "bình thường": CPU chạy đủ tốc độ. Mức Cao, 25L, trừ khi
 `data/work` (3,9 GB) và `data/raw` (700 MB) chỉ để dựng lại dữ liệu thế giới. Chơi thì không cần. Riêng `data/raw/a321` giữ lại tới khi xong máy bay thứ hai.
 
 ## Máy bay thứ hai (PROMPT_A321.md)
-**Hiện trạng 25/12/2026: dừng sau bước 1, chờ duyệt. Chưa sửa dòng code nào của game.** 82 kiểm thử cũ qua hết.
+Năm điểm của bước 1 đã được duyệt: A321-211 với CFM56-5B3/P, tên trong game "Hạc 220", chuyển tệp máy cũ sang `src/aircraft/ng/`, danh sách chưa làm của đợt 1, dùng FlyByWire làm nguồn thứ cấp chỉ lấy dữ kiện.
 
-- [x] Bước 1: `systems_a321.md` (351 mục; đích đợt 1: 301 đủ, 31 giản lược, 19 chưa làm; hiện tất cả là chưa làm), `ke_hoach_a321.md`, nguồn trong `sources.md`, `tools/a321_ratio.mjs` tính tỉ lệ (`--ghi` để ghi vào đặc tả)
-- [ ] Bước 2: ghi chuẩn máy cũ, tách code, màn hình chọn máy bay
-- [ ] Bước 3: hệ thống và kiểm thử, gồm thao tác sai
-- [ ] Bước 4: luật điều khiển, khí động, tự lái
-- [ ] Bước 5: buồng lái, màn hình, MCDU, ngoại hình
-- [ ] Bước 6: checklist, huấn luyện, chấm điểm
-- [ ] Kiểm tra cuối: bấm từng nút, ba chuyến, hai vòng phi công chê, báo cáo tỉ lệ
-
-### Năm điểm đã hỏi, chưa có câu trả lời
-1. Biến thể A321-211, CFM56-5B3/P, cất cánh tối đa 93,5 tấn, đầu cánh kiểu hàng rào, không bình phụ.
-2. Tên trong game: đề xuất "Hạc 220".
-3. Chuyển tệp máy cũ sang `src/aircraft/ng/`, chỉ sửa đường dẫn import.
-4. Danh sách chưa làm và giản lược của đợt 1.
-5. Dùng tài liệu FlyByWire làm nguồn thứ cấp, chỉ lấy dữ kiện.
+### Hệ thống (bước 3), `src/aircraft/a321/systems/`
+- `controls.js` bảng 350 nút, `aircraft.js` ghép các hệ. `alerts.js` là dữ liệu thông báo ECAM, `fwc.js` là máy tính cảnh báo. Thêm hỏng hóc: thêm tên vào `ac.fail` và một dòng trong `alerts.js`.
+- Kiểm thử `tests/a321_*.test.js` ghi mã nút trong ngoặc vuông ở tên ca. `a321_doc.test.js` báo thiếu nếu một mục "đủ" ở mục 2 tới 11 chưa có ca nào.
+- Cột "Nay" trong `systems_a321.md` ghi "phần logic, chưa có hình" ở những mục đã chạy trong kiểm thử nhưng chưa có nút bấm trong buồng lái.
 
 ### Git
 - Nhánh `a321` ở máy, chưa đẩy lên GitHub. `main` vẫn ở `d2d45ee`, thẻ `truoc-a321` cũng ở đó.
@@ -110,7 +100,6 @@ Cột "bình thường": CPU chạy đủ tốc độ. Mức Cao, 25L, trừ khi
 
 ### Mở session mới
 1. Đọc `PROMPT_A321.md`, tệp này, `ke_hoach_a321.md`, `systems_a321.md`, rồi `DESIGN.md` trước khi làm giao diện.
-2. Xem người dùng đã trả lời năm điểm trên chưa.
-3. Khi được duyệt, việc đầu tiên là viết `tools/golden.mjs` và ghi chuẩn máy cũ **trước khi** chuyển tệp nào (mục 5 của kế hoạch).
-4. Chạy `npm test` theo ba phần song song: `full_flight`, `shift` (mỗi phần khoảng 73 giây), phần còn lại (khoảng 18 giây).
-5. Nguồn đã tải nằm trong `data/raw/a321/` (git bỏ qua). Đừng xoá `data/raw` khi chưa làm xong máy mới.
+2. `npm test` tự chia phần chạy song song: khoảng 30 giây khi CPU chạy đủ tốc độ, tới 210 giây khi CPU tự hãm.
+3. Đụng tới mã chung thì chạy `tools/golden.mjs so` cho đủ ba ca.
+4. Nguồn đã tải nằm trong `data/raw/a321/` (git bỏ qua). Đừng xoá `data/raw` khi chưa làm xong máy mới.

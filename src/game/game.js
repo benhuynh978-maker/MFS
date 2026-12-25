@@ -10,7 +10,7 @@ export class Game {
   apply() { this.ac.pitotBlock = this.defects.has('pitot'); this.ac.gearPin = this.defects.has('pin'); this.ac.doorFault = this.defects.has('door'); }
   get phase() { return this.P.PHASES[this.ph]; }
   done(id) { return this.atc.done.has(id); }
-  steps(p = this.phase) { return p.steps.filter(s => !s[6] || s[6](this)).map(s => ({ id: s[0], key: p.id + '.' + s[0], t: s[1], w: s[2], c: typeof s[3] === 'function' ? s[3](this) : s[3], ok: this.latched.has(p.id + '.' + s[0]), run: s[5], want: { ...s[4]?.want, ...s[5]?.want } })); }
+  steps(p = this.phase) { return p.steps.filter(s => !s[6] || s[6](this)).map(s => ({ id: s[0], key: p.id + '.' + s[0], t: typeof s[1] === 'function' ? s[1](this) : s[1], w: s[2], c: typeof s[3] === 'function' ? s[3](this) : s[3], ok: this.latched.has(p.id + '.' + s[0]), run: s[5], want: { ...s[4]?.want, ...s[5]?.want } })); }
   get step_() { return this.steps().find(s => !s.ok) || null; }
   local(id, x = this.f.x, y = this.f.y, fwd = this.P.geom.nose) { const o = this.nets[id].o, a = this.f.hdg * Math.PI / 180; return [x - o[0] + Math.sin(a) * fwd, y - o[1] + Math.cos(a) * fwd]; }
   get apt() { return this.f.x > 0 ? 'VVDL' : 'VVTS'; }
@@ -25,7 +25,7 @@ export class Game {
   goAround() { this.P.goAround(this); this.clrAlt = null; this.flag.appr = false; this.flag.ga = true; this.log.add('ga', 'Bay lại (quyết định đúng khi chưa ổn định, không trừ điểm)', 0); }
   step(dt) {
     const { ac, f, env, flag, sim, P } = this, DR = P.doors, E = ac.engines; this.wt -= dt; if (this.wt <= 0) { this.wt = .5; Object.assign(sim.wx, wxAt(this.plan, f.x, f.y)); sim.applyWx(); if (!this.keep && this.fmc.act) this.keep = this.fmc.legs.map(l => ({ ...l })); }
-    this.cabin += dt; if (!flag.boarded && this.cabin > (this.boardTime ?? 150)) { flag.boarded = true; this.emit('cabinMsg', 'Khách đã lên đủ, cabin sẵn sàng đóng cửa.'); }
+    P.step?.(this, dt); this.cabin += dt; if (!flag.boarded && this.cabin > (this.boardTime ?? 150)) { flag.boarded = true; this.emit('cabinMsg', 'Khách đã lên đủ, cabin sẵn sàng đóng cửa.'); }
     if (flag.closing && !flag.closed) { this.dt_ += dt; if (this.dt_ > 6) for (const k of DR.early) ac.doors[k] = false; if (this.dt_ > 12) for (const k of DR.late) ac.doors[k] = false; if (this.dt_ > 16) { if (!this.defects.has('door') || flag.doorFix) ac.doors[DR.stuck] = false; else if (!flag.doorTold) { flag.doorTold = true; this.dt_ = 0; flag.doorFix = true; this.emit('gnd', DR.say); this.log.add('door', 'Không phát hiện cửa khoang sau bị kẹt lúc đi kiểm tra', 3); } } if (!Object.values(ac.doors).some(Boolean) && this.dt_ > 28) { flag.closed = true; this.emit('gnd', 'Cửa đã đóng, ống lồng đã rút. Sẵn sàng đẩy lùi.'); } }
     if (E[0].running && E[0].n2 > 50) flag.eng1 = true; if (E[1].running && E[1].n2 > 50) flag.eng2 = true;
     // Đẩy lùi
@@ -59,7 +59,7 @@ export class Game {
     const all = P.steps.every(s => this.latched.has(P.id + '.' + s[0])), ck = !P.check || this.checks[P.check] !== undefined; if (all && ck && this.ph < this.P.PHASES.length - 1) return this.next(); if (all && ck && !this.over) { this.over = true; this.emit('end'); }
     // Sự kiện thật vượt lên trước: ghi bỏ sót rồi sang pha
     const f = this.f, env = this.env, jump = this.P.jump(this)[P.id];
-    if (jump) { for (const s of P.steps) if (!s[6] || s[6](this)) if (!this.latched.has(P.id + '.' + s[0])) { this.missed.push(P.id + '.' + s[0]); this.log.add('miss.' + P.id + '.' + s[0], 'Bỏ sót: ' + s[1], 2); } if (!ck) this.log.add('ck.' + P.check, `Không đọc checklist ${this.P.CHECK[P.check].name}`, 4); this.next(); }
+    if (jump) { for (const s of P.steps) if (!s[6] || s[6](this)) if (!this.latched.has(P.id + '.' + s[0])) { this.missed.push(P.id + '.' + s[0]); this.log.add('miss.' + P.id + '.' + s[0], 'Bỏ sót: ' + (typeof s[1] === 'function' ? s[1](this) : s[1]), 2); } if (!ck) this.log.add('ck.' + P.check, `Không đọc checklist ${this.P.CHECK[P.check].name}`, 4); this.next(); }
   }
   // Người chơi xin bỏ qua bước đang chỉ. Huấn luyện thì không trừ điểm, ca bay thì tính như bỏ sót
   skip() { const s = this.step_; if (!s) return null; this.latched.add(s.key); this.missed.push(s.key); this.log.add('skip.' + s.key, 'Bỏ qua: ' + s.t, this.mode === 'train' ? 0 : 2); this.emit('step', s.key); return s; }

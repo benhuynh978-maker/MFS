@@ -2,6 +2,7 @@
 import { FT, KT, wrap360 } from '../../../flight/geo.js';
 const p = (v, n) => String(Math.round(v)).padStart(n, '0'), AMB = '#ffb347', LCD = '#ffcf8a', GRN = '#7dff9a';
 const MAN = new Set(['CLB', 'DES', 'ALT CST', 'ALT CST*', 'G/S', 'G/S*', 'LAND', 'FLARE', 'ROLL OUT', 'FINAL']);
+const held = {}; // giờ đang giữ khi núm đồng hồ ở SET
 export function ledText(a, s, deck, t) {
   const { ac, afs, efis, radios } = s, w = ac.sw, e = ac.elec, F = afs.fcu, tst = ac.cab.lampTest, on = ac.powered.fcu; let m;
   switch (a.id) {
@@ -12,7 +13,7 @@ export function ledText(a, s, deck, t) {
     case 'fcuVs': { if (!on) return ''; if (tst) return 'V/S FPA;+8888;0'; const v = ['V/S', 'FPA'].includes(afs.ver) || F.vsT > 0, x = F.trk ? F.fpa : F.vs, g = x < 0 ? '−' : '+'; return `${F.trk ? 'FPA' : 'V/S'};${v ? F.trk ? g + Math.abs(x).toFixed(1) : g + p(Math.abs(x) / 100, 2) + 'oo' : '- - - - -'};0`; }
     case 'baroL': case 'baroR': { if (!on) return ''; const i = a.id === 'baroR' ? 1 : 0, S = efis.side[i]; return S.std ? ';Std;0' : `QNH;${w['baroUnit' + 'LR'[i]] === 'inHg' ? (S.baro * .02953).toFixed(2) : Math.round(S.baro)};0`; }
     case 'batV1': case 'batV2': return e.bat[a.id === 'batV2' ? 1 : 0].v.toFixed(1); case 'rudTrim': if (!e.dcBat && !e.ac.some(Boolean)) return ''; return (w.rudTrim < -.05 ? 'L ' : w.rudTrim > .05 ? 'R ' : '') + Math.abs(w.rudTrim).toFixed(1);
-    case 'xpdr': return e.ac.some(Boolean) ? deck.code ? deck.code.padEnd(4, '-') : radios.xpdr.code : ''; case 'clock': { if (!e.batBus) return ''; const u = s.utc(), c = ac.cab.chr, q = ac.cab.et; return `${p(Math.floor(u), 2)}:${p(Math.floor(u * 60 % 60), 2)};${c.st || c.t ? 'CHR ' + Math.floor(c.t / 60) + ':' + p(Math.floor(c.t % 60), 2) : q > 0 ? 'ET ' + p(Math.floor(q / 3600), 2) + ':' + p(Math.floor(q / 60 % 60), 2) : 'UTC'}`; }
+    case 'xpdr': return e.ac.some(Boolean) ? deck.code ? deck.code.padEnd(4, '-') : radios.xpdr.code : ''; case 'clock': { if (!e.batBus) return ''; const u = w.clockUtc === 'SET' ? (held.set ??= s.clock()) : (held.set = undefined, s.clock()), c = ac.cab.chr, q = ac.cab.et; return `${p(Math.floor(u), 2)}:${p(Math.floor(u * 60 % 60), 2)};${c.st || c.t ? 'CHR ' + Math.floor(c.t / 60) + ':' + p(Math.floor(c.t % 60), 2) : q > 0 ? 'ET ' + p(Math.floor(q / 3600), 2) + ':' + p(Math.floor(q / 60 % 60), 2) : w.clockUtc === 'SET' ? 'SET' : 'UTC'}`; }
     case 'adirs': return adirs(s, w, e, t);
   }
   if ((m = /^rmp(\d)([as])$/.exec(a.id))) { const n = +m[1], r = deck.rmp[n - 1]; if (!deck.rmpOn(n)) return ''; if (deck.nav(n)) return m[2] === 'a' ? radios.nav[0].act.toFixed(2) : r.nsby.toFixed(2); if (m[2] === 's') { const v = r.sby[r.sel - 1]; return typeof v === 'number' ? v.toFixed(3) : v; } const v = r.sel === 3 ? deck.vhf3 : radios.vhf[r.sel - 1].act; return typeof v === 'number' ? v.toFixed(3) : v; } return '';

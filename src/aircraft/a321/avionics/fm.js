@@ -74,7 +74,7 @@ export class Fm {
   headwind() { const a = this.appr, r = AIRPORTS[this.route.to]?.runways[APPR[this.route.appr]?.rwy]; return a.wspd && r ? Math.max(0, a.wspd * Math.cos((a.wdir - r.trueBrg) * D)) : 0; }
   // ---- Trọng lượng và dầu ----
   tow() { const w = this.w; return w.zfw && w.block ? w.zfw + w.block - w.taxi : null; } gw(ac) { return this.w.zfw ? this.w.zfw + ac.fuel.total : null; }
-  trip() { const d = this.legs.length > 2 ? this.total() / NM : 120, t = this.tow() ?? (this.w.zfw ?? 68000) + 6000; return Math.round((1250 + d * 8.2 * t / 75000) / 10) * 10; }
+  trip() { const d = this.legs.length > 2 ? this.total() / NM : 120, t = this.tow() ?? (this.w.zfw ?? 68000) + 6000; return Math.round((370 + d * 7.4 * t / 75000) / 10) * 10; }
   total() { let d = 0; for (let i = 0; i < this.legs.length - 1; i++) d += dist(this.legs[i], this.legs[i + 1]); return d; }
   lw() { const t = this.tow(); return t ? t - this.trip() : null; } minDest() { return this.w.altn + this.w.final; } rsvKg() { return Math.round(this.trip() * this.w.rsv / 100); } extra() { return this.w.block ? this.w.block - this.w.taxi - this.trip() - this.rsvKg() - this.minDest() : null; }
   efob(ac, f) { const d = this.distToGo(f), ff = ac.engines.reduce((s, e) => s + e.ff, 0); if (this.ph === 'PREFLIGHT' || f.gs < 80) return ac.fuel.total - (f.touch ? 0 : this.trip()); const cl = Math.max(0, (this.crz ?? 23000) - f.h / FT) * (this.ph === 'CLIMB' || this.ph === 'TAKEOFF' ? .045 : 0); return ac.fuel.total - d / NM * (this.ph === 'DESCENT' || this.ph === 'APPROACH' ? 5.5 : 7.6) - cl - 60; void ff; }

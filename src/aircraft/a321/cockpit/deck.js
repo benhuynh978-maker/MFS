@@ -7,7 +7,7 @@ const KEYN = { DIR: 'Trang DIRECT TO.', PROG: 'Trang tiến trình.', PERF: 'Tra
 export class Deck {
   constructor(sim) {
     this.s = sim; this.pressed = new Map(); this.open = {}; this.events = []; this.held = null; this.x = null; this.code = ''; this.codeT = 0;
-    this.rmp = [0, 1, 2].map(i => ({ sel: i === 1 ? 2 : 1, sby: [121.8, 128.0, 121.5], nsby: 110.9 })); this.vhf3 = 'DATA';
+    this.rmp = [0, 1, 2].map(i => ({ sel: i + 1, sby: [121.8, 128.0, 121.5], nsby: 110.9 })); this.vhf3 = 'DATA';
   }
   has(id) { return id in CONTROLS; }
   list(id) { const c = CONTROLS[id]; return c && (c.type === 'pb' || c.type === 'sel') ? c.pos : null; }
@@ -50,7 +50,7 @@ export class Deck {
   release() { const id = this.held; this.held = null; if (id) this.s.ac.release(id); }
   step(dt) {
     this.x = null; for (const [k, t] of this.pressed) t - dt <= 0 ? this.pressed.delete(k) : this.pressed.set(k, t - dt); const { ac, man, radios: r } = this.s, { sw } = ac; if (this.held) this.pressed.set(this.held, .1); if (man.prioL && sw.apDiscL !== 'IN') man.prioL = false; if (man.prioR && sw.apDiscR !== 'IN') man.prioR = false;
-    if (this.codeT > 0 && (this.codeT -= dt) <= 0) this.code = ''; const X = r.xpdr; if (X.ident > 0) X.ident -= dt; const el = ac.elec.ac.some(Boolean); X.mode = !el || sw.xpdrMode === 'STBY' ? 'STBY' : sw.xpdrAlt === 'OFF' ? 'ALT OFF' : sw.tcasMode === 'STBY' ? 'XPNDR' : sw.tcasMode;
+    if (this.codeT > 0 && (this.codeT -= dt) <= 0) this.code = ''; const X = r.xpdr; if (X.ident > 0) X.ident -= dt; const el = ac.elec.ac.some(Boolean); X.mode = !el || ac.fail.has('xpdr' + sw.xpdrSel) || sw.xpdrMode === 'STBY' ? 'STBY' : sw.xpdrAlt === 'OFF' ? 'ALT OFF' : sw.tcasMode === 'STBY' ? 'XPNDR' : sw.tcasMode;
   }
   // Thứ các đèn cần biết
   ctx() { const s = this.s; return this.x ||= { ac: s.ac, s: s.ac.sw, e: s.ac.elec, env: s.env, afs: s.afs, efis: s.efis, laws: s.laws, radios: s.radios, rmp: [1, 2, 3].map(n => this.rmpOn(n) && this.rmp[n - 1]), bl: s.time % .8 < .45 }; }

@@ -7,10 +7,10 @@ Máy bay cũ (tên trong game: Nhạn 180) xong. Đang làm máy bay thứ hai (
 |---|---|
 | 1. Đặc tả, kế hoạch | Đã duyệt |
 | 2. Tách code, màn chọn máy bay | Xong. Golden trùng cả 3 ca, 92 kiểm thử đạt, bay trọn chuyến trong Chrome 100 điểm, bản web dựng và nạp được |
-| 3. Hệ thống | Xong phần logic. 87 ca kiểm thử riêng, gồm tắt hẳn tới nổ máy rồi về tắt hẳn, và thao tác sai. Chưa nối vào game |
-| 4. Luật lái, khí động, tự lái | Xong phần logic. 71 ca kiểm thử riêng, gồm 6 chuyến bay trọn không đồ hoạ. Chưa nối vào game |
-| 5. Buồng lái, màn hình, ngoại hình | Chưa |
-| 6. Quy trình, huấn luyện, chấm điểm | Chưa |
+| 3. Hệ thống | Xong phần logic. 87 ca kiểm thử riêng, gồm tắt hẳn tới nổ máy rồi về tắt hẳn, và thao tác sai. Đã nối vào game |
+| 4. Luật lái, khí động, tự lái | Xong phần logic. 71 ca kiểm thử riêng, gồm 6 chuyến bay trọn không đồ hoạ. Đã nối vào game |
+| 5. Buồng lái, màn hình, ngoại hình | Xong. Chọn được Hạc 220 trong tờ kế hoạch. Chuột thật bấm đúng 420/420 nút, máy cũ vẫn 294/294. 285 kiểm thử đạt, golden trùng cả 3 ca, vỏ máy cũ giống hệt bản gốc |
+| 6. Quy trình, huấn luyện, chấm điểm | Quy trình và robot đã chạy trong game, bay trọn chuyến 25L trời quang 100 điểm. Còn: kiểm thử ca bay, bay lại, thử phần huấn luyện |
 
 ### Cách tách
 - Mã chung chỉ hỏi máy bay qua `app.P` (hồ sơ logic, `profile.js`), `app.H` (tay lái, `hands.js`), `app.A` (hình và lời, `view.js`). Danh sách ở `src/aircraft/index.js`. `tests/craft.test.js` báo lỗi nếu mã chung nhắc tên nút.
@@ -91,7 +91,7 @@ Năm điểm của bước 1 đã được duyệt: A321-211 với CFM56-5B3/P, 
 ### Hệ thống (bước 3), `src/aircraft/a321/systems/`
 - `controls.js` bảng 350 nút, `aircraft.js` ghép các hệ. `alerts.js` là dữ liệu thông báo ECAM, `fwc.js` là máy tính cảnh báo. Thêm hỏng hóc: thêm tên vào `ac.fail` và một dòng trong `alerts.js`.
 - Kiểm thử `tests/a321_*.test.js` ghi mã nút trong ngoặc vuông ở tên ca. `a321_doc.test.js` báo thiếu nếu một mục "đủ" ở mục 2 tới 11, hoặc bất cứ mục nào cột "Nay" ghi đã làm, mà chưa có ca nào.
-- Cột "Nay" trong `systems_a321.md` ghi "phần logic, chưa có hình" ở những mục đã chạy trong kiểm thử nhưng chưa có nút bấm trong buồng lái.
+- Cột "Nay" trong `systems_a321.md`: 299 đủ, 33 giản lược, 19 chưa làm trên 351 mục. Sửa cột xong thì chạy `node tools/a321_ratio.mjs --ghi`.
 
 ### Bay (bước 4), `src/aircraft/a321/flight/` và `avionics/`
 - `model.js` khí động, `speeds.js` tốc độ vận hành, `laws.js` luật lái, `afs.js` FCU, tự lái, tự động ga, FMA, `fm.js` phần quản lý chuyến bay, `efis.js` tiếng đọc và GPWS. Cần ga không bao giờ bị mã ghi ngược.
@@ -99,6 +99,16 @@ Năm điểm của bước 1 đã được duyệt: A321-211 với CFM56-5B3/P, 
 - `tests/a321_flight.test.js` có 6 chuyến: trời quang, mưa, gió ngang 22 kt, hạ cánh tự động, CONF 3 với TOGA, máy bay nặng trời nóng. Chạm bánh dưới 480 ft/phút, dưới 2 g.
 - Số nhìn thấy khi thử, chưa đối chiếu nguồn: hệ số khí động ngoài ba điểm neo tốc độ, quán tính, nhiệt phanh, lực đẩy theo độ cao.
 - Hạ cánh tự động với gió ngang 28 kt lệch tâm băng 12 m. Chưa chặn, chỉ ghi lại.
+
+### Hình và tiếng (bước 5), `src/aircraft/a321/cockpit/`, `exterior/`, `view.js`, `hands.js`, `aural.js`
+- Khung dựng dùng chung: `src/cockpit/` (bảng, nút, màn hình), `src/exterior/` (thân, cánh, sơn, khoang khách). Máy bay chỉ đưa số đo và bản vẽ.
+- `tests/a321_du.js` ghi lại chữ trên màn hình thay cho canvas, `tests/a321_deck.test.js` dùng nó để kiểm PFD, ND, ECAM, MCDU, FCU.
+- Công cụ nhận `AC=a321`: `pick.mjs` (chuột), `keys.mjs` (phím). `a321_hand.mjs <thư mục> to|ldg` lái tay bằng phím thật. Trang thử: `?ac=a321`.
+- `lean` trong `view.js`: nghiêng đầu khi nhìn sang bệ phải, vì bánh trim che mép bảng RMP 2 và ACP 2.
+- Khung hình, mức Cao, 25L ban ngày, CPU đủ tốc độ, trung bình / 1% chậm nhất: bến 74 / 45, lăn 82 / 57, đầu băng 81 / 58, chạy đà 80 / 42 trong buồng lái; bên ngoài 91 / 54, 101 / 75, 95 / 66, 92 / 55.
+- Khi CPU tự hãm: tiếp cận 37 / 27, sát băng 37 / 30, bến Liên Khương 39 / 30, dưới mốc 60. Đo hai máy cạnh nhau ở bến lúc đó: Nhạn 180 34 tới 35, Hạc 220 32 tới 34 khung/giây; buồng lái mới tốn thêm khoảng 0,6 ms mỗi khung. Chưa có số các chặng cuối khi CPU đủ tốc độ.
+- Chưa nghe thử tiếng bằng tai. Vị trí cửa giữa, cửa hàng, động cơ và cánh đuôi của vỏ ngoài chưa đối chiếu nguồn; trần bay tối ưu trên MCDU là ước lượng.
+- TCAS mới có chế độ và memo, chưa có máy bay khác trên trời để hiện.
 
 ### Git
 - Nhánh `a321` ở máy, chưa đẩy lên GitHub. `main` vẫn ở `d2d45ee`, thẻ `truoc-a321` cũng ở đó.

@@ -1,0 +1,18 @@
+// Tiếng của máy tính cảnh báo Hạc 220. a: bộ âm thanh, on: đang ngồi trong buồng lái và game đang chạy.
+// Chuông liên tục cho cảnh báo đỏ, ba nốt kèn khi ngắt autopilot, một tiếng ngân cho mức hổ phách, dế kêu cùng STALL.
+import { S } from '../../app/settings.js';
+const chime = (a, at = 0, v = .13) => { for (const [k, q] of [[1, 1], [2, .42], [3.01, .2]]) a.hit({ f: 1046 * k, d: 1.1 / k, v: v * q, a: .002, at, to: a.warn }); };
+export function aural(a, { V, on, run }) {
+  const { app } = a, { sim } = app, W = sim.ac.warn.aural, pv = a.pv, t = a.c.currentTime, tick = (k, gap, f) => { if (on && t >= (a[k] || 0)) { a[k] = t + gap; f(); } };
+  // Tiếng ngân liên tục: hai nốt gần nhau, lặp nhanh
+  if (W.crc) tick('tCrc', .29, () => { for (const [i, f] of [1174, 1568].entries()) for (const [k, q] of [[1, 1], [2.02, .4]]) a.hit({ f: f * k, d: .30 / k, v: .13 * q, a: .002, at: i * .07, to: a.warn }); });
+  if (W.cav && !W.crc) tick('tCav', 1.25, () => { [[0, 784], [.11, 1046], [.22, 1318], [.36, 1046], [.47, 1318]].forEach(([at, f]) => { a.hit({ f, d: .13, v: .15, w: 'triangle', a: .004, at, to: a.warn }); a.hit({ f: f * 2, d: .1, v: .045, a: .004, at, to: a.warn }); }); });
+  if (W.stall) { tick('tCri', .058, () => a.hit({ n: 'white', f: 4300, Q: 9, d: .026, v: .34, to: a.warn })); tick('tStl', 1.45, () => a.call('stall')); }
+  // Độ cao: ba nốt đều kéo dài tới khi máy bay về lại độ cao đã đặt hoặc nhấn MASTER WARN
+  if (sim.efis.cChord && !W.crc) tick('tAlt', .95, () => a.alt());
+  // Núm loa trên bảng phi công chỉnh tiếng vô tuyến; cửa sổ trượt mở thì nghe gió ngoài
+  a.set(a.radio.gain, S.radio / 100 * (.12 + .88 * Math.min(1, sim.ac.sw.spkL / .7)), .1); if (on && sim.ac.winOpen) V(a.acG.gain, .10 + sim.f.ias / 900, .3);
+  if (pv.sc !== undefined && W.sc > pv.sc && on) chime(a); pv.sc = W.sc; const hs = !on && !run; if (hs) V(a.hornG.gain, 0, .02);
+}
+// Lời máy của riêng máy bay này. Trả true nếu đã tự phát
+aural.own = (a, k) => { if (k === 'triclick') { for (const at of [0, .13, .26]) a.hit({ n: 'white', f: 2300, Q: 1.6, d: .03, v: .34, at, to: a.warn }); return true; } if (k === 'gpwsTest') { a.call('test'); return true; } return false; };

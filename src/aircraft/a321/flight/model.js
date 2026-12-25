@@ -19,7 +19,7 @@ export class A321 extends Body {
     const ge = clamp(1 - this.ra / 17, 0, 1) ** 2, comp = 1 / Math.sqrt(1 - Math.min(this.mach, .8) ** 2 * .55), cla = CLA * comp, am = aMax(u) / R2D * (1 - .2 * iceW), top = clMax(u) * (1 - .22 * iceW), c0 = clMax(u) - CLA * aMax(u) / R2D;
     let cl = c0 + cla * al * (1 + .05 * ge), over = Math.max(0, al - am); if (over > 0) cl = Math.min(cl, c0 + cla * am) + .06 * (1 - Math.exp(-over * 40)) - Math.max(0, over - .05) * 3; cl = clamp(cl, -1, top * 1.12 + .05); this.over = over; this.aMargin = (am - al) * R2D;
     const qh = this.w[1] * MAC / (2 * Vs), ph = this.w[0] * B / (2 * Vs), rh = this.w[2] * B / (2 * Vs), gr = (s.gear[0] + s.gear[1] + s.gear[2]) / 3, lift = cl * (1 - .5 * s.spoiler - .55 * s.gs) + 4.6 * qh, md = Math.max(0, this.mach - .775);
-    const cd = cd0(u) + .0405 * cl * cl * (1 - .33 * ge) + .018 * gr + .07 * s.spoiler + .055 * s.gs + 11 * md * md + .03 * iceW + over * 1.3 + .4 * be * be;
+    const cd = cd0(u) + .0405 * cl * cl * (1 - .33 * ge) + .018 * gr + .07 * s.spoiler + .055 * s.gs + 11 * md * md + .016 * iceW + over * 1.3 + .4 * be * be;
     const q = qb * S, ca = Math.cos(al), sa = Math.sin(al), Fa = [q * (lift * sa - cd * ca), q * (-.88 * be + .07 * sf.r * -1), q * (-lift * ca - cd * sa)];
     const cm = cmF(u) - 1.5 * al - (this.cg - .25) * -5 * al + .065 * sw.pitchTrim * (au.ths || s.wowAny ? 1 : 1) + .85 * sf.e - 26 * qh - over * 1.5 + .04 * s.spoiler + .05 * s.gs;
     const Ma = [q * B * (-.10 * be - .47 * ph + .13 * rh + sf.a * (.045 + .03 * (s.spoilRoll ?? 1)) + .01 * sf.r + (over > 0 ? this.rnd() * .05 : 0)), q * MAC * cm, q * B * (.15 * be - .04 * ph - .22 * rh + .1 * sf.r - .003 * sf.a)];

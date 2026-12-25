@@ -42,7 +42,7 @@ export class Laws {
     // ---- Nghiêng ----
     const pd = p * R2D; let a;
     if (mech) a = 0; else if (full && !env.onGround) {
-      const bm = A.spd ? 40 : A.aoa ? 45 : 67; if (ap) this.phi = ap.bank; else { const rate = Math.sign(st.r) * Math.pow(Math.abs(st.r), 1.3) * 15; this.phi = clamp(this.phi + rate * dt, ph - 14, ph + 14); this.phi = clamp(this.phi, -bm, bm); if (Math.abs(st.r) < .04) { if (Math.abs(this.phi) > 33) this.phi = toward(this.phi, Math.sign(this.phi) * 33, dt * 5); else if (Math.abs(this.phi) < 1.2) this.phi = toward(this.phi, 0, dt); } A.bank = Math.abs(ph) > 60; }
+      const bm = A.spd ? 40 : A.aoa ? 45 : 67; if (ap) this.phi = ap.bank; else { const rate = Math.sign(st.r) * Math.pow(Math.abs(st.r), 1.3) * 15; this.phi = clamp(this.phi + rate * dt, ph - 14, ph + 14); this.phi = clamp(this.phi, -bm, bm); if (Math.abs(st.r) < .04) { if (Math.abs(this.phi) > 33) this.phi = toward(this.phi, Math.sign(this.phi) * 33, dt * 8); else if (Math.abs(this.phi) < 1.2) this.phi = toward(this.phi, 0, dt); } A.bank = Math.abs(ph) > 60; }
       const pc = clamp((this.phi - ph) * 1.25, -15, 15); a = (pc / R2D * 107 / V * 1.4 + (pc - pd) / R2D * 1.6 * Math.min(1, qs * 1.3)); const wp = clamp(W * 2, 0, 1); a = a * wp + st.r * .8 * (1 - wp);
     } else { a = st.r * (env.onGround ? 1 : clamp(1.15 - f.ias / 450, .35, 1)) - (alt || dir ? pd / R2D * .35 : 0); this.phi = ph; if (ap && !env.onGround) { const pc = clamp((ap.bank - ph) * 1.1, -10, 10); a = pc / R2D * 107 / V * 1.4 + (pc - pd) / R2D * 1.4 * qs; } }
     c.roll = clamp(a, -1, 1);

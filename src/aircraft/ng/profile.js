@@ -16,6 +16,8 @@ export const P = {
     epumps: ac => [on(ac, 'hydElec1') && ac.elec.bus[0], on(ac, 'hydElec2') && ac.elec.bus[1]], signs: ac => [ac.sw.noSmoking, ac.sw.seatBelts], wipers: ac => [ac.sw.wiperL, ac.sw.wiperR], wiperPow: ac => ac.elec.dc[0],
     lights(ac) { const e = ac.elec, p1 = e.bus[0], p2 = e.bus[1], rt = [on(ac, 'ldgRetL'), on(ac, 'ldgRetR')]; return { nav: ac.sw.posLt !== 'OFF' && e.batBus, strobe: ac.sw.posLt === 'STROBE' && p1, beacon: on(ac, 'antiCol') && p1, ldg: [(on(ac, 'ldgFixL') || rt[0]) && p1, (on(ac, 'ldgFixR') || rt[1]) && p2], turn: [on(ac, 'rwyTurnL') && p1, on(ac, 'rwyTurnR') && p2], taxi: on(ac, 'taxiLt') && p1 && ac.surf.gear[0] > .5, logo: on(ac, 'logoLt') && p1, wing: on(ac, 'wingLt') && p1, well: on(ac, 'wheelWell') && p1 && ac.surf.gear[1] > .05 }; },
   },
+  // Cách ghi số của một nút khi rê chuột
+  show: (id, v) => /^throttle|^reverse|Lt$/.test(id) ? Math.round(v * 100) + '%' : /^vhf|^nav/.test(id) ? v.toFixed(3) : undefined,
   doors: { early: ['FWD SERVICE', 'AFT SERVICE', 'EQUIP'], late: ['FWD ENTRY', 'AFT ENTRY', 'FWD CARGO'], stuck: 'AFT CARGO', say: 'Đèn AFT CARGO còn sáng, khoang sau kẹt đệm cửa. Đang sửa, chờ thêm chút.' },
   text: { cdu: 'CDU', fms: 'FMC', reg: 'VN-S361' }, seats: 176,
   menu(ac) { for (const [k, v] of [['bat', 'ON'], ['grdPwr', 'ON'], ['posLt', 'STEADY'], ['logoLt', 'ON']]) ac.set(k, v); },

@@ -98,7 +98,7 @@ export const PHASES = [
     ['lts', 'STROBE ON, LAND ON, NOSE ở T.O', 'Để máy bay khác và chim thấy mình.', ['strobe', ...LAND, 'noseLt'], g => g.sw.strobe === 'ON' && all(g, LAND, 'ON') && g.sw.noseLt === 'TO', M({ strobe: 'ON', landLtL: 'ON', landLtR: 'ON', noseLt: 'TO' })],
     ['tkof', 'Chờ lệnh cất cánh', 'Line up and wait nghĩa là vào tim đường băng rồi đứng chờ.', [], g => sec(g, 'TKOF')],
     ['thr', 'Đẩy ga 50 % N1, ổn định, rồi tới nấc FLX/MCT', 'Hai máy lên đều rồi mới đẩy tiếp. FMA phải hiện MAN FLX, SRS, NAV. Cần ga không tự chạy, tay phải đưa.', ['thr1', 'thr2'], g => g.af.srs && g.f.ias > 40 || !g.env.onGround],
-    ['vr', 'ROTATE: kéo êm, 3 độ mỗi giây tới khoảng 10 độ', 'Máy này chạm đuôi ở 9,7 độ khi bánh còn trên đường băng. Rời đất rồi theo SRS, khoảng 15 độ.', [], g => !g.env.onGround && g.env.raFt > 35],
+    ['vr', 'ROTATE: kéo êm và đều, 3 độ mỗi giây', 'Kéo liền tay cho tới khi rời đất rồi theo SRS, khoảng 15 độ. Đừng giật và đừng giữ mũi cao mà chưa rời đất: thân dài, chạm đuôi ở 9,7 độ khi bánh còn trên đường băng.', [], g => !g.env.onGround && g.env.raFt > 35],
     ['gear', 'Leo dương: càng UP', 'Nhìn kim tốc độ lên và độ cao radio tăng, rồi mới thu.', ['gearLever'], sw(['gearLever'], 'UP'), S(['gearLever'], 'UP')],
   ] },
   { id: 'CLIMB', name: 'Leo ban đầu', steps: [

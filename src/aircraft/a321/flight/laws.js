@@ -27,12 +27,14 @@ export class Laws {
       if (full) {
         const tm = u > 4.5 ? clamp(20 + (f.ias - 130) * .1, 20, 25) : clamp(25 + (f.ias - 140) * .1, 25, 30); cap(n0 + (tm - th) * .9 * Vg, th > tm - 4 && 'pitch'); flo(n0 + (-15 - th) * .9 * Vg, th < -11 && 'pitch');
         // Góc tấn: thả cần thì về alpha prot, kéo hết thì tới alpha max
-        const aP = aProt(u) + (env.raFt < 50 ? 1 : 0), aL = aP + Math.max(0, st.p) * (aMax(u) - aP), da = (f.alpha - (this.a0 ?? f.alpha)) / dt; this.a0 = f.alpha; this.adot = lag(this.adot || 0, da, .15, dt); const nA = f.nz + (aL - f.alpha - this.adot * .55) * .16; if (f.alpha > aP - 1.5) { cap(nA); if (f.alpha > aP - .3) A.aoa = true; }
-        // Quá tốc độ: tính trước 4 giây khi đang tăng nhanh
-        const vm = Math.min(x.fac?.vmo ?? 350, 350) + 6, ax = Math.max(0, x.afs?.ax || 0), hot = Math.max(f.ias + (ax > 1.5 ? ax * 4 : 0) - vm, (f.mach - .83) * 550); if (hot > 0) { A.spd = true; flo(n0 + clamp(hot * .04, 0, .75)); }
+        const aP = aProt(u) + (env.raFt < 50 ? 1 : 0), aL = aP + Math.max(0, st.p) * (aMax(u) - aP), da = (f.alpha - (this.a0 ?? f.alpha)) / dt; this.a0 = f.alpha; this.adot = lag(this.adot || 0, da, .15, dt); const nA = f.nz + (aL - f.alpha - this.adot * .55) * .16; if (f.alpha > aP - 1.5) { cap(nA); if (f.alpha > aP - .3) A.aoa = this.hold = true; }
+        // Đã vào bảo vệ thì giữ alpha prot, chỉ nhả khi đẩy cần quá nửa hoặc đẩy nhẹ quá nửa giây
+        this.push = st.p < -.03 ? (this.push || 0) + dt : 0; if (ap || st.p < -.5 || this.push > .5 || env.raFt < 50) this.hold = false; if (this.hold) flo(Math.min(nA, n0 + (tm - th) * .9 * Vg));
+        // Quá tốc độ: tính trước 6 giây theo đà tăng hay giảm. Phần đà giảm là để hãm dao động, thiếu nó thì ghìm cần là mũi máy bay lên xuống mãi
+        const vm = Math.min(x.fac?.vmo ?? 350, 350) + 6, ax = clamp(x.afs?.ax || 0, -6, 6) * 6, hot = Math.max(f.ias - vm, (f.mach - .83) * 550) + ax; if (hot > 0) A.spd = true; if (hot > -50) flo(n0 + clamp(hot * .04, -2, .75));
       } else if (alt && law !== 'ALTN_NP') { const v = x.fac?.vls ?? 130; if (f.ias < v - 5 && !env.onGround) cap(n0 + (f.ias - v + 5) * .02 + Math.max(0, sp) * .5); if (f.ias > 345) flo(n0 + (f.ias - 345) * .01); }
       ac.alphaProt = A.aoa; this.nCmd = n; const qr = (n - cth * cph) * G / V + 0, er = (qr - q) + .9 * (n - f.nz) * G / V, k = 7.5; const raw = (k * er + this.I) * qs; capped = Math.abs(raw) > 1; if (!capped || Math.sign(er) !== Math.sign(this.I)) this.I = clamp(this.I + er * 10 * dt, -6, 6); const fly = clamp(raw, -1, 1); e = gnd * (1 - W) * (env.raFt < 50 ? 1 : 0) + fly * W;
-    } else { this.flare = null; this.I = clamp(this.surfE(f) / qs, -1, 1) * 0; ac.alphaProt = false; }
+    } else { this.flare = null; this.hold = false; this.I = clamp(this.surfE(f) / qs, -1, 1) * 0; ac.alphaProt = false; }
     if (env.onGround) this.fl0 = undefined;
     // Tự trim: bánh trim trên bệ quay thật. Dừng khi đang bảo vệ góc tấn, trong flare, hoặc người lái đang giữ bánh
     if (W >= 1 && (full || alt) && !A.aoa && !(env.raFt < 50) && ac.fcc.auth.ths && !this.trimHeld) { const d = clamp(f.surf.e * 1.6, -.7, .7); if (Math.abs(f.surf.e) > .008) sw.pitchTrim = clamp(sw.pitchTrim + d * dt * (clean ? .5 : 1), -4, 13.5); } if (env.onGround && this.wasAir && f.gs < 15) { sw.pitchTrim = toward(sw.pitchTrim, 0, dt * .5); if (!sw.pitchTrim) this.wasAir = false; } if (!env.onGround && env.raFt > 200) this.wasAir = true;

@@ -116,6 +116,11 @@ Năm điểm của bước 1 đã được duyệt: A321-211 với CFM56-5B3/P, 
 - Nổ máy: bước `m1`, `m2` đọc máy đang chạy ngay lúc đó (`Engine.stable`: có lửa, hết chuỗi nổ, N2 trên 57 %), không dùng `flag.eng1/2`. Đang nổ thì không chỉ vào công tắc. Máy tắt lại dưới đất thì `relight()` đưa về pha PUSH, nhắc bật APU, khí, IGN, MASTER, rồi làm lại NORM, tắt khí, tắt APU. Thứ tự theo nguồn B; nguồn B nổ máy 1 trước và ghi là tuỳ hãng, game giữ máy 2 trước. Mốc 57 % và chữ nhắc là tự đặt, chưa đối chiếu. Máy cũ vẫn dùng `flag.eng1/2` như trước.
 - Công tắc hai nấc bấm lần nào cũng đảo. Lần máy 1 hiện XX là do `train.mjs` bấm ENG MASTER 1 hai lần, không phải do game. Giờ mỗi bước nó chỉ bấm một lần, và báo hỏng nếu lúc xin lăn có máy tắt.
 - Đừng bọc công cụ Chrome trong `timeout`: hết giờ nó giết cả cây tiến trình, nhìn y như trang sập.
+- Vòng chê 1 của phi công khó tính: 25 lỗi, 22 đã sửa, giữ bằng `tests/a321_critic.test.js`. Chính: dầu còn lại khi tới báo giả lúc tiếp cận, màu LAND ASAP, mất G+Y hoặc cả hai AC BUS thì Alternate, SPEED BRK theo N1, bỏ cất cánh thì A/THR ngắt, quá tốc mà ghìm cần thì hết dao động, thả cần ở alpha prot thì giữ alpha prot tới khi đẩy cần, chạy quá cuối băng 60 m là tai nạn.
+- Phím 2 của Hạc 220 có nhiều góc bảng trần, nhấn lại trong 12 giây thì sang cụm kế. Khai trong `LOOKS` của `view.js`: mảng nhiều góc thì `preset` tự xoay vòng.
+- Còn để đó: phi công chê răng cưa bóng trên nóc thân và vài hồ nước trắng bệch, viền răng cưa từ FL230. Chụp lại ở ba góc trên FL225 không thấy, chưa sửa.
+- Còn để đó: tải chạm bánh ở 157 fpm đọc 1,31 g, do độ cứng càng, chưa có nguồn để chỉnh. Chưa đối chiếu nguồn: màu LAND ASAP theo từng hỏng hóc, mất A/THR khi chỉ còn điện khẩn cấp, 30 giây sau chạm bánh sang DONE, ngưỡng nhả alpha prot (đẩy quá nửa cần, hoặc nửa giây).
+- `node tools/ba_chuyen.mjs <thư mục> [a321|ng] [clear,rain,xwind]`: bay liền nhiều chuyến trong cùng một trang Chrome, bắt lỗi trang và chụp báo cáo từng chuyến.
 - TCAS mới có chế độ và memo, chưa có máy bay khác trên trời để hiện.
 
 ### Git

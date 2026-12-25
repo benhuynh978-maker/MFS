@@ -1,0 +1,12 @@
+// Bay liền nhiều chuyến trong cùng một trang, đi qua menu, tờ kế hoạch và báo cáo cuối ca bằng chuột; tổ bay máy lái. Bắt lỗi còn sót từ chuyến trước.
+// node tools/ba_chuyen.mjs <thư mục ảnh> [a321|ng] [clear,rain,xwind]
+import { open } from './chrome.mjs'; const [, , dir = 'ba', ac = 'a321', ds = 'clear,rain,xwind'] = process.argv, { p, E, to, shot, close, err } = await open(`?ac=${ac}`, { out: dir, set: { seen: true, q: 'vua' } }), W = t => p.waitForTimeout(t); let sai = 0;
+for (const [i, wx] of ds.split(',').entries()) {
+  const t0 = Date.now(), e0 = err.length; await p.click('#menu button[data-a="line"]'); await W(500); await p.click(`#brief button[data-k="wx"][data-v="${wx}"]`); await W(400); await E(() => { app.ui.plan.defects = []; }); await p.click('#brief button[data-a="ck"]'); await W(500); await E(() => app.robotOn());
+  const moc = [["g.phase.id === 'TAXI'", 'lan'], ['e.raFt > 400 && !e.onGround', 'cat'], ["g.phase.id === 'CRUISE' && f.h > 6500", 'bay'], ["g.phase.id === 'LANDING'", 'ha'], ['g.flag.onStand', 'ben'], ['g.over', 'het']]; let kq = 'ok';
+  for (const [c, n] of moc) { kq = await to(c); if (n === 'het' && await E(() => app.g.over)) kq = 'ok'; if (kq !== 'ok') { console.log('KẸT', wx, n, kq); break; } if (n !== 'het') { await W(500); await shot(`${i}_${wx}_${n}`); } }
+  const r = await E(() => { const r = app.g.log.report(); return { over: app.g.over, crash: app.sim.f.crashed, ph: app.g.phase.id, diem: r.score, loi: r.errs.filter(e => e.pts).map(e => e.text), ht: r.faults, vs: r.td && Math.round(r.td.vs), nz: r.td && +r.td.nz.toFixed(2), lech: r.td && +r.td.cross.toFixed(1), mb: Math.round((performance.memory?.usedJSHeapSize || 0) / 1e6), wx: app.g.plan.wxId }; }); await p.waitForSelector('#log', { timeout: 20000 }).catch(() => console.log('không thấy báo cáo')); await W(700); await shot(`${i}_${wx}_baocao`);
+  const dat = kq === 'ok' && r.over && !r.crash && !r.loi.length && !r.ht.length && err.length === e0; sai += !dat; console.log(dat ? 'đạt' : 'SAI', wx, ((Date.now() - t0) / 1000 | 0) + 's', JSON.stringify(r)); if (kq !== 'ok') break;
+  await p.click('#log button[data-a="menu"]').catch(async e => { console.log('không về được menu:', await E(() => [...document.querySelectorAll('#log button')].map(b => b.outerHTML.slice(0, 90)).join(' '))); sai++; }); await W(1200);
+}
+console.log('lỗi trang', err.length, 'chuyến hỏng', sai); await close(); process.exit(sai || err.length ? 1 : 0);

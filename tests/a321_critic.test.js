@@ -1,0 +1,21 @@
+// Những lỗi một phi công khó tính đã chỉ ra khi bay thử. Mỗi ca giữ cho một lỗi không quay lại.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs'; import { ewd } from './a321_du.js'; import { base, air, auto, run, until, act, fma, S } from './a321_sim.js'; import { hot, go, fly, has, S as SA } from './a321_util.js'; import { P } from '../src/aircraft/a321/profile.js';
+const ok = assert.ok, eq = assert.equal, asap = a => a.warn.memo.r.find(m => m[0] === 'LAND ASAP'), hydOff = (a, ...k) => { for (const x of k) a.hyd.q[x] = 0; };
+test('dầu còn lại khi tới không báo giả lúc đang tiếp cận', () => { const s = air({ alt: 6000, ias: 200, ph: 'APPROACH' }); for (const ph of ['CLIMB', 'CRUISE', 'DESCENT', 'APPROACH']) { s.fm.ph = ph; const d = s.fm.efob(s.ac, s.f), left = s.ac.fuel.total - d; ok(left > 0 && left < 3500, `${ph}: tiêu ${left.toFixed(0)} kg`); } });
+test('LAND ASAP: hỏng nặng thì đỏ', () => { const [a, e] = hot(); fly(a, e); go(a, e, 20); ok(!asap(a)); a.fire.eng[0] = true; go(a, e, 1); eq(asap(a)?.[1], 'r'); });
+test('mất cả hai AC BUS trên không: Alternate, mất A/THR và không bật lại được', () => { const s = auto({ alt: 12000, fcuAlt: 12000 }); eq(s.laws.law, 'NORMAL'); S(s.ac, { gen1: 'OFF', gen2: 'OFF' }); run(s, 12); eq(s.laws.law, 'ALTN'); eq(s.afs.at, 'OFF'); eq(act(s, 'athr'), false); });
+test('SPEED BRK nhìn sức kéo thật: cần nằm ở CL mà máy không tải thì memo xanh', () => {
+  const [a, e] = hot(); fly(a, e); S(a, { thr1: 25, thr2: 25, speedbrake: .5 }); go(a, e, 10); const m = () => [...a.warn.memo.l, ...a.warn.memo.r].find(m => m[0] === 'SPEED BRK')?.[1]; eq(m(), 'a'); for (const x of a.engines) x.n1 = x.idle + 1; go(a, e, .1); eq(a.sw.thr1, 25); eq(m(), 'g');
+});
+test('A/THR OFF tự hết khi bật lại', () => { const s = auto(); s.afs.atOff(s.ac, false); ok(s.ac.athrWarn); run(s, .2); ok(act(s, 'athr')); run(s, .2); ok(!s.ac.athrWarn); });
+test('ALT* thì không còn ALT màu xanh lơ chờ bắt', () => { const s = auto({ alt: 6000, fcuAlt: 9000 }); act(s, 'alt', 'pull'); until(s, () => s.afs.ver === 'ALT*', 120); run(s, .1); assert.deepEqual(fma(s, 1), ['ALT*']); });
+test('bỏ cất cánh: kéo cần về 0 thì A/THR ngắt', () => { const s = base(); S(s.ac, { flapLever: '2', parkBrk: 'OFF', thr1: 35, thr2: 35 }); run(s, 12); ok(s.f.gs > 15, 'gs ' + s.f.gs); ok(s.afs.at !== 'OFF', 'A/THR phải tự arm'); S(s.ac, { thr1: 0, thr2: 0 }); run(s, 1); eq(s.afs.at, 'OFF'); });
+test('đang quá tốc mà cứ ghìm cần chúi: tốc độ đứng lại, mũi không lên xuống mãi', () => { const s = air({ ias: 300, alt: 23000, thr: 45 }); let lo = 9, hi = -9, mx = 0; run(s, 60, t => { s.man.pitch = -.6; mx = Math.max(mx, s.f.ias); if (t > 45) { lo = Math.min(lo, s.f.nz); hi = Math.max(hi, s.f.nz); } }); ok(mx < 372, 'ias ' + mx); ok(hi - lo < .15, `nz ${lo.toFixed(2)} tới ${hi.toFixed(2)}`); });
+test('đang giữ alpha prot, đẩy cần thì được trả lại luật thường', () => { const s = air({ ias: 225, alt: 9000, thr: 0 }); s.afs.atDead = true; until(s, () => s.ac.alphaProt, 60, () => s.man.pitch = 1); s.man.pitch = 0; run(s, 4); ok(s.ac.alphaProt, 'thả cần mà tự nhả'); s.man.pitch = -.6; run(s, 1.5); s.man.pitch = 0; run(s, 1); ok(!s.ac.alphaProt); });
+test('chạy quá cuối đường băng lúc còn nhanh là tai nạn, đi chậm thì không', () => {
+  const chay = (s, gs) => { const f = { x: s, y: 0, gs, crashed: null }, g = { f, env: { onGround: true }, apt: 'A', local: (_, x) => [x], nets: { A: { rw: [{ len: 3000, st: p => [p[0], 0] }] } } }; P.overrun(g); f.x = 3080; P.overrun(g); return f.crashed; };
+  ok(chay(2500, 40)); ok(!chay(2500, 8)); ok(!chay(-300, 40), 'chưa vào băng thì chưa tính');
+});
+test('hai máy không tải trên không: E/WD hiện IDLE xanh, có lực đẩy thì tắt', () => { const s = air({ alt: 15000, ias: 280, thr: 0 }); run(s, 15); ok(ewd(s).has('IDLE')); S(s.ac, { thr1: 25, thr2: 25 }); run(s, 10); ok(!ewd(s).has('IDLE')); });
+test('phím 2 của Hạc 220 có nhiều góc, góc nào cũng đủ số và có tên', () => { const src = readFileSync(new URL('../src/aircraft/a321/view.js', import.meta.url), 'utf8'), L = new Function('return ' + src.match(/const LOOKS = (\{.*?\});/s)[1])(); ok(Array.isArray(L[2][0]) && L[2].length >= 5); for (const l of L[2]) { eq(l.length, 8); ok(l.slice(0, 7).every(Number.isFinite) && l[7]); } });

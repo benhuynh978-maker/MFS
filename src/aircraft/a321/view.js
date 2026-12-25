@@ -1,7 +1,8 @@
 // Phần hình và lời của Hạc 220, nạp trong trình duyệt. Giao diện chung chỉ hỏi qua đây.
 import { P } from './profile.js'; import { hands } from './hands.js'; import { aural } from './aural.js'; import { Cockpit, EYE, WINDOWS } from './cockpit/build.js'; import { Plane } from './exterior/plane.js'; import { SEAT, WX } from './exterior/cabin.js'; import { X, MEN, defects } from './exterior/ground.js';
-// Nhìn nhanh từng bảng, phím 1 tới 8: hướng, ngước, góc mở, dời mắt x y z
-const LOOKS = { 1: [0, -12.5, 58, 0, 0, 0], 2: [10, 52, 58, .40, -.02, .10], 3: [31, -13, 34, .06, 0, -.05], 4: [24, -52, 50, .34, .06, .10], 5: [23, -43, 32, .22, .04, .02], 6: [-62, -8, 66, 0, 0, 0], 7: [33, -26, 40, .10, 0, 0], 8: [0, -27, 32, 0, 0, 0] };
+// Nhìn nhanh từng bảng, phím 1 tới 8: hướng, ngước, góc mở, dời mắt x y z, nghiêng đầu.
+// Bảng trần có nhiều góc: toàn cảnh, rồi từng cụm gần đủ đọc chữ, nhấn lại phím 2 để sang cụm kế
+const LOOKS = { 1: [0, -12.5, 58, 0, 0, 0], 2: [[10, 52, 58, .40, -.02, .10, 0, 'Toàn bảng trần'], [22.1, 33.7, 32, .329, 0, 0, -24.5, 'APU, đèn, chống băng'], [39.5, 54.9, 32, .329, 0, 0, -36.9, 'Điện, điều hoà'], [78.5, 68.7, 32, .329, 0, 0, -71.8, 'Cháy, thuỷ lực, nhiên liệu'], [37.1, 70.9, 32, .167, 0, 0, -34.5, 'Máy tính lái, sơ tán'], [18, 52, 32, .167, 0, 0, -17.5, 'Cảnh báo mặt đất, oxy, gọi tiếp viên'], [52.9, 75.9, 32, .167, 0, 0, -49.7, 'ADIRS']], 3: [31, -13, 34, .06, 0, -.05], 4: [24, -52, 50, .34, .06, .10], 5: [23, -43, 32, .22, .04, .02], 6: [-62, -8, 66, 0, 0, 0], 7: [33, -26, 40, .10, 0, 0], 8: [0, -27, 32, 0, 0, 0] };
 // Điểm đi kiểm tra vòng ngoài: [mã, tên, cần xem gì, góc nhìn, lỗi có thể có]
 const WALK = [
   ['nose', 'Mũi và ống đo tốc độ', 'Ống pitot phải trống, không bao che, không vết chim va. Ba ống này nuôi ba máy tính dữ liệu bay.', { tx: -1.3, ty: -.1, tz: -17.5, az: -36, el: -3, r: 4.2 }, 'pitot'],

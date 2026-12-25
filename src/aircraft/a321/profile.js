@@ -31,10 +31,15 @@ export const P = {
   onDeck(g, id) { const pw = g.ac.elec.batBus; if (id === 'fireTest1' && pw) g.flag.fire1 = true; if (id === 'fireTest2' && pw) g.flag.fire2 = true; if (id === 'apuTest' && pw) g.flag.apuTest = true; if (id === 'dfdrEvent' && pw) { g.log.add('dfdr' + Math.round(g.sim.time), 'Tổ bay đánh dấu máy ghi dữ liệu', 0); g.emit('note', 'Đã đánh dấu thời điểm này trên máy ghi dữ liệu bay.'); } if (id === 'callMech' && pw && g.ph <= 3) g.ground(); if (/^call(Fwd|Aft|All)$/.test(id) && pw) g.emit('cabin', 'attend'); },
   // Việc của mặt đất và tiếp viên theo thời gian: chốt lái mũi khi có xe kéo, báo cabin sẵn sàng
   step(g, dt) {
-    relight(g);
+    relight(g); this.overrun(g);
     const { ac, env, flag, f } = g, c = g.cab_ ||= { t: 0, air: false }; ac.nwPin = !!g.sim.push || g.done('PUSH') && !flag.tugOff && flag.closed; ac.groundCrew = env.onGround && f.gs < .5 && (!flag.closed || !!flag.onStand);
     const low = !env.onGround && g.fmc.phase === 'DES' && env.altFt < 10500; if (!env.onGround && env.raFt > 1500 && !c.air) { c.air = true; c.t = 0; ac.fm.cabReady = false; } if (flag.vacated && ac.fm.cabReady) ac.fm.cabReady = false;
     const want = !c.air ? !!flag.closed && hot(g) && env.onGround : low; if (!ac.fm.cabReady && want && !flag.vacated && ac.sw.seatBelts === 'ON') { c.t += dt; if (c.t > (c.air ? 55 : 75)) { ac.fm.cabReady = true; g.emit('cabinMsg', c.air ? 'Cabin sẵn sàng hạ cánh.' : 'Cabin sẵn sàng cất cánh.'); } }
+  },
+  // Chạy quá đầu đường băng lúc còn nhanh là tai nạn. Chỉ xét khi đã ở trong đường băng đó rồi đi ra khỏi hai đầu
+  overrun(g) {
+    const { f, env } = g; if (!env.onGround || f.crashed || f.gs < 12) { if (!env.onGround) g.rwIn = null; return; } const p = g.local(g.apt, f.x, f.y, 0);
+    for (const r of g.nets[g.apt].rw) { const [s, t] = r.st(p); if (Math.abs(t) < 30 && s > 0 && s < r.len) g.rwIn = r; } if (g.rwIn) { const [s, t] = g.rwIn.st(p); if (Math.abs(t) < 70 && (s > g.rwIn.len + 60 || s < -60)) f.crashed = 'Lao khỏi cuối đường băng'; }
   },
   redo: ['DESCENT', k => /^(DESCENT\.(react|ils)|APPROACH\.|LANDING\.)/.test(k)],
   goAround(g) {

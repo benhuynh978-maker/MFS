@@ -9,6 +9,7 @@ const gauge = (c, x, y, r, v, mx, red, col, ok, a0, sp) => { const an = q => arc
 export function ewd(c, s) {
   blank(c); const { ac, env } = s, E = ac.engines, w = ac.warn, lead = E[ac.sw.thr1 >= ac.sw.thr2 ? 0 : 1], bl = s.time % 1 < .55, X = [176, 420], rev = E.some(e => e.rev > .02);
   for (const [t, u, y] of [['N1', '%', 74], ['EGT', '°C', 196], ['N2', '%', 268], ['FF', 'KG/H', 308]]) { T(c, t, 298, y, 21); T(c, u, 298, y + 20, u.length > 2 ? 15 : 17, C); }
+  if (!env.onGround && E.every(e => e.running && e.n1 < (e.idle || 20) + 2)) T(c, 'IDLE', 298, 38, 25, G);
   E.forEach((e, i) => {
     const x = X[i], ok = e.fadec, lim = e.R, n1m = 104, k = i ? 1 : -1, over = e.n1 > n1m + .3; gauge(c, x, 84, 60, e.n1, 110, n1m, over ? R : G, ok); for (const v of [50, 100]) { const a = arcA(v, 110); T(c, '' + v / 10, x + Math.cos(a) * 43, 84 + Math.sin(a) * 43, 16); tick(c, x, 84, 54, 60, a, W, 2.5); } for (const v of [60, 70, 80, 90]) tick(c, x, 84, 54, 60, arcA(v, 110), W, 2);
     if (ok) { const a = arcA(e.lim === 'MREV' ? 70 : lim?.[e.lim] ?? 97, 110); tick(c, x, 84, 60, 73, a, A, 4); const t = arcA(clamp(e.tlaN1 ?? 0, 0, 110), 110); circ(c, x + Math.cos(t) * 66, 84 + Math.sin(t) * 66, 5, C, 2.5); if (ac.athr.on && Math.abs(e.n1Cmd - e.n1) > 3) for (const q of [.3, .6, .9]) { const b = arcA(e.n1 + (e.n1Cmd - e.n1) * q, 110); circ(c, x, 84, 60 * (.4 + q * .4), G, 1.6, null, Math.min(b, arcA(e.n1, 110)), Math.max(b, arcA(e.n1, 110))); } }

@@ -10,6 +10,7 @@ export const vs1g = (kg, conf) => Math.sqrt(2 * kg * G / (1.225 * S * clMax(type
 const GEAR = [{ x: 15.55, y: 0, z: 3.42, k: 3.6e5, c: 6.6e4 }, { x: -1.35, y: -3.795, z: 3.56, k: 1.5e6, c: 1.9e5 }, { x: -1.35, y: 3.795, z: 3.56, k: 1.5e6, c: 1.9e5 }];
 export const SIT = 3.33;
 export class A321 extends Body {
+  constructor(...a) { super(...a); this.cg = .27; } // cùng số với tờ kế hoạch và MCDU (CG trong procs/perf.js)
   // Ba ống đo, ba ADR. Máy tính lái và tự động ga lấy số ở giữa của các ADR còn dùng; màn hình lấy đúng ADR của bên đó
   probe(p) {
     const { ac } = this, v = this.iasN = [0, 1, 2].map(i => this.tube(p, i === 0 && ac.pitotBlock, ac.ice.pitot[i])), ok = v.filter((_, i) => ac.adirs[i].adr), q = (ok.length ? ok : v).slice().sort((a, b) => a - b); ac.adrGap = q[q.length - 1] - q[0];

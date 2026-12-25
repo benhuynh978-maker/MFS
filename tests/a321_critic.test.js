@@ -1,6 +1,6 @@
 // Những lỗi một phi công khó tính đã chỉ ra khi bay thử. Mỗi ca giữ cho một lỗi không quay lại.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs'; import { ewd } from './a321_du.js'; import { base, air, auto, run, until, act, fma, S } from './a321_sim.js'; import { hot, go, fly, has, S as SA } from './a321_util.js'; import { P } from '../src/aircraft/a321/profile.js'; import { rainK } from '../src/aircraft/a321/cockpit/displays.js';
+import { readFileSync } from 'node:fs'; import { ewd } from './a321_du.js'; import { base, air, auto, run, until, act, fma, S, down } from './a321_sim.js'; import { hot, go, fly, has, S as SA } from './a321_util.js'; import { P } from '../src/aircraft/a321/profile.js'; import { rainK } from '../src/aircraft/a321/cockpit/displays.js';
 const ok = assert.ok, eq = assert.equal, asap = a => a.warn.memo.r.find(m => m[0] === 'LAND ASAP'), hydOff = (a, ...k) => { for (const x of k) a.hyd.q[x] = 0; };
 test('dầu còn lại khi tới không báo giả lúc đang tiếp cận', () => { const s = air({ alt: 6000, ias: 200, ph: 'APPROACH' }); for (const ph of ['CLIMB', 'CRUISE', 'DESCENT', 'APPROACH']) { s.fm.ph = ph; const d = s.fm.efob(s.ac, s.f), left = s.ac.fuel.total - d; ok(left > 0 && left < 3500, `${ph}: tiêu ${left.toFixed(0)} kg`); } });
 test('LAND ASAP: hỏng nặng thì đỏ', () => { const [a, e] = hot(); fly(a, e); go(a, e, 20); ok(!asap(a)); a.fire.eng[0] = true; go(a, e, 1); eq(asap(a)?.[1], 'r'); });
@@ -50,3 +50,14 @@ test('ổ mưa trên radar: có khoảng trống, có lõi mạnh, không xếp 
   test('checklist sau hạ cánh đọc trước khi vào bến', () => { const P = id => PHASES.find(p => p.id === id), S1 = P('AFTER_LDG'), S2 = P('SHUTDOWN'); eq(S1.check, 'afterLanding'); ok(!S1.steps.some(s => s[0] === 'park')); eq(S2.steps[0][0], 'park'); });
   test('lời dặn FMA đúng cột: G/S chờ cột hai, LOC chờ cột ba; chạy đà là RWY', () => { const w = k => PHASES.flatMap(p => p.steps).find(s => s[0] === k)[2]; assert.match(w('ils'), /G\/S xanh dương ở cột hai, LOC xanh dương ở cột ba/); assert.match(w('thr'), /RWY xanh lá/); });
 }
+test('chạy đà bằng phím Q/E, người bấm trễ 0,35 giây: không lắc quá 5 m khỏi tim', async () => {
+  globalThis.localStorage ??= { getItem: () => null, setItem() {} }; const { hands } = await import('../src/aircraft/a321/hands.js'), s = base(), D = 57.29578, h0 = s.f.hdg, x0 = s.f.x, y0 = s.f.y, b = h0 / D, w = a => (a + 540) % 360 - 180, q = [], I = { app: { sim: s, audio: null, ui: null } }; S(s.ac, { flapLever: '2', parkBrk: 'OFF', thr1: 35, thr2: 35 }); let lech = 0, Y = 0, lai = 0;
+  const xt = () => (s.f.x - x0) * Math.cos(b) - (s.f.y - y0) * Math.sin(b), dt = 1 / 30; s.f.place(x0 + Math.cos(b) * 3, y0 - Math.sin(b) * 3, h0 + 2);
+  for (let t = 0; t < 45 && s.f.ias < 130; t += dt) { const e = t < 3 ? 5 : w(h0 + Math.max(-3, Math.min(3, -xt() * .45)) - s.f.hdg) - s.f.w[2] * D * .5; q.push(t < 3 ? 0 : e > .5 ? 1 : e < -.5 ? -1 : 0); if (q.length > .35 / dt) Y = q.shift(); hands.fly(I, dt, { ax: () => 0, g: null, P: 0, R: 0, Y, an: false, sn: 1, br: false, th: 0, shift: false, rev: false }); if (s.f.gs * 1.944 > 25) lai = Math.max(lai, Math.abs(s.man.tiller)); for (let i = 0; i < 2; i++) s.tick(); lech = Math.max(lech, Math.abs(xt())); }
+  ok(s.f.ias > 125, 'ias ' + s.f.ias); ok(lech < 5, 'lệch ' + lech.toFixed(1)); eq(lai, 0);
+});
+test('hạ cánh bằng phím S, người bấm trễ 0,35 giây: không bồng lên rồi rơi', async () => {
+  globalThis.localStorage ??= { getItem: () => null, setItem() {} }; const { hands } = await import('../src/aircraft/a321/hands.js'), s = air({ ias: 142, alt: 700, conf: 'FULL', gear: 1, thr: 12, ph: 'APPROACH' }), I = { app: { sim: s, audio: null, ui: null } }, q = []; down(s, 45); let P = 0, lo = 99, len = 0, t = 0;
+  while (!s.env.onGround && t < 25) { const v = s.env.vsFpm, r = s.env.raFt; q.push(v < -120 - r * 12 && s.f.pitch < 7.5 ? 1 : 0); if (q.length > .35 * 30) P = q.shift(); hands.fly(I, 1 / 30, { ax: () => 0, g: null, P, R: 0, Y: 0, an: false, sn: 1, br: false, th: 0, shift: false, rev: false }); if (r < 20) S(s.ac, { thr1: 0, thr2: 0 }); s.tick(); s.tick(); t += 1 / 30; lo = Math.min(lo, s.env.raFt); len = Math.max(len, s.env.raFt - lo); }
+  ok(len < 10, 'bồng ' + len.toFixed(1)); ok(t < 12, 'lơ lửng ' + t.toFixed(1));
+});

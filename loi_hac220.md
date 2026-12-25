@@ -63,6 +63,13 @@ Mức: **nặng** là thấy ngay hoặc làm kẹt chuyến bay; **vừa** là 
 | 38 | nhẹ | Câu chữ: VLO XUỐNG/LÊN, "Máy bay ngủ", "bơm chạy không", "Nút này đã ở hết nấc"; dặn đặt QNH ở 11.000 ft dù mực chuyển tiếp là 13.000 | Đọc lại toàn bộ lời dặn | | Viết lại | Không cần |
 | 39 | nhẹ | Địa chỉ trang ghi tên thời tiết lạ thì trang chết | `?wx=lowvis` | Gán lại hằng số | Về trời quang | Không cần |
 
+### Vòng 2: chơi lại
+
+| # | Mức | Lỗi | Số đo, ảnh | Nguyên nhân | Cách sửa | Kiểm thử giữ lỗi |
+|---|---|---|---|---|---|---|
+| 40 | vừa | Chạy đà bằng phím Q/E: máy bay lắc càng lúc càng rộng | Hai lượt chơi lệch tim 13,6 m và 10,3 m; mô phỏng người bấm trễ 0,35 giây lệch 7 tới 17 m | Phím quay cả tay lái mũi (tới 75°) lúc đang đặt ga cất cánh, trong khi bàn đạp thật chỉ bẻ bánh mũi 6° | Từ ga FLX trở lên phím chỉ còn đạp bàn đạp; lăn vẫn như cũ | `a321_critic` (mã cũ 6,2 m, mã mới 4,1 m) |
+| 41 | vừa | Hạ cánh bằng phím: giữ S là mũi vọt lên 8°, máy bay bồng rồi rơi | Mô phỏng người bấm trễ 0,35 giây: bồng lên 20,5 ft, còn 123 kt; sáu ca thử chạm trung bình 678 ft/phút | Phím kéo 72% cần khi bằng, quá mạnh so với nhịp bấm của người | Còn 50%: bồng 7,5 ft, sáu ca chạm trung bình 479 ft/phút. Chưa đối chiếu với sidestick thật vì đây là chỉnh cho bàn phím; joystick giữ như cũ | `a321_critic` |
+
 Người soi nêu nhưng không phải lỗi: leo ở 155 tới 160 kt (mũi chạm giới hạn 18° của SRS vì máy nhẹ); LDG MEMO muộn (chỉ trong bộ thử không có địa hình, nơi độ cao radio đo từ mực biển, nên **kiểm thử không bắt được lỗi độ cao radio khi tiếp cận**); FMA "LAND LOC" (tên biến nội bộ, màn hình gộp đúng); BAT 1, 2 (có bước, nhật ký bắt đầu sau bước đó); đèn đáp và lệch tim lúc chạy đà (do người chơi máy).
 
 Để lại: Đài Liên Khương nhận máy bay ở FL229, tốc độ F và S, lời thoại vô tuyến và bảng cộng dầu trên tờ kế hoạch (dùng chung với Nhạn 180, chưa có tài liệu đối chiếu).

@@ -68,7 +68,7 @@ Piper (rhasspy/piper). Tiếng Anh thu sẵn: libritts high (luyện từ đầu
 
 ## Đối chiếu hình buồng lái và thân Hạc 220
 
-Các ảnh dưới đây chỉ để nhìn và so, nằm trong `data/raw/a321` (không lên git), không đưa ảnh hay mô hình 3D của người khác vào game. Số đo lấy từ tài liệu sân bay công khai của hãng (Aircraft Characteristics, bản 03/2022): hình 2-2-0 (đường bao thân, cánh, đuôi, cửa), 2-7-0 (cửa), 4-4-0 (tầm nhìn từ mắt phi công). Bề rộng bảng, cỡ nút, độ cao bảng trong khoang ước theo tỉ lệ trên ảnh: **chưa đối chiếu**.
+Các ảnh dưới đây chỉ để nhìn và so, nằm trong `data/raw/a321` (không lên git), không đưa ảnh hay mô hình 3D của người khác vào game. Số đo lấy từ tài liệu sân bay công khai của hãng (Aircraft Characteristics, bản 03/2022): hình 2-2-0 (đường bao thân, cánh, đuôi, cửa), 2-7-0 (cửa), 4-4-0 (tầm nhìn từ mắt phi công). Bề rộng bảng, cỡ nút, độ cao bảng trong khoang ước theo tỉ lệ trên ảnh: **chưa đối chiếu**. Vỏ và lõi xả động cơ: hình 2-12-0, trang 7 (vỏ dài 3,43 m, lõi 1,2 m ở miệng vỏ, vươn thêm 1,53 m); đường kính cuối lõi 0,66 m đo trên hình. Chiều cao cửa 2 và 3: ảnh HB-IOF và D-AISV cho tỉ lệ khoảng 0,81 so với cửa 1, lấy 1,52 m; hình sơ đồ 2-7-0 lại vẽ gần bằng cửa 1, nên coi là **chưa đối chiếu**. Vị trí ô đầu dò tĩnh áp và chữ kỹ thuật nhỏ ngoài vỏ: đặt theo ảnh.
 
 | Ảnh | Tác giả | Giấy phép |
 |---|---|---|

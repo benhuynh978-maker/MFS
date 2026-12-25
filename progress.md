@@ -169,3 +169,27 @@ Vòng chấm 1 (trước khi sửa). Cột 1 mình tự chấm, cột 2 do một
 
 Đợt sửa thân: vị trí cửa, cửa hàng, cửa sổ, động cơ, cánh đuôi, ngọn cánh theo bản vẽ hãng; kính lái cạnh thẳng có cột trắng, khe giữa hai kính trước khoảng 8 cm; vây lưng liền, chụp ống xả APU, que xả tĩnh điện; động cơ có môi hút, đường ghép, lõi xả, hai vây; càng chính có cửa cong gắn chân, càng mũi khép cửa trước khi đã thả; chữ hãng gom giữa cửa 1 và 2, dải xanh bụng bắt đầu sau mũi. Mã chung `airframe.js` chỉ thêm `gear.split` và móc `legDoor`, mặc định như cũ nên Nhạn 180 không đổi.
 - Kính trước gần như quay mặt về phía mũi: thu cạnh theo (ngang, cao), không theo (dọc, cao), nếu không khe giữa phình rộng.
+
+Vòng chấm 2 (sau `945d554` và `03a54c2`). Agent mới khác, không biết gì về dự án. Lấy điểm thấp hơn, tức cột độc lập ở mọi hạng mục.
+
+| Buồng lái | Tự | Độc lập | | Thân | Tự | Độc lập |
+|---|---|---|---|---|---|---|
+| Khối, tỉ lệ | 8 | 7 | | Mũi, kính lái | 8,5 | 6,5 |
+| Khung kính | 8 | 6 | | Tỉ lệ thân | 9 | 8 |
+| Bảng chính | 8 | 7 | | Cửa, cửa sổ | 8,5 | 6,5 |
+| FCU | 8 | 6,5 | | Cánh | 8 | 7 |
+| Bệ giữa | 8 | 6,5 | | Đầu cánh | 8 | 7 |
+| Cần ga, bánh trim | 8 | 5 | | Động cơ | 8 | 6,5 |
+| Bảng trần | 7 | 6,5 | | Càng | 7 | 5,5 |
+| Ghế | 7 | 4,5 | | Đuôi | 8,5 | 7,5 |
+| Sidestick | 8 | 5,5 | | Vật liệu | 8 | 6 |
+| Màu | 8 | 6,5 | | Nước sơn | 8 | 8 |
+| Vật liệu | 7,5 | 5,5 | | | | |
+| Chữ nhãn | 7 | 6 | | | | |
+| Ánh sáng | 7,5 | 6 | | | | |
+
+Lượt sửa cuối theo vòng 2 (chưa có người chấm lại, vì đã hết hai vòng):
+- Buồng lái: hai đầu dải dưới kính chắn từng che dòng FMA trên PFD khi nhìn từ ghế, nay thấp và ít bẻ hơn nên thấy trọn. Tay nắm cần ga thu còn khoảng 0,75, hai cần sát nhau, nhãn nấc và vùng REV ra phía ngoài. Vỏ ghế hình thang xám có nắp, nhãn áo phao, hốc tay cầm. Sidestick cổ thon đầu phình, nút đỏ ở mặt trong. Khung kính phẳng có vít, hết nhăn. Nút trần có viền sáng, nhãn to hơn, bớt rãnh đen. Đồng hồ ba cửa sổ. Bảng vô tuyến không còn bị bánh trim che. Đêm hổ phách, bớt ánh trăng lọt vào bệ.
+- Thân: mép kính trước thẳng khi nhìn chính diện, gạt nước thẳng, ô tĩnh áp viền đỏ, cửa 2 và 3 thấp hơn, cửa sổ có viền và rèm, lõi xả theo bản vẽ, giá treo rõ hơn, mép trước cánh kim loại, vỏ ray dẹt hông, hốc bánh chính luôn kín, cửa càng mũi ngắn, ống xả APU to hơn, sơn trắng lạnh. Bớt sọc bóng bằng cách tắt đổ bóng ở các tấm mỏng.
+- Mã chung: `mat.js` thêm `uDir` (mặc định 1, Nhạn 180 như cũ).
+- Còn thấy: vệt sáng ngang mặt sân ban đêm nhìn từ ghế (cảnh sân bay, có từ trước), chưa sửa.

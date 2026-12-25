@@ -8,5 +8,5 @@ const PROF = [[0, -.13, -.20, .02], [.02, .02, -.35, .20], [.07, .14, -.47, .30]
 export const F = body(NOSE, PROF, (s, t, b) => s < 6.8 ? lerp(lerp(-.165, -.10, clamp(s / 3, 0, 1)), .47, smooth(clamp((s - 2.6) / 4.2, 0, 1))) : s > 30 ? lerp(.47, (t + b) / 2 + .1, clamp((s - 30) / 9, 0, 1)) : .47);export const { fusePt } = F;
 export const W = wing({ Y: [1.0, 1.975, 6.4, 16.95], L: [3.80, 3.29, .99, -4.28], C: [6.62, 6.10, 3.95, 1.50], T: [.155, .152, .118, .108], u0: -1.0, y0: 1.975, dih: 5.1, tw: [3.2, -1.2, 15.95] });
 // Cửa: s mét từ mũi, rộng, cao, cao độ tâm so với chỗ rộng nhất của thân
-export const DOORS = [{ s: 5.07, w: .81, h: 1.85 }, { s: 13.9, w: .76, h: 1.85, low: 1 }, { s: 24.85, w: .76, h: 1.85, low: 1 }, { s: 36.6, w: .81, h: 1.85 }], CARGO = [{ s: 8.14, w: 1.82, h: 1.24 }, { s: 29.6, w: 1.82, h: 1.24 }, { s: 33.07, w: .95, h: .77 }], PITCH = .533, WINQ = .56;
+export const DOORS = [{ s: 5.07, w: .81, h: 1.85 }, { s: 13.9, w: .76, h: 1.52, low: 1 }, { s: 24.85, w: .76, h: 1.52, low: 1 }, { s: 36.6, w: .81, h: 1.85 }], CARGO = [{ s: 8.14, w: 1.82, h: 1.24 }, { s: 29.6, w: 1.82, h: 1.24 }, { s: 33.07, w: .95, h: .77 }], PITCH = .533, WINQ = .56;
 export const wins = () => { const a = []; for (let s = 6.2; s < 34.9; s += PITCH) if (!DOORS.some(d => Math.abs(d.s - s) < .66)) a.push(s); return a; };

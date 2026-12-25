@@ -53,5 +53,6 @@ let last = performance.now(), n = 0, acc = 0; const loop = t => { const dt = Mat
 app.applySet(); app.expJ = true; app.robotOn = (o = {}) => { app.robot = new app.P.Robot(app.g, { say: t => console.log('#robot ' + t), ...o }); };
 if (PQ.has('fly')) { ui.mode = PQ.get('fly') === 'train' ? 'train' : 'line'; app.start(makePlan({ load: app.P.load, seats: app.P.seats, wx: PQ.get('wx') || 'clear', hour: +PQ.get('hour') || 8.5, rwy: PQ.get('rwy') || undefined, defects: PQ.get('def') ? [PQ.get('def')] : [], fixed: true }), ui.mode, PQ.has('walk')); if (PQ.has('robot')) app.robotOn(); } else ui.menu();
 ui.load(.93, 'Chuẩn bị hình ảnh, lần đầu hơi lâu'); await pause(); app.frame(.016);
-if (WEB) { const t = performance.now(), b = ter.budget; ter.budget = 8; while ((ter.pending > 0 || !ter.shown?.length) && performance.now() - t < 25000) { ui.load(.97, 'Đang tải mặt đất quanh sân bay'); await pause(); ter.update(app.cam); } ter.budget = b; }
+{ const t = performance.now(), b = ter.budget; // chờ mặt đất quanh sân bay, không thì khung đầu sân đỗ đen kịt
+  ter.budget = 8; while ((ter.pending > 0 || !ter.shown?.length) && performance.now() - t < (WEB ? 25000 : 6000)) { ui.load(.97, 'Đang tải mặt đất quanh sân bay'); await pause(); ter.update(app.cam); } ter.budget = b; }
 app.expJ = true; app.frame(.016); app.expJ = true; app.frame(.016); ui.load(1, 'Sẵn sàng'); requestAnimationFrame(t => { last = t; loop(t); }); app.ready = true;

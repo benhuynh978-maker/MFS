@@ -9,9 +9,10 @@ export function ratings(env, flex) {
   const t = env.oatC, m = env.mach || 0, a = Math.max(0, env.altFt), s = Math.sqrt(th(t, m)), isa = t - (15 - a * .00198), k = corr(15 + isa, a) + (t < -40 ? 0 : 0), to = Math.min(104, k * s);
   const mct = Math.min(to, (k - 3.2) * s), cl = Math.min(to, (k - 6.2 + Math.min(4, a / 9000)) * s), flx = flex != null ? clamp(corr(flex, a) * Math.sqrt(th(t, m)), cl, to) : null; return { TOGA: to, MCT: mct, CL: cl, FLX: flx, MREV: 70 };
 }
-const lift = x => .03 + .97 * Math.pow(Math.max(0, x), 2.9);
-export const thrustOf = (n1, env) => { const m = env.mach || 0, x = n1 / Math.sqrt(th(env.oatC, m)) / 97; return SLS * rho(env.altFt) * lift(x) * (1 - .88 * m + .52 * m * m); };
-export const n1For = (F, env) => { const m = env.mach || 0, r = F / (SLS * rho(env.altFt) * (1 - .88 * m + .52 * m * m)); return Math.pow(clamp((r - .03) / .97, 0, 1.4), 1 / 2.9) * 97 * Math.sqrt(th(env.oatC, m)); };
+// Lực giảm chậm hơn áp suất khi lên cao, vì động cơ này bị hãm lực ở thấp (ước lượng)
+const lapse = a => Math.pow(rho(a), .8), lift = x => .03 + .97 * Math.pow(Math.max(0, x), 2.9);
+export const thrustOf = (n1, env) => { const m = env.mach || 0, x = n1 / Math.sqrt(th(env.oatC, m)) / 97; return SLS * lapse(env.altFt) * lift(x) * (1 - .88 * m + .52 * m * m); };
+export const n1For = (F, env) => { const m = env.mach || 0, r = F / (SLS * lapse(env.altFt) * (1 - .88 * m + .52 * m * m)); return Math.pow(clamp((r - .03) / .97, 0, 1.4), 1 / 2.9) * 97 * Math.sqrt(th(env.oatC, m)); };
 export class Engine {
   constructor(i) { this.i = i; this.n1 = this.n2 = 0; this.egt = 28; this.ff = 0; this.oilP = 0; this.oilT = 28; this.oilQ = 18.5 + i * .4; this.vib = [0, 0]; this.lit = false; this.startValve = 0; this.ign = ''; this.hp = false; this.seq = null; this.startFault = null; this.rev = 0; this.n1Cmd = 0; this.lim = 'TOGA'; this.flx = false; this.thrust = 0; this.ice = 0; this.peak = 0; this.toT = 0; this.pwrT = 0; this.fadec = false; this.wasM = false; }
   get running() { return this.lit && this.n2 > 50; }

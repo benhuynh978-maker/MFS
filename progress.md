@@ -8,7 +8,7 @@ Máy bay cũ (tên trong game: Nhạn 180) xong. Đang làm máy bay thứ hai (
 | 1. Đặc tả, kế hoạch | Đã duyệt |
 | 2. Tách code, màn chọn máy bay | Xong. Golden trùng cả 3 ca, 92 kiểm thử đạt, bay trọn chuyến trong Chrome 100 điểm, bản web dựng và nạp được |
 | 3. Hệ thống | Xong phần logic. 87 ca kiểm thử riêng, gồm tắt hẳn tới nổ máy rồi về tắt hẳn, và thao tác sai. Chưa nối vào game |
-| 4. Luật lái, khí động, tự lái | Đang làm |
+| 4. Luật lái, khí động, tự lái | Xong phần logic. 71 ca kiểm thử riêng, gồm 6 chuyến bay trọn không đồ hoạ. Chưa nối vào game |
 | 5. Buồng lái, màn hình, ngoại hình | Chưa |
 | 6. Quy trình, huấn luyện, chấm điểm | Chưa |
 
@@ -90,8 +90,15 @@ Năm điểm của bước 1 đã được duyệt: A321-211 với CFM56-5B3/P, 
 
 ### Hệ thống (bước 3), `src/aircraft/a321/systems/`
 - `controls.js` bảng 350 nút, `aircraft.js` ghép các hệ. `alerts.js` là dữ liệu thông báo ECAM, `fwc.js` là máy tính cảnh báo. Thêm hỏng hóc: thêm tên vào `ac.fail` và một dòng trong `alerts.js`.
-- Kiểm thử `tests/a321_*.test.js` ghi mã nút trong ngoặc vuông ở tên ca. `a321_doc.test.js` báo thiếu nếu một mục "đủ" ở mục 2 tới 11 chưa có ca nào.
+- Kiểm thử `tests/a321_*.test.js` ghi mã nút trong ngoặc vuông ở tên ca. `a321_doc.test.js` báo thiếu nếu một mục "đủ" ở mục 2 tới 11, hoặc bất cứ mục nào cột "Nay" ghi đã làm, mà chưa có ca nào.
 - Cột "Nay" trong `systems_a321.md` ghi "phần logic, chưa có hình" ở những mục đã chạy trong kiểm thử nhưng chưa có nút bấm trong buồng lái.
+
+### Bay (bước 4), `src/aircraft/a321/flight/` và `avionics/`
+- `model.js` khí động, `speeds.js` tốc độ vận hành, `laws.js` luật lái, `afs.js` FCU, tự lái, tự động ga, FMA, `fm.js` phần quản lý chuyến bay, `efis.js` tiếng đọc và GPWS. Cần ga không bao giờ bị mã ghi ngược.
+- `tools/a321_crew.mjs [đường băng] [gió kt] [hướng] [mưa mm] [auto|toga]` bay trọn chuyến không đồ hoạ, từ tắt hẳn tới tắt hẳn, khoảng 10 giây.
+- `tests/a321_flight.test.js` có 6 chuyến: trời quang, mưa, gió ngang 22 kt, hạ cánh tự động, CONF 3 với TOGA, máy bay nặng trời nóng. Chạm bánh dưới 480 ft/phút, dưới 2 g.
+- Số nhìn thấy khi thử, chưa đối chiếu nguồn: hệ số khí động ngoài ba điểm neo tốc độ, quán tính, nhiệt phanh, lực đẩy theo độ cao.
+- Hạ cánh tự động với gió ngang 28 kt lệch tâm băng 12 m. Chưa chặn, chỉ ghi lại.
 
 ### Git
 - Nhánh `a321` ở máy, chưa đẩy lên GitHub. `main` vẫn ở `d2d45ee`, thẻ `truoc-a321` cũng ở đó.

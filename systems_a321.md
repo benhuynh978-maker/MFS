@@ -357,52 +357,52 @@ Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR
 
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `fcuSpd` | SPD/MACH, núm xoay, kéo, nhấn | FMGC, FCU | Kéo: selected. Nhấn: managed. Xoay khi managed: chọn trước, 10 giây hết hạn | Kéo SPD khi đang SRS: có cảnh báo ba tiếng click và rời SRS | chấm trắng SPD | P2, P8, P12 | B | Vừa | đủ | chưa làm |
-| `fcuSpdMach` | SPD/MACH đổi đơn vị, nút | Đang selected | Đổi kt với Mach. Tự đổi khoảng FL305 khi managed | - | MACH trên ô số | P9 | B | Vừa | đủ | chưa làm |
-| `fcuHdg` | HDG/TRK, núm xoay, kéo, nhấn | như trên | Kéo: HDG. Nhấn: NAV hoặc arm NAV. Chọn trước 45 giây | Không có đường bay phía trước: không arm được NAV | chấm trắng LAT | P2, P8 | B | Vừa | đủ | chưa làm |
-| `fcuTrkFpa` | HDG-V/S đổi TRK-FPA, nút | - | Đổi cả ngang và đứng, hiện hình con chim (FPV) trên PFD | - | nhãn trên ô số | P12 | B | Vừa | đủ | chưa làm |
-| `fcuAlt` | ALT, núm xoay, kéo, nhấn, vòng ngoài 100/1000 | - | Kéo: OP CLB hoặc OP DES. Nhấn: CLB hoặc DES theo máy tính | Đặt sai chiều thì không đổi mức | chấm trắng LVL/CH | P2, P9, P11 | B | Vừa | đủ | chưa làm |
-| `fcuVs` | V/S-FPA, núm xoay, kéo, nhấn | Trên không | Kéo: V/S theo số. Nhấn: giữ mức ngay. Giới hạn ±6000 ft/phút, ±9,9° | Tốc độ không giữ được: tự chuyển chế độ, ba tiếng click | số trên ô | P9, P12 | B | Vừa | đủ | chưa làm |
-| `fcuAp1` | AP1, nút | 5 giây sau rời đất, trên 100 ft | Nối tự lái 1. Chỉ một AP trừ khi LOC, G/S, ROLL OUT, GO AROUND | Lệch giới hạn: tự ngắt | ba vạch xanh lá, FMA AP1 | P8 | M, B | Vừa | đủ | chưa làm |
-| `fcuAp2` | AP2, nút | như trên | như trên | như trên | ba vạch xanh lá, AP2 | P12 | M, B | Vừa | đủ | chưa làm |
-| `fcuAthr` | A/THR, nút | Trên 100 ft hoặc đã đặt cần | Arm hoặc bật, tắt tự động ga. Cần ga **không bao giờ tự chạy** | Ngắt bằng nút này khi đang bay: khoá lực THR LK | vạch xanh lá, FMA | P8, P12 | M, B, S | Khá | đủ | chưa làm |
-| `fcuExped` | EXPED, nút | Đang CLB hoặc DES | Lên ở green dot, xuống ở 340 kt hoặc 0,80 | - | vạch xanh lá | P9 | B | Vừa | đủ | chưa làm |
-| `fcuLoc` | LOC, nút | Trên 400 ft, có tín hiệu | Chỉ arm LOC | Đang ILS thì không cần | vạch xanh lá, FMA LOC xanh dương | P12 | B | Vừa | đủ | chưa làm |
-| `fcuAppr` | APPR, nút | Trên 400 ft, đã chọn đường tiếp cận | Arm LOC và G/S, hoặc FINAL APP | - | vạch xanh lá, FMA | P12 | B | Vừa | đủ | chưa làm |
+| `fcuSpd` | SPD/MACH, núm xoay, kéo, nhấn | FMGC, FCU | Kéo: selected. Nhấn: managed. Xoay khi managed: chọn trước, 10 giây hết hạn | Kéo SPD khi đang SRS: có cảnh báo ba tiếng click và rời SRS | chấm trắng SPD | P2, P8, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuSpdMach` | SPD/MACH đổi đơn vị, nút | Đang selected | Đổi kt với Mach. Tự đổi khoảng FL305 khi managed | - | MACH trên ô số | P9 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuHdg` | HDG/TRK, núm xoay, kéo, nhấn | như trên | Kéo: HDG. Nhấn: NAV hoặc arm NAV. Chọn trước 45 giây | Không có đường bay phía trước: không arm được NAV | chấm trắng LAT | P2, P8 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuTrkFpa` | HDG-V/S đổi TRK-FPA, nút | - | Đổi cả ngang và đứng, hiện hình con chim (FPV) trên PFD | - | nhãn trên ô số | P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuAlt` | ALT, núm xoay, kéo, nhấn, vòng ngoài 100/1000 | - | Kéo: OP CLB hoặc OP DES. Nhấn: CLB hoặc DES theo máy tính | Đặt sai chiều thì không đổi mức | chấm trắng LVL/CH | P2, P9, P11 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuVs` | V/S-FPA, núm xoay, kéo, nhấn | Trên không | Kéo: V/S theo số. Nhấn: giữ mức ngay. Giới hạn ±6000 ft/phút, ±9,9° | Tốc độ không giữ được: tự chuyển chế độ, ba tiếng click | số trên ô | P9, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuAp1` | AP1, nút | 5 giây sau rời đất, trên 100 ft | Nối tự lái 1. Chỉ một AP trừ khi LOC, G/S, ROLL OUT, GO AROUND | Lệch giới hạn: tự ngắt | ba vạch xanh lá, FMA AP1 | P8 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuAp2` | AP2, nút | như trên | như trên | như trên | ba vạch xanh lá, AP2 | P12 | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuAthr` | A/THR, nút | Trên 100 ft hoặc đã đặt cần | Arm hoặc bật, tắt tự động ga. Cần ga **không bao giờ tự chạy** | Ngắt bằng nút này khi đang bay: khoá lực THR LK | vạch xanh lá, FMA | P8, P12 | M, B, S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `fcuExped` | EXPED, nút | Đang CLB hoặc DES | Lên ở green dot, xuống ở 340 kt hoặc 0,80 | - | vạch xanh lá | P9 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuLoc` | LOC, nút | Trên 400 ft, có tín hiệu | Chỉ arm LOC | Đang ILS thì không cần | vạch xanh lá, FMA LOC xanh dương | P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fcuAppr` | APPR, nút | Trên 400 ft, đã chọn đường tiếp cận | Arm LOC và G/S, hoặc FINAL APP | - | vạch xanh lá, FMA | P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `fcuMetric` | METRIC ALT, nút | - | Hiện mét trên ECAM và PFD | - | - | P9 | B | Vừa | đủ | chưa làm |
 | `fcuLt` | FCU LT, đèn chữ, độ sáng số | AC | Độ sáng | - | - | P2 | B | Vừa | đủ | chưa làm |
-| `baroL` | BARO trái, núm xoay, kéo STD, nhấn QNH | FCU | 745 tới 1100 hPa hoặc inHg | Hai bên lệch: CHECK BARO | số hoặc STD | P2, P9, P11 | B | Vừa | đủ | chưa làm |
+| `baroL` | BARO trái, núm xoay, kéo STD, nhấn QNH | FCU | 745 tới 1100 hPa hoặc inHg | Hai bên lệch: CHECK BARO | số hoặc STD | P2, P9, P11 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `baroUnitL` | in Hg/hPa trái, vòng ngoài | - | Đổi đơn vị | - | - | P2 | B | Vừa | đủ | chưa làm |
-| `fdL` | FD trái, nút | - | Bật tắt thanh dẫn | - | vạch xanh lá, 1FD | P2 | B | Vừa | đủ | chưa làm |
-| `lsL` | LS trái, nút | - | Hiện thang LOC và G/S trên PFD | Chưa bật mà đã arm APPR: LS nháy | vạch xanh lá | P2, P12 | B | Vừa | đủ | chưa làm |
+| `fdL` | FD trái, nút | - | Bật tắt thanh dẫn | - | vạch xanh lá, 1FD | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `lsL` | LS trái, nút | - | Hiện thang LOC và G/S trên PFD | Chưa bật mà đã arm APPR: LS nháy | vạch xanh lá | P2, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `ndModeL` | ND mode trái, núm LS/VOR/NAV/ARC/PLAN | - | Đổi kiểu bản đồ | - | - | P2 | B | Vừa | đủ | chưa làm |
 | `ndRangeL` | ND range trái, núm 10 tới 320 NM | - | Đổi tầm | - | - | P2 | B | Vừa | đủ | chưa làm |
-| `ndCstrL` | CSTR trái, nút | - | Hiện giới hạn độ cao, tốc độ | Chỉ một nút lọc sáng mỗi lúc | vạch xanh lá | P2 | B | Vừa | đủ | chưa làm |
-| `ndWptL` | WPT trái, nút | - | Hiện điểm | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
-| `ndVordL` | VOR.D trái, nút | - | Hiện đài VOR | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
-| `ndNdbL` | NDB trái, nút | - | Hiện đài NDB | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
-| `ndArptL` | ARPT trái, nút | - | Hiện sân bay | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
+| `ndCstrL` | CSTR trái, nút | - | Hiện giới hạn độ cao, tốc độ | Chỉ một nút lọc sáng mỗi lúc | vạch xanh lá | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndWptL` | WPT trái, nút | - | Hiện điểm | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndVordL` | VOR.D trái, nút | - | Hiện đài VOR | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndNdbL` | NDB trái, nút | - | Hiện đài NDB | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndArptL` | ARPT trái, nút | - | Hiện sân bay | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `ndNav1L` | ADF 1/OFF/VOR 1 trái, công tắc | - | Kim và ô thông tin 1 | - | ND | P2 | B | Vừa | đủ | chưa làm |
 | `ndNav2L` | ADF 2/OFF/VOR 2 trái, công tắc | - | Kim và ô thông tin 2 | - | ND | P2 | B | Vừa | đủ | chưa làm |
-| `baroR` | BARO phải, núm xoay, kéo STD, nhấn QNH | FCU | 745 tới 1100 hPa hoặc inHg | Hai bên lệch: CHECK BARO | số hoặc STD | P2, P9, P11 | B | Vừa | đủ | chưa làm |
+| `baroR` | BARO phải, núm xoay, kéo STD, nhấn QNH | FCU | 745 tới 1100 hPa hoặc inHg | Hai bên lệch: CHECK BARO | số hoặc STD | P2, P9, P11 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `baroUnitR` | in Hg/hPa phải, vòng ngoài | - | Đổi đơn vị | - | - | P2 | B | Vừa | đủ | chưa làm |
-| `fdR` | FD phải, nút | - | Bật tắt thanh dẫn | - | vạch xanh lá, 1FD | P2 | B | Vừa | đủ | chưa làm |
-| `lsR` | LS phải, nút | - | Hiện thang LOC và G/S trên PFD | Chưa bật mà đã arm APPR: LS nháy | vạch xanh lá | P2, P12 | B | Vừa | đủ | chưa làm |
+| `fdR` | FD phải, nút | - | Bật tắt thanh dẫn | - | vạch xanh lá, 1FD | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `lsR` | LS phải, nút | - | Hiện thang LOC và G/S trên PFD | Chưa bật mà đã arm APPR: LS nháy | vạch xanh lá | P2, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `ndModeR` | ND mode phải, núm LS/VOR/NAV/ARC/PLAN | - | Đổi kiểu bản đồ | - | - | P2 | B | Vừa | đủ | chưa làm |
 | `ndRangeR` | ND range phải, núm 10 tới 320 NM | - | Đổi tầm | - | - | P2 | B | Vừa | đủ | chưa làm |
-| `ndCstrR` | CSTR phải, nút | - | Hiện giới hạn độ cao, tốc độ | Chỉ một nút lọc sáng mỗi lúc | vạch xanh lá | P2 | B | Vừa | đủ | chưa làm |
-| `ndWptR` | WPT phải, nút | - | Hiện điểm | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
-| `ndVordR` | VOR.D phải, nút | - | Hiện đài VOR | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
-| `ndNdbR` | NDB phải, nút | - | Hiện đài NDB | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
-| `ndArptR` | ARPT phải, nút | - | Hiện sân bay | như trên | như trên | P2 | B | Vừa | đủ | chưa làm |
+| `ndCstrR` | CSTR phải, nút | - | Hiện giới hạn độ cao, tốc độ | Chỉ một nút lọc sáng mỗi lúc | vạch xanh lá | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndWptR` | WPT phải, nút | - | Hiện điểm | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndVordR` | VOR.D phải, nút | - | Hiện đài VOR | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndNdbR` | NDB phải, nút | - | Hiện đài NDB | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ndArptR` | ARPT phải, nút | - | Hiện sân bay | như trên | như trên | P2 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `ndNav1R` | ADF 1/OFF/VOR 1 phải, công tắc | - | Kim và ô thông tin 1 | - | ND | P2 | B | Vừa | đủ | chưa làm |
 | `ndNav2R` | ADF 2/OFF/VOR 2 phải, công tắc | - | Kim và ô thông tin 2 | - | ND | P2 | B | Vừa | đủ | chưa làm |
-| `mWarnL` | MASTER WARN trái | Có cảnh báo đỏ | Nháy đỏ, chuông liên tục. Bấm để tắt | - | đỏ | X | M, B | Khá | đủ | chưa làm |
-| `mWarnR` | MASTER WARN phải | Có cảnh báo đỏ | Nháy đỏ, chuông liên tục. Bấm để tắt | - | đỏ | X | M, B | Khá | đủ | chưa làm |
-| `mCautL` | MASTER CAUT trái | Có cảnh báo hổ phách | Sáng hổ phách, một tiếng chime. Bấm để tắt | - | hổ phách | X | M, B | Khá | đủ | chưa làm |
-| `mCautR` | MASTER CAUT phải | Có cảnh báo hổ phách | Sáng hổ phách, một tiếng chime. Bấm để tắt | - | hổ phách | X | M, B | Khá | đủ | chưa làm |
-| `autoland` | AUTO LAND trái, phải, đèn và nút | AP nối, dưới 200 ft | Nháy đỏ khi mất LOC, G/S hoặc AP | - | đỏ | X | M, B | Vừa | đủ | chưa làm |
-| `arrows` | Mũi tên SIDE STICK PRIORITY trái, phải | Có bên bấm ưu tiên | Đỏ: mất quyền lái. CAPT/F/O xanh lá: bên kia còn đẩy cần | - | đỏ, xanh lá | X | A3, B | Khá | đủ | chưa làm |
+| `mWarnL` | MASTER WARN trái | Có cảnh báo đỏ | Nháy đỏ, chuông liên tục. Bấm để tắt | - | đỏ | X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `mWarnR` | MASTER WARN phải | Có cảnh báo đỏ | Nháy đỏ, chuông liên tục. Bấm để tắt | - | đỏ | X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `mCautL` | MASTER CAUT trái | Có cảnh báo hổ phách | Sáng hổ phách, một tiếng chime. Bấm để tắt | - | hổ phách | X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `mCautR` | MASTER CAUT phải | Có cảnh báo hổ phách | Sáng hổ phách, một tiếng chime. Bấm để tắt | - | hổ phách | X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `autoland` | AUTO LAND trái, phải, đèn và nút | AP nối, dưới 200 ft | Nháy đỏ khi mất LOC, G/S hoặc AP | - | đỏ | X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `arrows` | Mũi tên SIDE STICK PRIORITY trái, phải | Có bên bấm ưu tiên | Đỏ: mất quyền lái. CAPT/F/O xanh lá: bên kia còn đẩy cần | - | đỏ, xanh lá | X | A3, B | Khá | đủ | đủ (phần logic, chưa có hình) |
 | `atcMsg` | ATC MSG trái, phải | Có tin CPDLC | Báo tin số từ đài | - | nháy xanh dương | - | B | Vừa | chưa làm | chưa làm |
 | `sideLts` | Núm PFD, ND, loa, đèn bảng hai góc trước | AC | Độ sáng màn hình, âm lượng loa. PFD/ND XFR đổi chỗ hai màn | Tắt PFD: ảnh nhảy sang màn ND | - | P2 | B | Vừa | đủ | chưa làm |
 
@@ -414,22 +414,22 @@ Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR
 | `ewdDu` | Màn ECAM trên (E/WD) | AC ESS | Thông số động cơ, checklist, memo | Hỏng: ảnh chuyển xuống màn dưới | xem mục 15 | mọi bước | M, B | Khá | đủ | chưa làm |
 | `sdDu` | Màn ECAM dưới (SD) | AC 2 | Trang hệ thống và STATUS | Hỏng: xem trang bằng cách giữ nút trên ECP | xem mục 15 | mọi bước | M, B | Khá | đủ | chưa làm |
 | `isisDu` | Đồng hồ dự phòng ISIS (hoặc ba đồng hồ cơ trên máy cũ). Chọn ISIS | DC ESS, sau 5 phút ắc quy | Tư thế, tốc độ, độ cao, STD, RST, LS | Hết căn chỉnh: ATT 10s | - | P1, P2 | M, B | Vừa | đủ | chưa làm |
-| `isisBtns` | Các nút ISIS BUGS, LS, +, -, RST, núm BARO | như trên | Vạch tốc độ, thang ILS, độ sáng, đặt lại tư thế | - | - | P2 | B | Vừa | giản lược (BUGS chỉ hai vạch mỗi loại) | chưa làm |
+| `isisBtns` | Các nút ISIS BUGS, LS, +, -, RST, núm BARO | như trên | Vạch tốc độ, thang ILS, độ sáng, đặt lại tư thế | - | - | P2 | B | Vừa | giản lược (BUGS chỉ hai vạch mỗi loại) | giản lược (phần logic, chưa có hình) |
 | `dcdu` | DCDU, hai màn | - | Tin nhắn số với đài | - | - | - | B | Vừa | chưa làm | chưa làm |
 | `clock` | Đồng hồ CHR, ET, GPS/INT/SET | DC | UTC, bấm giờ, đồng hồ chặng | - | số | P2, P8 | B | Vừa | đủ | chưa làm |
-| `gearLever` | L/G lever, UP/DOWN | Xanh lá có áp, dưới 260 kt | Thu, thả càng. Giới hạn thu 220 kt, thả 250 kt; khoá liên động của hệ thống ở 260 kt (K) | Mất áp xanh lá: càng không đi, phải thả bằng trọng lực | UNLK đỏ, tam giác xanh lá; L/G GEAR NOT DOWN đỏ | P8, P12 | T, B | Khá | đủ | chưa làm |
-| `autoBrkLo` | AUTO BRK LO, nút | Xanh lá có áp, anti-skid ON | LO 2 m/s², MED 3 m/s². MAX chỉ cho huỷ cất cánh. Cần ground spoiler bung thì mới phanh | Mất arm khi đạp phanh | ON xanh dương, DECEL xanh lá | P7, P12, P14 | B, E | Khá | đủ | chưa làm |
-| `autoBrkMed` | AUTO BRK MED, nút | Xanh lá có áp, anti-skid ON | LO 2 m/s², MED 3 m/s². MAX chỉ cho huỷ cất cánh. Cần ground spoiler bung thì mới phanh | Mất arm khi đạp phanh | ON xanh dương, DECEL xanh lá | P7, P12, P14 | B, E | Khá | đủ | chưa làm |
-| `autoBrkMax` | AUTO BRK MAX, nút | Xanh lá có áp, anti-skid ON | LO 2 m/s², MED 3 m/s². MAX chỉ cho huỷ cất cánh. Cần ground spoiler bung thì mới phanh | Mất arm khi đạp phanh | ON xanh dương, DECEL xanh lá | P7, P12, P14 | B, E | Khá | đủ | chưa làm |
-| `brkFan` | BRK FAN, nút | Càng thả | Làm mát phanh | - | HOT hổ phách, ON | P14, P15 | M, B | Khá | đủ | chưa làm |
-| `antiSkid` | A/SKID & N/W STRG, công tắc ON/OFF | Xanh lá hoặc vàng | OFF: phanh hệ vàng không chống trượt, không lái mũi. Áp tối đa 1.000 psi do tổ bay tự giữ (K) | Đạp mạnh: nổ lốp | BRAKES ANTI SKID N/WS OFF | P2, X | M, B | Vừa | đủ | chưa làm |
-| `ldgGrvty` | L/G GRAVITY EXTN, tay quay, sàn bệ giữa | Mất xanh lá hoặc cần hỏng | Quay 3 vòng, càng rơi theo trọng lực | Cửa càng không đóng lại, mất lái mũi | - | X | B | Vừa | đủ | chưa làm |
+| `gearLever` | L/G lever, UP/DOWN | Xanh lá có áp, dưới 260 kt | Thu, thả càng. Giới hạn thu 220 kt, thả 250 kt; khoá liên động của hệ thống ở 260 kt (K) | Mất áp xanh lá: càng không đi, phải thả bằng trọng lực | UNLK đỏ, tam giác xanh lá; L/G GEAR NOT DOWN đỏ | P8, P12 | T, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `autoBrkLo` | AUTO BRK LO, nút | Xanh lá có áp, anti-skid ON | LO 2 m/s², MED 3 m/s². MAX chỉ cho huỷ cất cánh. Cần ground spoiler bung thì mới phanh | Mất arm khi đạp phanh | ON xanh dương, DECEL xanh lá | P7, P12, P14 | B, E | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `autoBrkMed` | AUTO BRK MED, nút | Xanh lá có áp, anti-skid ON | LO 2 m/s², MED 3 m/s². MAX chỉ cho huỷ cất cánh. Cần ground spoiler bung thì mới phanh | Mất arm khi đạp phanh | ON xanh dương, DECEL xanh lá | P7, P12, P14 | B, E | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `autoBrkMax` | AUTO BRK MAX, nút | Xanh lá có áp, anti-skid ON | LO 2 m/s², MED 3 m/s². MAX chỉ cho huỷ cất cánh. Cần ground spoiler bung thì mới phanh | Mất arm khi đạp phanh | ON xanh dương, DECEL xanh lá | P7, P12, P14 | B, E | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `brkFan` | BRK FAN, nút | Càng thả | Làm mát phanh | - | HOT hổ phách, ON | P14, P15 | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `antiSkid` | A/SKID & N/W STRG, công tắc ON/OFF | Xanh lá hoặc vàng | OFF: phanh hệ vàng không chống trượt, không lái mũi. Áp tối đa 1.000 psi do tổ bay tự giữ (K) | Đạp mạnh: nổ lốp | BRAKES ANTI SKID N/WS OFF | P2, X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `ldgGrvty` | L/G GRAVITY EXTN, tay quay, sàn bệ giữa | Mất xanh lá hoặc cần hỏng | Quay 3 vòng, càng rơi theo trọng lực | Cửa càng không đóng lại, mất lái mũi | - | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `brkPress` | Đồng hồ ACCU PRESS và BRAKES | - | Áp tích trữ và hai bên phanh | Áp thấp: phanh đỗ không giữ | kim | P1, P2 | M, B | Khá | đủ | chưa làm |
 | `terrNdL` | TERR ON ND trái | GPWS TERR ON | Vẽ địa hình lên ND thay radar | - | ON xanh lá | P2, P12 | M, B | Khá | đủ | chưa làm |
 | `terrNdR` | TERR ON ND phải | GPWS TERR ON | Vẽ địa hình lên ND thay radar | - | ON xanh lá | P2, P12 | M, B | Khá | đủ | chưa làm |
-| `gpwsGsPb` | GPWS G/S, trái và phải, nút trên bảng trước | - | Tắt tiếng GLIDE SLOPE. Giữ để thử hệ thống | - | GPWS đỏ, G/S hổ phách | P2, X | M, B | Vừa | đủ | chưa làm |
-| `swAtt` | SWITCHING ATT HDG, bệ giữa | - | NORM, CAPT 3, F/O 3. Lấy bộ dữ liệu 3 thay cho bên hỏng | Chọn sai bên thì cả hai màn sai | ADR, IR, DMC báo trên ECAM | P2, X | M, B | Khá | đủ | chưa làm |
-| `swAir` | SWITCHING AIR DATA, bệ giữa | - | NORM, CAPT 3, F/O 3. Lấy bộ dữ liệu 3 thay cho bên hỏng | Chọn sai bên thì cả hai màn sai | ADR, IR, DMC báo trên ECAM | P2, X | M, B | Khá | đủ | chưa làm |
+| `gpwsGsPb` | GPWS G/S, trái và phải, nút trên bảng trước | - | Tắt tiếng GLIDE SLOPE. Giữ để thử hệ thống | - | GPWS đỏ, G/S hổ phách | P2, X | M, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `swAtt` | SWITCHING ATT HDG, bệ giữa | - | NORM, CAPT 3, F/O 3. Lấy bộ dữ liệu 3 thay cho bên hỏng | Chọn sai bên thì cả hai màn sai | ADR, IR, DMC báo trên ECAM | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `swAir` | SWITCHING AIR DATA, bệ giữa | - | NORM, CAPT 3, F/O 3. Lấy bộ dữ liệu 3 thay cho bên hỏng | Chọn sai bên thì cả hai màn sai | ADR, IR, DMC báo trên ECAM | P2, X | M, B | Khá | đủ | đủ (phần logic, chưa có hình) |
 | `swDmc` | SWITCHING EIS DMC, bệ giữa | - | NORM, CAPT 3, F/O 3. Lấy bộ dữ liệu 3 thay cho bên hỏng | Chọn sai bên thì cả hai màn sai | ADR, IR, DMC báo trên ECAM | P2, X | M, B | Khá | đủ | chưa làm |
 | `swEcam` | SWITCHING ECAM/ND XFR, bệ giữa | - | NORM, CAPT 3, F/O 3. Lấy bộ dữ liệu 3 thay cho bên hỏng | Chọn sai bên thì cả hai màn sai | ADR, IR, DMC báo trên ECAM | P2, X | M, B | Khá | đủ | chưa làm |
 | `pedals` | Bàn đạp hướng, phanh chân, tay quay chỉnh bàn đạp | - | Bánh lái hướng, phanh. Nút PEDALS DISC trên tay lái mũi để kiểm tra bàn đạp mà không quay bánh | - | - | P5, P6 | M, B | Khá | đủ | chưa làm |
@@ -520,18 +520,18 @@ Hai màn: trên là E/WD, dưới là SD. Màu: đỏ làm ngay, hổ phách c�
 | `sdWheel` | Trang WHEEL | - | Nhiệt phanh, áp lốp (tuỳ chọn), phanh tự động, cửa càng, spoiler, lái mũi, chống trượt | Phanh trên 300 °C | hổ phách, vòng xanh lá phanh nóng nhất | P6, P13 | B | Vừa | đủ | chưa làm |
 | `sdFctl` | Trang F/CTL | - | Vị trí cánh liệng, spoiler, cánh nâng, bánh lái, THS, ELAC, SEC | Máy tính hỏng: hổ phách | hổ phách | P5 | B | Vừa | đủ | chưa làm |
 | `sdCruise` | Trang CRUISE | Trên không | Dầu, nhớt, rung, độ cao sân đến, cabin, nhiệt cabin | - | hổ phách | P10 | B | Vừa | đủ | chưa làm |
-| `sdStatus` | Trang STATUS | Bấm STS hoặc sau khi xoá hết lỗi | Giới hạn, quy trình sau, thiết bị mất (INOP SYS), bảo trì | - | STS dưới E/WD | P2, P11, X | B | Vừa | đủ | chưa làm |
+| `sdStatus` | Trang STATUS | Bấm STS hoặc sau khi xoá hết lỗi | Giới hạn, quy trình sau, thiết bị mất (INOP SYS), bảo trì | - | STS dưới E/WD | P2, P11, X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `sdPerm` | Dòng dưới cùng của SD: TAT, SAT, UTC, G load, GW, CG | - | Luôn hiện | GW chưa có: gạch | xanh lá | mọi bước | B | Vừa | đủ | chưa làm |
 | `sdVid` | Trang riêng của hãng (camera ngoài, camera cửa) | - | - | - | - | - | K | Thấp | chưa làm | chưa làm |
 
 ## 16. PFD, ND và FMA
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `fma1` | FMA cột 1, tự động ga | A/THR, cần ga | MAN TOGA, MAN FLX xx, MAN MCT, MAN THR, THR MCT, THR CLB, THR IDLE, THR LVR, SPEED, MACH, ALPHA (A.FLOOR), TOGA LK, THR LK; dòng ba LVR CLB, LVR MCT, LVR ASYM | Quên kéo về CL: LVR CLB nháy | xanh lá, trắng, hổ phách | P7, P8, P9 | B | Vừa | đủ | chưa làm |
-| `fma2` | FMA cột 2, chiều đứng | FMGC | SRS, CLB, OP CLB, EXP CLB, DES, OP DES, EXP DES, ALT, ALT*, ALT CRZ, ALT CST, V/S, FPA, G/S, G/S*, FINAL, FLARE, LAND, ROLL OUT. Dòng dưới là chế độ đang arm | Chế độ tự đổi: ba tiếng click | xanh lá, xanh dương, tím | P8 tới P13 | B | Vừa | đủ | chưa làm |
-| `fma3` | FMA cột 3, chiều ngang | FMGC | RWY, RWY TRK, NAV, HDG, TRACK, LOC, LOC*, APP NAV, GA TRK | như trên | xanh lá, xanh dương | P8 tới P13 | B | Vừa | đủ | chưa làm |
-| `fma4` | FMA cột 4, khả năng tiếp cận: CAT 1, CAT 2, CAT 3 SINGLE, CAT 3 DUAL, MDA, DH | LS hoặc APPR | Theo số AP, máy tính và thiết bị còn tốt | Thiết bị hỏng: hạ mức, một tiếng click ba lần | trắng, xanh dương | P11, P12 | B | Vừa | đủ | chưa làm |
-| `fma5` | FMA cột 5: AP1+2, 1FD2, A/THR | - | A/THR xanh dương khi arm, trắng khi hoạt động | AP ngắt: MASTER WARN và tiếng cavalry charge | trắng, xanh dương | P7, P8 | B | Vừa | đủ | chưa làm |
+| `fma1` | FMA cột 1, tự động ga | A/THR, cần ga | MAN TOGA, MAN FLX xx, MAN MCT, MAN THR, THR MCT, THR CLB, THR IDLE, THR LVR, SPEED, MACH, ALPHA (A.FLOOR), TOGA LK, THR LK; dòng ba LVR CLB, LVR MCT, LVR ASYM | Quên kéo về CL: LVR CLB nháy | xanh lá, trắng, hổ phách | P7, P8, P9 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fma2` | FMA cột 2, chiều đứng | FMGC | SRS, CLB, OP CLB, EXP CLB, DES, OP DES, EXP DES, ALT, ALT*, ALT CRZ, ALT CST, V/S, FPA, G/S, G/S*, FINAL, FLARE, LAND, ROLL OUT. Dòng dưới là chế độ đang arm | Chế độ tự đổi: ba tiếng click | xanh lá, xanh dương, tím | P8 tới P13 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fma3` | FMA cột 3, chiều ngang | FMGC | RWY, RWY TRK, NAV, HDG, TRACK, LOC, LOC*, APP NAV, GA TRK | như trên | xanh lá, xanh dương | P8 tới P13 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fma4` | FMA cột 4, khả năng tiếp cận: CAT 1, CAT 2, CAT 3 SINGLE, CAT 3 DUAL, MDA, DH | LS hoặc APPR | Theo số AP, máy tính và thiết bị còn tốt | Thiết bị hỏng: hạ mức, một tiếng click ba lần | trắng, xanh dương | P11, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `fma5` | FMA cột 5: AP1+2, 1FD2, A/THR | - | A/THR xanh dương khi arm, trắng khi hoạt động | AP ngắt: MASTER WARN và tiếng cavalry charge | trắng, xanh dương | P7, P8 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
 | `fmaMsg` | FMA dòng ba và báo riêng: BRK LO/MED/MAX, SET MANAGED SPEED, MORE DRAG, MAN PITCH TRIM ONLY, USE MAN PITCH TRIM, DECELERATE | - | Như chữ | - | trắng, hổ phách | P7, P11, P12 | B | Vừa | đủ | chưa làm |
 | `pfdSpd` | PFD dải tốc độ: VLS, α prot, α max, VMAX, VFE NEXT, S, F, green dot, V1, VR, V2, xu hướng, ECON | FAC, ADR | VFE NEXT chỉ hiện dưới FL200 | Mất FAC: SPD LIM đỏ | hổ phách, đỏ, tím, xanh lá | P7 tới P13 | S, N, B | Khá | đủ | chưa làm |
 | `pfdAtt` | PFD tư thế, vạch giới hạn, chim FPV, thanh dẫn, vạch ngang ROLL OUT, sidestick order trên đất | IR | Vạch xanh lá ở 67° nghiêng, +30° và −15° mũi; dấu X hổ phách khi mất bảo vệ | Lệch hai bên: CHECK ATT | xanh lá, hổ phách | P5, P8, P12 | FA, N, B | Khá | đủ | chưa làm |
@@ -570,25 +570,25 @@ Hai màn: trên là E/WD, dưới là SD. Màu: đỏ làm ngay, hổ phách c�
 ## 18. Luật điều khiển bay
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `lawGround` | Mặt đất: sidestick nối thẳng tới mặt cánh. Sau rời đất 50 ft vào luật bay | - | Chuyển êm, theo thời gian và góc | - | - | P5, P8 | N, FA, B | Khá | đủ | chưa làm |
-| `lawNormal` | Normal: pitch theo tải trọng, tự trim, roll theo tốc độ nghiêng, tối đa 15°/giây (K) | 2 IR, 2 ADR, đủ máy tính | Thả cần thì giữ nguyên quỹ đạo | - | hai gạch xanh lá | P8 tới P12 | FA, B | Khá | đủ | chưa làm |
-| `protG` | Bảo vệ tải trọng: −1 tới +2,5 g sạch; 0 tới +2 g khi có slats | Normal, Alternate | Giới hạn lệnh | - | - | X | FA, B | Khá | đủ | chưa làm |
-| `protPitch` | Bảo vệ chúi: +30° (giảm còn 25° khi chậm), −15°. FULL: 25° còn 20° | Normal | Giới hạn lệnh. FD mất khi trên 25° hoặc dưới −13° | - | hai gạch xanh lá | X | FA, B | Vừa | đủ | chưa làm |
-| `protAoa` | Bảo vệ góc tấn: α prot, α max. Kéo hết cần vẫn không thất tốc | Normal | Từ α prot, cần điều khiển góc tấn, tự trim dừng, spoiler thu. Góc cụ thể của A321: chưa đối chiếu, số của A320 trong mục 21 | - | dải hổ phách, đỏ | X | N, FA, B | Vừa | đủ | chưa làm |
-| `protFloor` | α floor: A/THR tự đặt TOGA, thành TOGA LK | Normal, từ rời đất tới 100 ft khi hạ | Phải ngắt A/THR mới ra khỏi TOGA LK | - | A.FLOOR hổ phách, TOGA LK | X | N, B | Vừa | đủ | chưa làm |
-| `protBank` | Bảo vệ nghiêng: quá 33° thả cần thì về 33°, tối đa 67°; 45° khi đang bảo vệ góc tấn; 40° khi quá tốc độ | Normal | Giới hạn | FD mất khi trên 45° | hai gạch xanh lá | X | FA, B | Khá | đủ | chưa làm |
-| `protSpeed` | Bảo vệ quá tốc độ: khoảng VMO+6, MMO+0,01 thì tự ngóc nhẹ. AP ngắt khi vượt | Normal | Không giữ cần chúi được | Trên VMO+4 (K): OVERSPEED đỏ | dải đỏ đen | X | FA, B | Vừa | đủ | chưa làm |
-| `protLow` | Tiếng SPEED SPEED SPEED khi thiếu năng lượng, 100 tới 2.000 ft, CONF 2 trở lên | Normal | Mỗi 5 giây tới khi thêm lực | - | âm | P12 | N, B | Khá | đủ | chưa làm |
-| `lawFlare` | Flare: ghi góc ở 50 ft, dưới 30 ft giảm dần còn −2° trong 8 giây nên phải kéo | Normal, dưới 50 ft | Buộc tổ bay kéo cần như máy bay thường | - | - | P13 | N, B | Khá | đủ | chưa làm |
-| `lawAltn` | Alternate có bảo vệ rút gọn: chỉ còn tải trọng và giữ ổn định thấp tốc, cao tốc. Vào khi mất 2 ADR, 2 ELAC, một cánh nâng, 3 SEC, 2 IR và các trường hợp trong bảng nguồn | Lỗi | Nghiêng trực tiếp, nhạy hơn; có cảnh báo STALL | - | F/CTL ALTN LAW (PROT LOST) hổ phách, dấu X | X | FA, B | Vừa | đủ | chưa làm |
-| `lawAltnNo` | Alternate không bảo vệ: mất cả ba ADR, hai SFCC slats, hai hệ xanh lá và xanh dương | Lỗi | như trên, mất giữ ổn định | - | như trên | X | B | Vừa | đủ | chưa làm |
-| `lawDirect` | Direct: cần nối thẳng tới mặt cánh, trim tay | Mất 3 IR, hoặc Alternate mà thả càng, AP tắt | Tổ bay tự trim | - | DIRECT LAW hổ phách, USE MAN PITCH TRIM | X | B | Vừa | đủ | chưa làm |
-| `lawMech` | Dự phòng cơ khí: pitch bằng bánh trim, hướng bằng bàn đạp | Mất hết máy tính | Giữ máy bay trong lúc đặt lại máy tính | - | MAN PITCH TRIM ONLY đỏ | X | B | Vừa | đủ | chưa làm |
-| `lawAbn` | Tư thế bất thường: nghiêng quá 125°, chúi trên 50° hoặc dưới −30°, góc tấn, tốc độ ngoài dải | Tư thế lớn | Bỏ bảo vệ trừ tải trọng, sau đó Alternate | - | - | X | B | Vừa | đủ | chưa làm |
-| `stick` | Sidestick: lò xo giữ giữa, cộng lệnh hai bên có giới hạn, nút ưu tiên, khoá sau 40 giây | - | Bấm sau cùng thắng | Hai bên cùng đẩy: DUAL INPUT | đèn đỏ, xanh lá | X | A3, B | Khá | đủ | chưa làm |
-| `apLimits` | Giới hạn AP: sau cất cánh 5 giây và 100 ft; tiếp cận tới 160 ft khi CAT 1, tới roll out khi CAT 3 | - | Ngắt khi vượt tư thế hoặc khi người lái đẩy sidestick | - | AP OFF đỏ, còi | P8, P12 | B | Vừa | đủ | chưa làm |
-| `atfloorThr` | Tự động ga: cần ở CL. Đẩy quá CL trên không: lực tay. Cả hai cần về 0: A/THR ngắt. RETARD ở 20 ft (E), 10 ft khi autoland (B) | - | Không động cơ nào quay cần | Quên kéo về 0: RETARD lặp lại, không bung spoiler | FMA | P12, P13 | E, B, S | Khá | đủ | chưa làm |
-| `tailLaw` | Trên A321 khi hạ cánh: ELAC giới hạn góc 7° hoặc 4° sau khi bung spoiler | Mặt đất | Bớt nguy cơ chạm đuôi lúc nảy | - | - | P13 | A2 | Cao | đủ | chưa làm |
+| `lawGround` | Mặt đất: sidestick nối thẳng tới mặt cánh. Sau rời đất 50 ft vào luật bay | - | Chuyển êm, theo thời gian và góc | - | - | P5, P8 | N, FA, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `lawNormal` | Normal: pitch theo tải trọng, tự trim, roll theo tốc độ nghiêng, tối đa 15°/giây (K) | 2 IR, 2 ADR, đủ máy tính | Thả cần thì giữ nguyên quỹ đạo | - | hai gạch xanh lá | P8 tới P12 | FA, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `protG` | Bảo vệ tải trọng: −1 tới +2,5 g sạch; 0 tới +2 g khi có slats | Normal, Alternate | Giới hạn lệnh | - | - | X | FA, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `protPitch` | Bảo vệ chúi: +30° (giảm còn 25° khi chậm), −15°. FULL: 25° còn 20° | Normal | Giới hạn lệnh. FD mất khi trên 25° hoặc dưới −13° | - | hai gạch xanh lá | X | FA, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `protAoa` | Bảo vệ góc tấn: α prot, α max. Kéo hết cần vẫn không thất tốc | Normal | Từ α prot, cần điều khiển góc tấn, tự trim dừng, spoiler thu. Góc cụ thể của A321: chưa đối chiếu, số của A320 trong mục 21 | - | dải hổ phách, đỏ | X | N, FA, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `protFloor` | α floor: A/THR tự đặt TOGA, thành TOGA LK | Normal, từ rời đất tới 100 ft khi hạ | Phải ngắt A/THR mới ra khỏi TOGA LK | - | A.FLOOR hổ phách, TOGA LK | X | N, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `protBank` | Bảo vệ nghiêng: quá 33° thả cần thì về 33°, tối đa 67°; 45° khi đang bảo vệ góc tấn; 40° khi quá tốc độ | Normal | Giới hạn | FD mất khi trên 45° | hai gạch xanh lá | X | FA, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `protSpeed` | Bảo vệ quá tốc độ: khoảng VMO+6, MMO+0,01 thì tự ngóc nhẹ. AP ngắt khi vượt | Normal | Không giữ cần chúi được | Trên VMO+4 (K): OVERSPEED đỏ | dải đỏ đen | X | FA, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `protLow` | Tiếng SPEED SPEED SPEED khi thiếu năng lượng, 100 tới 2.000 ft, CONF 2 trở lên | Normal | Mỗi 5 giây tới khi thêm lực | - | âm | P12 | N, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `lawFlare` | Flare: ghi góc ở 50 ft, dưới 30 ft giảm dần còn −2° trong 8 giây nên phải kéo | Normal, dưới 50 ft | Buộc tổ bay kéo cần như máy bay thường | - | - | P13 | N, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `lawAltn` | Alternate có bảo vệ rút gọn: chỉ còn tải trọng và giữ ổn định thấp tốc, cao tốc. Vào khi mất 2 ADR, 2 ELAC, một cánh nâng, 3 SEC, 2 IR và các trường hợp trong bảng nguồn | Lỗi | Nghiêng trực tiếp, nhạy hơn; có cảnh báo STALL | - | F/CTL ALTN LAW (PROT LOST) hổ phách, dấu X | X | FA, B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `lawAltnNo` | Alternate không bảo vệ: mất cả ba ADR, hai SFCC slats, hai hệ xanh lá và xanh dương | Lỗi | như trên, mất giữ ổn định | - | như trên | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `lawDirect` | Direct: cần nối thẳng tới mặt cánh, trim tay | Mất 3 IR, hoặc Alternate mà thả càng, AP tắt | Tổ bay tự trim | - | DIRECT LAW hổ phách, USE MAN PITCH TRIM | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `lawMech` | Dự phòng cơ khí: pitch bằng bánh trim, hướng bằng bàn đạp | Mất hết máy tính | Giữ máy bay trong lúc đặt lại máy tính | - | MAN PITCH TRIM ONLY đỏ | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `lawAbn` | Tư thế bất thường: nghiêng quá 125°, chúi trên 50° hoặc dưới −30°, góc tấn, tốc độ ngoài dải | Tư thế lớn | Bỏ bảo vệ trừ tải trọng, sau đó Alternate | - | - | X | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `stick` | Sidestick: lò xo giữ giữa, cộng lệnh hai bên có giới hạn, nút ưu tiên, khoá sau 40 giây | - | Bấm sau cùng thắng | Hai bên cùng đẩy: DUAL INPUT | đèn đỏ, xanh lá | X | A3, B | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `apLimits` | Giới hạn AP: sau cất cánh 5 giây và 100 ft; tiếp cận tới 160 ft khi CAT 1, tới roll out khi CAT 3 | - | Ngắt khi vượt tư thế hoặc khi người lái đẩy sidestick | - | AP OFF đỏ, còi | P8, P12 | B | Vừa | đủ | đủ (phần logic, chưa có hình) |
+| `atfloorThr` | Tự động ga: cần ở CL. Đẩy quá CL trên không: lực tay. Cả hai cần về 0: A/THR ngắt. RETARD ở 20 ft (E), 10 ft khi autoland (B) | - | Không động cơ nào quay cần | Quên kéo về 0: RETARD lặp lại, không bung spoiler | FMA | P12, P13 | E, B, S | Khá | đủ | đủ (phần logic, chưa có hình) |
+| `tailLaw` | Trên A321 khi hạ cánh: ELAC giới hạn góc 7° hoặc 4° sau khi bung spoiler | Mặt đất | Bớt nguy cơ chạm đuôi lúc nảy | - | - | P13 | A2 | Cao | đủ | đủ (phần logic, chưa có hình) |
 
 ## 19. Cửa, thân ngoài, khu vực đỗ
 | Mã | Tên, vị trí, nấc | Điều kiện | Tác dụng | Trạng thái lỗi | Đèn, thông báo | Bước | Nguồn | Tin cậy | Đích đợt 1 | Nay |
@@ -700,13 +700,13 @@ Bảng này do `node tools/a321_ratio.mjs --ghi` tính từ các bảng ở trê
 | 9. ADIRS, máy tính điều khiển, GPWS, ghi âm | 28 | 25 | 3 | 0 | 25 | 3 | 0 | 1 |
 | 10. Oxy, tín hiệu khoang, liên lạc, đèn | 25 | 22 | 2 | 1 | 22 | 2 | 1 | 2 |
 | 11. Động cơ trên trần và trần sau | 12 | 4 | 1 | 7 | 4 | 1 | 7 | 2 |
-| 12. Bảng FCU và EFIS (glareshield) | 48 | 47 | 0 | 1 | 0 | 0 | 48 | 0 |
-| 13. Bảng trước | 25 | 23 | 1 | 1 | 0 | 0 | 25 | 0 |
+| 12. Bảng FCU và EFIS (glareshield) | 48 | 47 | 0 | 1 | 34 | 0 | 14 | 0 |
+| 13. Bảng trước | 25 | 23 | 1 | 1 | 10 | 1 | 14 | 0 |
 | 14. Bệ giữa và ghế | 51 | 43 | 7 | 1 | 28 | 0 | 23 | 2 |
-| 15. ECAM | 24 | 23 | 0 | 1 | 4 | 0 | 20 | 1 |
-| 16. PFD, ND và FMA | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
+| 15. ECAM | 24 | 23 | 0 | 1 | 5 | 0 | 19 | 1 |
+| 16. PFD, ND và FMA | 12 | 12 | 0 | 0 | 5 | 0 | 7 | 0 |
 | 17. MCDU và dẫn đường | 23 | 11 | 9 | 3 | 0 | 0 | 23 | 1 |
-| 18. Luật điều khiển bay | 19 | 19 | 0 | 0 | 0 | 0 | 19 | 0 |
+| 18. Luật điều khiển bay | 19 | 19 | 0 | 0 | 19 | 0 | 0 | 0 |
 | 19. Cửa, thân ngoài, khu vực đỗ | 5 | 4 | 1 | 0 | 0 | 0 | 5 | 0 |
-| **Tổng** | 351 | 301 | 31 | 19 | 151 | 13 | 187 | 9 |
+| **Tổng** | 351 | 301 | 31 | 19 | 220 | 14 | 117 | 9 |
 <!-- hết -->

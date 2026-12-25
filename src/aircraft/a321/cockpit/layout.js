@@ -27,7 +27,7 @@ const oh = new Sheet(700, 770); {
   const S = (x, y, w, h) => oh.sec(x, y, w, h, ''), nu = (id, t, x, y, o) => oh.kb(id, t, x, y, { w: 11, h: 11, round: 1, plain: 1, ...o }), au = (x, y) => oh.tx(AU, x + 14.6, y, 2.7), ten = (t, x, y, s = 4.6) => oh.tx(t, x, y, s), hop = (t, x, y) => oh.add({ k: 'lbx', t, x, y, s: 3.5 }), moc = (x, y, w = 28) => oh.gl(x - w / 2, y + 3, x - w / 2, y, x + w / 2, y, x + w / 2, y + 3), mui = (x, y, d) => oh.add({ k: 'ar', x, y, d }), doc = (t, y) => { for (const x of [9, 327]) oh.tx([...t].join('|'), x, y, 4.8); }, tg = (id, t, x, y, p, o) => oh.tg(id, t, x, y, p, { oh: 1, ...o });
   // Cột trái
   S(L, 4, W, 96); S(L, 104, W, 212); ten('ADIRS', 84, 9, 5); oh.led('adirs', 84, 24, 120, 13, { col: 'g' }).ro('adirsData', 'DATA', 30, 62, ['TEST', 'TK/GS', 'PPOS', 'WIND', 'HDG', 'STS'], { sp: 210, sm: 1 }).ro('adirsSys', 'SYS', 84, 62, ['OFF', '1', '2', '3'], { sp: 130, sm: 1 });
-  [...'123456789', 'CLR', '0', 'ENT'].forEach((k, i) => oh.add({ k: 'kc', id: 'adirsKeys', t: k, x: 122 + i % 3 * 15, y: 42 + (i / 3 | 0) * 11.5, w: 13, h: 9.5 })); oh.an('onBat', 57, 88, 17, 8);
+  [...'123456789', 'CLR', '0', 'ENT'].forEach((k, i) => oh.add({ k: 'kc', id: 'adirsKeys', t: k, eng: k, x: 122 + i % 3 * 15, y: 42 + (i / 3 | 0) * 11.5, w: 13, h: 9.5 })); oh.an('onBat', 57, 88, 17, 8);
   [[1, 28], [3, 84], [2, 140]].forEach(([n, x]) => { oh.kb('irPb' + n, 'IR ' + n, x, 113).ro('ir' + n, '', x, 153, ['OFF', 'NAV', 'ATT'], { sp: 90 }).kb('adr' + n, 'ADR ' + n, x, 190); });
   S(L, 320, W, 60); ten('FLT CTL', 100, 9); oh.row(40, 66, 34, [['elac1', 'ELAC 1'], ['sec1', 'SEC 1'], ['fac1', 'FAC 1']]);
   S(L, 384, W, 382); for (const y of [56, 118, 172, 224, 278, 328]) oh.ln(10, y, 158, y);

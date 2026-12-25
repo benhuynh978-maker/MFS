@@ -26,5 +26,5 @@ const TIPS = {
 export default {
   id: P.id, P, H: hands, aural, Cockpit, Plane, EYE, WINDOWS, WIPE, SEAT, LOOKS, WALK, FV, TIPS, lean: p => p.y < .8 && p.x > .08 && p.x < .32 ? [.62, .1] : p.y > 1.45 ? [Math.max(-.12, Math.min(.36, (p.x + .53) * .62)), -.08, .28] : null, ground: { X, MEN, defects, service },
   // Đèn soi cánh; mặt kính ngoài của cửa sổ khách theo độ cao
-  LAMP: { wing: [2.1, .5, -7.4], well: [0, -1.4, 1.35] }, cabX: y => WX(y) - .087
+  LAMP: { wing: [2.75, .35, -8.2], wingD: [.74, -.13, .66], wingE: 9, wingI: 420, well: [0, -1.4, 1.35] }, cabX: y => WX(y) - .087
 };

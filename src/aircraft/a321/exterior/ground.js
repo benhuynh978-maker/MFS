@@ -10,7 +10,7 @@ export function service(g, plane, df) {
   const cua = (s, o, k, col) => { const row = (t, e) => Array.from({ length: 5 }, (_, i) => { const a = fl + up * t; return fusePt(s - d.w / 2 + d.w * i / 4, a).add(V(Math.cos(a), Math.sin(a), 0).multiplyScalar(o - e)); }), T = Array.from({ length: 9 }, (_, i) => i / 8); return P(loft([...T.map(t => row(t, 0)), ...T.map(t => row(1 - t, k))], { closed: false, crease: .5 }), col, .45); };
   add([cua(d.s, .007, .003, '#191614'), cua(d.s - d.w - .12, .2, .1, '#0d4438')], '4R');
   const day = (p, r, col) => P(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(v => V(...v))), 40, r, 7).toNonIndexed(), col, .6), b = fusePt(2.6, -Math.PI / 2);
-  L.push(day([[4.53, -2.98, -15.1], [3.0, -3.29, -15.7], [1.2, -3.27, -17.1], [.25, -2.5, -17.9], [b.x, b.y + .03, b.z]], .035, '#17191b'));
+  L.push(day([[4.53, -2.98, -15.1], [4.1, -3.08, -15.2], [3.4, -3.13, -15.5], [2.6, -3.15, -16.0], [1.2, -3.17, -17.1], [.25, -2.5, -17.9], [b.x, b.y + .03, b.z]], .035, '#17191b'));
   plane.group.updateMatrixWorld(true); const R = new THREE.Raycaster(V(10, -3.2, .9).applyMatrix4(plane.group.matrixWorld), V(0, 1, 0).transformDirection(plane.group.matrixWorld), 0, 6), w = R.intersectObject(plane.group, true)[0]; if (w) { const y = -3.2 + w.distance; L.push(day([[10, y + .02, .9], [10.03, y - .5, .95], [10.5, -2.6, 1.3], [11.6, -3.1, 1.9], [13.1, -2.5, 2.2]], .045, '#1c1e20'), P(cyl(V(10, y - .16, .9), V(10, y + .02, .9), .075, .075, 12), '#b9bcbf', .3, 0, .8)); }
   add(L, 'day');
 }

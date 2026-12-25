@@ -22,4 +22,28 @@ Mức: **nặng** là thấy ngay hoặc làm kẹt chuyến bay; **vừa** là 
 | 12 | vừa | Núm PFD, ND, XFR xếp một cột; ảnh thật là hai hàng ba núm, nút GPWS G/S nằm trên | Kam Air, Air France | Nhìn góc trái bảng chính | như trên | Xếp lại 2×3. Màn PFD, ND thu 6% để có chỗ | Không bắt được |
 | 13 | nhẹ | Cáp điện mặt đất và vòi dầu lơ lửng, không cắm vào đâu | `xe.jpg` | như 8 | Thiếu hình | Thêm cáp, vòi. Chỗ cắm ước theo ảnh, chưa đối chiếu | Không cần |
 
-Nhạn 180 cũng có lỗi 1 (lệch 14 m, hướng 7,7°), 4, 6 và 7. Theo yêu cầu, chỉ ghi lại, không sửa.
+### Người soi đồ hoạ (chưa biết gì về dự án) và phần sửa theo
+
+| # | Mức | Lỗi | Số đo, ảnh | Nguyên nhân | Cách sửa | Kiểm thử giữ lỗi |
+|---|---|---|---|---|---|---|
+| 14 | nặng | Đêm có dải sáng chạy ngang sân đỗ, ngày là dải sẫm như đường nhựa | 105 đoạn đường (`san_dem.jpg`) | Đường công vụ trong OSM được vẽ đè lên sân, kèm đèn đường | Ẩn các đoạn nằm trên mặt sân, chỉ khi chọn Hạc 220 (`tools/apt_lead.py`) | Không bắt được |
+| 15 | nặng | 13 biển và 2 đèn gác đứng giữa đường lăn, đường băng ở Tân Sơn Nhất | So toạ độ với mặt đường | Chỗ đặt tính theo nút, không tránh nhánh rẽ | 5 biển dời ra mép; 8 biển và 2 đèn cách mép hơn 30 m thì bỏ | Không bắt được |
+| 16 | nặng | Vạch vàng chạy qua cỏ | 14 bến | Lỗi do chính lần sửa 7: nối cả các bến quay ra cỏ | Bỏ nối ở 14 bến đó | Không bắt được |
+| 17 | nặng | Chữ SAO LA và AIRWAYS bên trái thân đè nhau | Ảnh sườn trái | Khoảng cách tính cho bên phải | Tách ra 1,4 m | Không bắt được |
+| 18 | nặng | Đèn soi cánh đốt cháy trắng cửa số 2 | `san_dem.jpg` | Đèn đặt sát thân, chùm quá rộng | Đặt ra ngoài thân, chùm hẹp, chiếu dọc mép trước cánh | Không bắt được |
+| 19 | nặng | Thả cánh tà thì hở toang tới tận bên kia cánh | `canh_ta.jpg` | Lưng cánh cắt ở 70% dây cung, cánh tà lùi 0,8 m | Thêm mép cố định tới 80%, bớt quãng lùi | Không bắt được |
+| 20 | vừa | Khe trời ở mép phải bảng trần; mảnh trắng giữa bảng giữa và MCDU | `tran_khe.jpg` | Tấm trần dừng đúng mép dầm; sau khe không có gì | Luồn tấm trần vào trong dầm, thêm tấm tối sau khe | Không bắt được |
+| 21 | vừa | Phím ADIRS trống nhãn | `tran_khe.jpg` | Nhãn ghi vào ô không được vẽ | Ghi đúng ô | Không bắt được |
+| 22 | vừa | Cáp điện chìm xuống sân; băng xuyên buồng lái và sàn xe băng chuyền; chân kéo xe suất ăn thò qua sàn | `bang_chuyen.jpg` | Kích thước xe chung không hợp với khoang cao | Dựng lại xe băng, thêm ray cho chân kéo, nâng cáp | Không bắt được |
+| 23 | vừa | ND: số ở hai đầu vòng la bàn bị cắt; đường bay chạy qua tên điểm | Cung rộng ±61° | Cung quá rộng so với màn | Cung ±51° (thật là khoảng 90°), tên điểm có viền đen | Không bắt được |
+| 24 | vừa | MCDU: chữ dính nhau ("CLEANFLAPS/THS", "ANTRI2DTRK159°") | Trang PERF, F-PLN | Lệch một cột | Dời một cột | Không bắt được |
+
+### Lượt chơi ngày
+
+| # | Mức | Lỗi | Số đo, ảnh | Nguyên nhân | Cách sửa | Kiểm thử giữ lỗi |
+|---|---|---|---|---|---|---|
+| 25 | nặng | Kẹt hẳn ở pha hạ độ cao khi làm theo gợi ý | Đứng ở bước "Chuyển Liên Khương 118.4" từ giây 1593, chờ hơn 5 phút không qua | Gợi ý bảo đổi tần số ngay, nhưng đài cũ chỉ bàn giao dưới 17.500 ft; đổi sớm thì không nghe được lời bàn giao, kịch bản đứng luôn. Bốn lần chuyển đài đều có bẫy này | Chờ bàn giao xong gợi ý mới sáng nút; lỡ đổi sớm thì đài mới vẫn nhận, trừ 2 điểm | `a321_misc`, ca đổi tần số |
+
+Không coi là lỗi: đèn cảnh báo tắt không đọc được ban đêm; nắp FIRE che một phần nút AGENT (ảnh thật cũng vậy). Để lại vì nhẹ: mép đường lăn gãy khúc theo dữ liệu OSM, người và xe còn thô, chấm lặp trên bê tông.
+
+Nhạn 180 cũng có lỗi 1 (lệch 14 m, hướng 7,7°), 4, 6, 7, 14, 15 và 25. Theo yêu cầu, chỉ ghi lại, không sửa.

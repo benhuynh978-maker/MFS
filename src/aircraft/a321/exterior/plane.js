@@ -17,6 +17,8 @@ export class Plane extends Airframe {
     { const y = 16.95, u = wp(y, .4, true).y - .05, L = at(WL, y), fe = dir => loft([[0, 0], [.18, .01], [.4, .022], [.7, .05], [.9, .075], [1, .09]].map(([t, o]) => { const h = dir > 0 ? .92 : .66, a = lerp(L + .02, L - 1.52, dir > 0 ? t ** .82 : t ** .62), b = lerp(L - 1.36, L - 1.83, t), w = lerp(.050, .014, t); return Array.from({ length: 16 }, (_, j) => { const q = j / 16 * 6.2832; return S((a + b) / 2 + Math.cos(q) * (a - b) / 2, y + o * dir * 1.2 + Math.sin(q) * w, u + dir * h * t); }); }), { caps: true, crease: .7, flip: dir > 0, uv: () => [.5, .02] }); const q = merge([fe(1), fe(-1)]); for (const g of [q, mirror(q)]) this.add(g, M.white).castShadow = false; this.tip = [L - .25, y, u]; }
     SL.forEach(([a, b], i) => this.pair('slat' + i, W.slat(a, b), M.slat));
     // Cánh tà sau: tấm chính chạy lùi, tấm nhỏ ở mép sau gập thêm
+    // Mép cố định trên lưng cánh che khe trước cánh tà khi thả
+    this.both(merge([[2.12, 6.36], [6.42, 12.94]].map(([a, b]) => loft(cs(a, b, Math.ceil((b - a) * 1.5)).map(y => [.66, .70, .74, .775, .80, .80, .775, .74, .70, .66].map((x, i) => wp(y, x, true, i < 5 ? .008 - Math.max(0, x - .70) * .03 : -.004))), { caps: true, uv: wuv, crease: .5 }))).toNonIndexed(), M.wing);
     this.tabs = []; for (const [n, a, b] of [['flapI', 2.12, 6.34], ['flapO', 6.44, 12.9]]) { const L = this.pair(n, W.te(a, b, .70, .70, .885)), t = W.te(a, b, .88), q = this.pair(n + 'T', t); q.forEach((k, i) => { k.p.position.sub(L[i].p.position); L[i].p.add(k.p); this.tabs.push(k); }); delete this.mv[n + 'T']; }
     this.pair('ail', W.te(13.02, 16.28, .76)); SP.forEach(([a, b], i) => this.pair('sp' + i, W.spo(a, b))); for (const y of FY) for (const q of this.pair('fair' + y, fair(y), M.wing)) q.o.castShadow = false;
     this.engines(); this.tail(); this.gear(); for (const g of this.G) for (const d of g.doors || []) d.d.traverse(o => { o.castShadow = false; }); this.lights();
@@ -60,7 +62,7 @@ export class Plane extends Airframe {
   }
   update(ac, f, dt) {
     const s = ac.surf, e = f.surf, fl = s.flap, a = fl * D, x = clamp(fl <= 10 ? fl * .06 : .6 + (fl - 10) * .027, 0, 1), tab = clamp(fl - 8, 0, 20) * 1.1 * D, sl = s.slat / 27, gs = s.gs ?? 0, sb = s.spoiler || 0;
-    this.rot('flapI', a, x * .80, -x * .13); this.rot('flapO', a, x * .62, -x * .11); for (const q of this.tabs) q.p.quaternion.setFromAxisAngle(q.ax, tab * q.s); for (const y of FY) this.rot('fair' + y, a * .7);
+    this.rot('flapI', a, x * .66, -x * .16); this.rot('flapO', a, x * .52, -x * .12); for (const q of this.tabs) q.p.quaternion.setFromAxisAngle(q.ax, tab * q.s); for (const y of FY) this.rot('fair' + y, a * .7);
     this.rot('ail', k => clamp(-e.a * k * 22 * D + (fl > .5 ? 5 * D : 0), -.44, .44)); SL.forEach((_, i) => this.rot('slat' + i, -s.slat * D * .95, -sl * .33, -sl * .14));
     SP.forEach((_, i) => this.rot('sp' + i, k => -Math.min(50, Math.max(gs * 50, i >= 1 && i <= 3 ? sb * 40 : 0) + (i ? clamp(e.a * k - .12, 0, 1) * 35 * (1 - gs) : 0)) * D));
     this.rud.p.quaternion.setFromAxisAngle(this.rud.ax, -(e.r || 0) * 25 * D); for (const q of this.stab) { q.piv.rotation.x = -ac.sw.pitchTrim * D; q.p.quaternion.setFromAxisAngle(q.ax, -(e.e || 0) * 24 * D); }

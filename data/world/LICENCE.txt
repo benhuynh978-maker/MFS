@@ -1,0 +1,17 @@
+Dữ liệu trong thư mục này đã được xử lý lại cho game CẤT CÁNH.
+
+THEO OPEN DATABASE LICENSE (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  roads.bin, lights.bin, bridges.json, trees.bin, night.bin, apt.json, city_VVTS.bin, city_VVDL.bin
+  (c) những người đóng góp OpenStreetMap, https://www.openstreetmap.org/copyright
+  Nhà bổ sung: Microsoft Global ML Building Footprints, ODbL 1.0.
+
+ẢNH VỆ TINH: t/*.webp
+  Contains modified Copernicus Sentinel data 2023, 2024. Mặt nước và đường băng vẽ theo OpenStreetMap.
+
+ĐỘ CAO: height.bin
+  Terrain Tiles (Mapzen, Tilezen), gồm SRTM (NASA, USGS) và ETOPO1 (NOAA).
+  https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+TỰ LÀM: cloud2d.bin, cloud3d.bin, ground.webp, wave.webp, meta.json (chỉ mục của các tệp trên).
+
+Không dùng để bay thật.

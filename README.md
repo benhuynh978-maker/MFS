@@ -1,0 +1,28 @@
+# CẤT CÁNH
+
+Game bay 3D trên trình duyệt máy tính: một chuyến trọn vẹn từ Tân Sơn Nhất lên Liên Khương (Đà Lạt), từ lúc nhận ca và cấp điện tới lúc tắt máy. Giao diện tiếng Việt. Hãng Sao La Airways là hư cấu.
+
+Cần máy tính có bàn phím, chuột và Chrome hoặc Edge. Nên có GPU rời.
+
+## Chạy trên máy
+
+Windows: cài Node.js 20 trở lên rồi bấm đúp `CAT CANH.bat`. Hệ khác: `node server.mjs` rồi mở địa chỉ nó in ra. Không cần cài gói nào.
+
+## Đưa lên Netlify
+
+Nối repo này với Netlify là đủ, `netlify.toml` đã khai báo lệnh dựng (`npm run build`) và thư mục đăng (`dist`). Muốn xem trước trên máy: `npm run build` rồi `node tools/web_serve.mjs`.
+
+`npm run build` nén dữ liệu địa hình, cắt mỗi khúc dưới 8 MB và gắn mã phiên bản vào đường dẫn, nên người chơi cũ chỉ tải lại khi dữ liệu đổi.
+
+## Kiểm tra
+
+`npm test`
+
+## Tài liệu
+
+- `systems.md`: từng hệ thống máy bay mô phỏng tới đâu, chỗ nào chưa tìm được nguồn
+- `sources.md`: nguồn số liệu
+- `licences.txt`: giấy phép của dữ liệu, giọng nói, phông chữ, thư viện
+- `data/world/LICENCE.txt`: giấy phép của từng tệp dữ liệu
+
+Không dùng số liệu trong game để bay thật.

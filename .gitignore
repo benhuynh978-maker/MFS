@@ -1,0 +1,19 @@
+# Dựng lại được
+/dist/
+/node_modules/
+/.netlify/
+__pycache__/
+# Dữ liệu thô và trung gian (4,6 GB), chỉ cần khi dựng lại địa hình
+/data/raw/
+/data/work/
+# Giọng piper chạy trên máy: có mã GPL và mô hình gốc Lessac chỉ cho nghiên cứu, không phát hành lại
+/voice/
+/tools/tts_src/
+# Riêng của máy này
+/.browser/
+/.venv/
+/.npm-cache/
+/.pip-cache/
+/PROMPT.md
+.env*
+*.log

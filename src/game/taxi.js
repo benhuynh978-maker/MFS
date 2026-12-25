@@ -1,0 +1,46 @@
+// Đồ thị đường lăn dựng từ tim đường lăn OSM/AIP. Toạ độ cục bộ của sân bay (m, x đông, y bắc).
+const H = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+export class TaxiNet {
+  constructor(A) {
+    this.A = A; this.o = A.o; this.N = []; this.E = []; const key = new Map(), node = p => { const cx = Math.round(p[0] / 4), cy = Math.round(p[1] / 4); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const n of key.get((cx + i) + ',' + (cy + j)) || []) if (H(this.N[n], p) < 2.5) return n; const n = this.N.length; this.N.push([p[0], p[1]]); this.E.push([]); const k = cx + ',' + cy; key.has(k) ? key.get(k).push(n) : key.set(k, [n]); return n; }, link = (a, b, ref) => { if (a === b || this.E[a].some(e => e.b === b)) return; const d = H(this.N[a], this.N[b]); this.E[a].push({ b, d, ref }); this.E[b].push({ b: a, d, ref }); };
+    for (const l of A.lines) { let p = null; for (const q of l.pts) { const n = node(q); if (p !== null) link(p, n, l.ref || ''); p = n; } }
+    // Nối đầu mút lửng vào tim đường gần nhất
+    const segs = []; this.E.forEach((L, a) => L.forEach(e => { if (a < e.b) segs.push([a, e.b, e.ref]); })); for (let n = 0; n < this.N.length; n++) if (this.E[n].length === 1) { let b = null; for (const [i, j, r] of segs) { if (i === n || j === n) continue; const P = this.N[n], q = near(P, this.N[i], this.N[j]); if (q.d < 14 && (!b || q.d < b.d) && !this.reach(n, i, 60)) b = { ...q, i, j, r }; } if (b) { const m = node(b.p); if (m !== n) { link(m, b.i, b.r); link(m, b.j, b.r); link(n, m, b.r); } } }
+    // Nút giao với đường băng: nối vào tim đường băng
+    this.rw = A.rwy.map(r => { const L = r.len, u = [(r.q[0] - r.p[0]) / L, (r.q[1] - r.p[1]) / L]; return { ...r, u, st: p => { const x = p[0] - r.p[0], y = p[1] - r.p[1]; return [x * u[0] + y * u[1], -x * u[1] + y * u[0]]; }, xy: (s, t) => [r.p[0] + u[0] * s - u[1] * t, r.p[1] + u[1] * s + u[0] * t] }; });
+  }
+  reach(a, b, lim) { const Q = [[a, 0]], S = new Set([a]); while (Q.length) { const [n, d] = Q.pop(); if (n === b) return true; for (const e of this.E[n]) if (!S.has(e.b) && d + e.d < lim) { S.add(e.b); Q.push([e.b, d + e.d]); } } return false; }
+  nearest(p, f = () => true) { let b = -1, bd = 1e9; this.N.forEach((q, i) => { const d = H(p, q); if (d < bd && f(q, i)) { bd = d; b = i; } }); return { n: b, d: bd }; }
+  onRwy(p, w = 75) { return this.rw.some(r => { const [s, t] = r.st(p); return s > -60 && s < r.len + 60 && Math.abs(t) < w; }); }
+  // Đường ngắn nhất, phạt cua gắt; cho phép chạm vùng đường băng chỉ ở gần đích
+  path(a, goal, { avoid = true, hdg = null, okRwy = null } = {}) {
+    const best = new Map(), Q = [{ n: a, p: -1, d: 0, h: hdg }], prev = new Map(); const K = (n, p) => n + '_' + p; best.set(K(a, -1), 0);
+    while (Q.length) {
+      let m = 0; for (let i = 1; i < Q.length; i++) if (Q[i].d < Q[m].d) m = i; const c = Q.splice(m, 1)[0], k = K(c.n, c.p); if (c.d > (best.get(k) ?? 1e9)) continue; if (goal(this.N[c.n], c.n)) { const R = []; let q = k; while (q) { R.push(+q.split('_')[0]); q = prev.get(q); } return { nodes: R.reverse(), d: c.d }; }
+      for (const e of this.E[c.n]) { if (e.b === c.p) continue; const A = this.N[c.n], B = this.N[e.b], h = Math.atan2(B[0] - A[0], B[1] - A[1]); let pen = 0; if (c.h !== null) { const t = Math.abs(Math.atan2(Math.sin(h - c.h), Math.cos(h - c.h))); if (t > 1.95) continue; pen = t > .9 ? 60 * t : 0; } if (avoid && this.onRwy(B, 60) && !(okRwy && okRwy(B))) pen += 4000; const d = c.d + e.d + pen, q = K(e.b, c.n); if (d < (best.get(q) ?? 1e9)) { best.set(q, d); prev.set(q, k); Q.push({ n: e.b, p: c.n, d, h }); } }
+    } return null;
+  }
+  refs(nodes) { const R = []; let acc = {}; for (let i = 1; i < nodes.length; i++) { const e = this.E[nodes[i - 1]].find(q => q.b === nodes[i]); if (!e?.ref) continue; acc[e.ref] = (acc[e.ref] || 0) + e.d; if (R.at(-1) !== e.ref && acc[e.ref] > 25) R.push(e.ref); } return R.filter((r, i) => r !== R[i - 1]); }
+  // Ra đường băng: từ vị trí p (cục bộ) tới tim đường băng ở đầu cất cánh
+  toRunway(p, id, hdg = null) {
+    const r = this.rw.find(q => q.a === id || q.b === id), rev = r.b === id, s0 = rev ? r.len : 0, A = this.nearest(p, (q, i) => !this.onRwy(q) && (hdg === null || Math.cos(Math.atan2(q[0] - p[0], q[1] - p[1]) - hdg) > -.2 || H(q, p) < 12)); const ok = q => { const [s, t] = r.st(q); return Math.abs(s - s0) < 420 && Math.abs(t) < 100; };
+    const R = this.path(A.n, q => { const [s, t] = r.st(q); return Math.abs(t) < 24 && Math.abs(s - s0) < 330 && s > -30 && s < r.len + 30; }, { okRwy: ok, hdg }) || this.path(A.n, q => { const [s, t] = r.st(q); return Math.abs(t) < 92 && Math.abs(s - s0) < 330; }, { okRwy: ok, hdg }); if (!R) return null;
+    const pts = R.nodes.map(n => this.N[n]); const sg = rev ? -1 : 1, e = r.st(pts.at(-1)), s1 = Math.max(0, Math.min(r.len, e[0] + sg * Math.max(45, Math.abs(e[1]) * 1.2))); pts.push(r.xy(s1, 0), r.xy(s1 + sg * 60, 0)); const hold = this.holdOn(pts, r), P = smooth(pts); return { pts: P, refs: this.refs(R.nodes), hold, cross: this.crossing(P, r, hold), d: R.d, rwy: id };
+  }
+  // Rời đường băng: từ điểm s dọc đường băng, hướng chạy dir (+1/-1), về bến
+  fromRunway(id, sNow, stand) {
+    const r = this.rw.find(q => q.a === id || q.b === id), sg = r.b === id ? -1 : 1, st = this.A.stands.find(q => q.ref === String(stand)), h = Math.atan2(r.u[0] * sg, r.u[1] * sg); let best = null;
+    this.N.forEach((q, i) => { const [s, t] = r.st(q); if (Math.abs(t) > 26 || (s - sNow) * sg < 60) return; const R = this.toStand(i, st, h, r); if (!R) return; const c = R.d + Math.abs(s - sNow) * 1.4; if (!best || c < best.c) best = { ...R, c, exit: s }; }); if (!best) return null; best.pts.unshift(r.xy(best.exit - sg * 70, 0)); best.pts = smooth(best.pts); return best;
+  }
+  toStand(n, st, h, r) { const a = st.hdg * Math.PI / 180, back = [st.p[0] - Math.sin(a) * 55, st.p[1] - Math.cos(a) * 55]; const R = this.path(n, q => H(q, back) < 48 || H(q, st.p) < 10, { avoid: true, hdg: h, okRwy: q => { const [, t] = r.st(q); return Math.abs(t) < 60; } }); if (!R) return null; const pts = R.nodes.map(k => this.N[k]); while (pts.length > 2 && H(pts.at(-1), st.p) < 40) pts.pop(); pts.push([st.p[0] - Math.sin(a) * 28, st.p[1] - Math.cos(a) * 28], [...st.p]); return { pts, refs: this.refs(R.nodes), d: R.d, stand: st }; }
+  // Đường băng khác bị cắt ngang trước khi tới điểm chờ: vạch giữ, chỉ số vào và ra trên đường lăn
+  crossing(P, r, hold) { for (const w of this.rw) { if (w === r) continue; let i0 = -1, i1 = -1, hit = false; for (let i = 0; i < P.length && H(P[i], hold) > 6; i++) { const [s, t] = w.st(P[i]), inZ = s > -40 && s < w.len + 40 && Math.abs(t) < 92; if (inZ) { if (i0 < 0) i0 = i; i1 = i; if (Math.abs(t) < 24) hit = true; } else if (hit) break; else i0 = -1; } if (hit) return { rw: w, hold: P[i0], i0, i1 }; } return null; }
+  holdOn(pts, r) { for (let i = 1; i < pts.length; i++) { const a = r.st(pts[i - 1]), b = r.st(pts[i]); const lim = 92; if (Math.abs(a[1]) >= lim && Math.abs(b[1]) < lim) { const t = (Math.abs(a[1]) - lim) / (Math.abs(a[1]) - Math.abs(b[1])); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t]; } } return pts[0]; }
+}
+const near = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))), q = [a[0] + x * t, a[1] + y * t]; return { p: q, d: H(p, q), t }; };
+// Làm mượt góc và chia đều 4 m
+export function smooth(P) { let q = P.filter((p, i) => !i || H(p, P[i - 1]) > .5); for (let k = 0; k < 2; k++) { const o = [q[0]]; for (let i = 1; i < q.length - 1; i++) { const a = q[i - 1], b = q[i], c = q[i + 1], la = Math.min(.5, 16 / H(a, b)), lc = Math.min(.5, 16 / H(b, c)); o.push([b[0] + (a[0] - b[0]) * la, b[1] + (a[1] - b[1]) * la], [b[0] + (c[0] - b[0]) * lc, b[1] + (c[1] - b[1]) * lc]); } o.push(q.at(-1)); q = o; } const R = [q[0]]; let c = 0; for (let i = 1; i < q.length; i++) { const L = H(q[i - 1], q[i]); for (let d = 4 - c; d <= L; d += 4) R.push([q[i - 1][0] + (q[i][0] - q[i - 1][0]) * d / L, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * d / L]); c = (c + L) % 4; } R.push(q.at(-1)); return R; }
+// Vị trí trên đường: chỉ số gần nhất, lệch ngang (+ phải), hướng tại điểm nhìn trước
+export function follow(P, p, from = 0, look = 5) { let b = from, bd = 1e9; for (let i = Math.max(0, from - 5); i < Math.min(P.length, from + 60); i++) { const d = H(P[i], p); if (d < bd) { bd = d; b = i; } } const k = Math.min(P.length - 1, b + look), a = P[Math.max(0, b - 1)], c = P[Math.min(P.length - 1, b + 1)], h = Math.atan2(c[0] - a[0], c[1] - a[1]), x = p[0] - P[b][0], y = p[1] - P[b][1]; return { i: b, d: bd, xt: x * Math.cos(h) - y * Math.sin(h), aim: P[k], left: (P.length - 1 - b) * 4 }; }
+// Đẩy lùi: lùi thẳng d1 mét rồi bẻ lái cho mũi về hướng hdg. Trả {dist, steer(done,total)} cho Sim.startPush
+export function pushPlan(sim, d1, hdg, extra = 6, Rr = 24) { const wrap = a => ((a + 540) % 360 + 360) % 360 - 180, turn = wrap(hdg - sim.f.hdg), dist = d1 + Math.abs(turn) * Math.PI / 180 * Rr + extra, dl = Math.atan(15.55 / Rr) * 180 / Math.PI; return { dist, steer: (done) => { if (done < d1) return 0; const e = wrap(hdg - sim.f.hdg); return Math.max(-dl, Math.min(dl, -e * 3)); } }; }

@@ -1,0 +1,64 @@
+# progress.md
+
+## Đang ở đâu
+Xong. Bay được từ lúc nhận ca tới lúc tắt máy. Hai vòng chê sửa đã xong. Ba chuyến trọn vẹn liên tiếp trong Chrome (máy tự lái bấm nút, có tua) đều 100 điểm, không lỗi: trời quang 06:12 25L, mưa 17:24 25L, gió ngang 20:00 25R.
+
+## Cách chạy và cách kiểm tra
+- Chơi: bấm đúp `CAT CANH.bat`.
+- Kiểm thử lõi: `npm test`. `tests/full_flight.test.js` và `tests/shift.test.js` lâu hơn, nên chạy song song từng tệp.
+- `tools/shift.mjs <thời tiết> <đường băng|-> <hỏng hóc|->`: cả ca bay không đồ hoạ, máy tự làm từng bước, in điểm.
+- `tools/fly.mjs <thư mục> "<tham số>" [cảnh]`: cả ca trong Chrome, chụp từng chặng.
+- `tools/ui.mjs <thư mục> [menu|ck|hoc|train]`: bấm chuột và phím thật qua mọi màn hình.
+- `tools/pick.mjs`: trỏ chuột thật vào từng nút trong buồng lái. `tools/hand.mjs <thư mục> to|ldg`: cất cánh, hạ cánh bằng phím thật.
+- `tools/play.mjs <thư mục> [a|b]`: checklist đọc sớm, đáp vô tuyến sai rồi đúng, tua J, người đón, nhật ký.
+- `tools/see.mjs <thư mục> "<tham số>" "tên|điều kiện|góc|mã"`: máy tự bay tới điều kiện rồi chụp. `tools/fps.mjs`, `tools/prof.mjs`, `tools/cost.mjs`, `tools/mem.mjs`: khung hình, hồ sơ CPU, giá từng nhóm hình, bộ nhớ.
+- Dựng lại dữ liệu thế giới (cần `data/work`): `net.py` đường và cầu, `trees.py` mật độ cây, `city_bin.py` nhà.
+- `tools/shot.mjs <thư mục> <kịch bản.json>`: chụp góc bất kỳ.
+
+## Việc đã xong
+1. Lõi hệ thống: điện, APU, nhiên liệu, động cơ, khí nén, tăng áp, thuỷ lực, cánh tà, càng, phanh, IRS, chống băng, chữa cháy, cảnh báo, autopilot, máy tính bay, radio, transponder. Mọi nút có tác dụng, trừ hai nút OVHT DET (ghi ở systems.md mục 12).
+2. Chuyến bay: 16 pha, huấn lệnh có đọc lại, nhật ký chấm điểm.
+3. Hình: Tân Sơn Nhất, Liên Khương, buồng lái, máy bay, ảnh vệ tinh toàn tuyến, thành phố, rừng, mây khối, mưa, ngày đêm.
+4. Giao diện: màn mở đầu, kế hoạch bay, đi kiểm tra, phần làm quen sáu bước cho lần đầu (`src/app/learn.js`) và nhắc phím lái trong chuyến đầu, huấn luyện, checklist, vô tuyến, bản đồ, chụp ảnh, cài đặt.
+5. Âm thanh: tổng hợp bằng WebAudio, giọng đài đọc bằng Piper trên máy, giọng tổ mặt đất và tiếp viên kết xuất sẵn.
+
+## Quyết định
+- Chuẩn logic: kiểu 737NG, vì nhiều công tắc riêng nên hậu quả khi sai rõ ràng. Không nêu tên trong game.
+- Nút không mô phỏng thì không vẽ (mục 16 của systems.md).
+- Liên Khương dựng theo hiện trạng sau khi mở lại 19/8/2026.
+- Three.js đóng gói sẵn, không bước build, chạy bằng Node, không cần mạng.
+- Chrome trên máy này mặc định dùng card Intel. Tệp .bat mở Chrome với cờ `--force_high_performance_gpu`.
+- Máy bay đỗ theo vị trí bến của OpenStreetMap để khớp cảnh (lệch AIP khoảng 35 m ở bến 17, 18).
+- Có phím tua nhanh J (tới 16 lần) khi autopilot đang giữ máy bay.
+- Khi nhấn F, đầu phi công nghiêng theo bảng để chữ đứng thẳng.
+
+## Còn lại
+- [x] Vòng chê sửa 1: điểm người chê hình 6,5 / quy trình 7,5 / cảm giác bay 7 / giao diện 7,5 / nhận ra quê nhà 6. Đã sửa: góc cửa sổ khách, càng và bụng máy bay, PAPI, màu đèn, câu sai trong vô tuyến, tên cỡ dữ liệu FMC, dừng quá vạch bến, đêm (lưới đường phát sáng, xe chạy, trăng, phơi sáng), công trình và cầu Sài Gòn, mặt nạ rừng bị ngược, cụm cây tới 9 km, dải đèn tiếp cận, nhà Đà Lạt, vạch sân đỗ, sương ngày quang, bóng xanh, nhà ga sáng đèn lúc rạng đông
+- [x] Đo khung hình ở hai sân, ngày, đêm, mưa, ba mức hình (bảng dưới)
+- [x] Vòng chê sửa 2: điểm ngày 7 / hoàng hôn 8 / đêm 7 / mưa 7,5 / quy trình 8 / cảm giác bay 6,5 / giao diện 7,5 / nhận ra nơi chốn 8. Đã sửa 25 điểm: huỷ cất cánh bằng R, khoá liên động ga và đẩy ngược, đồng hồ UTC, tự chuyển điểm FMC khi không ở LNAV, đèn A/P, giọt nước khúc xạ và cần gạt thật, cửa kính khách ướt, số bến sơn trên sân, khe hở trần, đèn buồng lái đêm, nhà phố và cửa sổ đêm, đèn đỏ nhà cao, mây tích, nước sông, sương, máy quay ngoài tránh nhà ga và cây, hạ cánh cứng có hậu quả, góc nhìn mặc định và phím 8, khung vô tuyến gọn
+- [x] Ba chuyến trọn vẹn liên tiếp không lỗi. Lần đầu hỏng vì máy tự lái bấm STD ở 10.000 ft lúc leo; đã sửa và làm lại từ đầu
+- [x] Đối chiếu các mục ghi K trong systems.md (còn 8 dòng không tìm được nguồn, ghi rõ trong tệp)
+
+## Khung hình (Chrome, 1920x1080, RTX 4050, trung bình / 1% khung chậm nhất)
+Cột "bình thường": CPU chạy đủ tốc độ. Mức Cao, 25L, trừ khi ghi khác. Mưa: 16:30, đường băng do gió chọn.
+
+| Chặng | Buồng lái, ngày | Ngoài, ngày | Buồng lái, mưa | Buồng lái, đêm |
+|---|---|---|---|---|
+| TSN bến | 98 / 70 | 107 / 78 | chỉ đo được lúc CPU hãm | 89 / 46 |
+| TSN chạy đà | chỉ đo được lúc CPU hãm | chỉ đo được lúc CPU hãm | 100 / 63 | 93 / 57 |
+| LK sát băng | 100 / 63 | 106 / 70 | 98 / 63 | 91 / 61 |
+| LK bến | 96 / 66 | 104 / 82 | 96 / 74 | 92 / 77 |
+
+- Mức Thấp, ngày, buồng lái: TSN bến 119 / 75, LK bến 118 / 87. Mức Vừa: 109 / 85 và 111 / 88.
+- **CPU tự hãm:** sau nhiều giờ thử, CPU có lúc chậm đi khoảng 2 tới 3 lần (cột CPU của `tools/fps.mjs` trên 300 ms). Khi đó mức Cao trong buồng lái còn 43 tới 44 khung/giây ở mặt đất và 70 tới 82 trên không. Chưa đo mức Thấp của bản cuối trong tình trạng này.
+- Đã giảm tải CPU: nội thất buồng lái chỉ đổ bóng ở lớp gần, bóng xa cập nhật thưa hơn khi ngồi buồng lái, ô đất tính độ cao một lần cho cả lưới, bỏ qua nhánh đang ẩn, trả bộ nhớ ảnh màn hình về luồng phụ. Mức Vừa và Thấp giờ giảm cả số ô đất và tần suất vẽ bóng.
+
+## Bản web (Netlify)
+- `npm run build` ra `dist/`, `netlify.toml` đã đủ cấu hình. Thử tại chỗ: `node tools/web_serve.mjs`, `tools/web_test.mjs`, `tools/web_prof.mjs`.
+- Lần đầu tải 64,5 MB, đi trọn một chuyến ở mức Cao thêm khoảng 95 MB ảnh mặt đất và 1,3 MB tiếng. Tệp lớn nhất 8 MB.
+- Giọng đài trên web ghép từ 1.329 cụm thu sẵn (`tools/radio_list.mjs`, `tools/make_radio.py`). Sửa lời trong `src/game/atc.js` thì phải thu lại, `tests/web.test.js` sẽ báo cụm thiếu.
+- Không phát hành `voice/` (piper có mã GPL, mô hình gốc Lessac chỉ cho nghiên cứu).
+- Vào game lần đầu lâu nhất ở khâu biên dịch shader (khoảng 23 giây khi CPU tự hãm). Đã thử biên dịch trước, chỉ lợi khoảng 10% nên bỏ.
+
+## Có thể xoá
+`data/work` (3,9 GB) và `data/raw` (700 MB) chỉ để dựng lại dữ liệu thế giới. Chơi thì không cần.

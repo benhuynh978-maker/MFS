@@ -1,0 +1,4 @@
+// Chuyến bay trọn vẹn không đồ hoạ: từ nguội tới tắt máy, chỉ dùng nút người chơi có.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { crew } from '../tools/autopilot_crew.mjs';
+const CASES = [['25L', 6, 250, 0], ['07R', 8, 60, 0], ['25R', 18, 180, 6], ['07L', 14, 140, 2]], pick = process.env.CASE ? [CASES[+process.env.CASE]] : CASES;
+for (const [rwy, windKt, windDir, rainMm] of pick) test(`bay trọn chuyến ${rwy}, gió ${windDir}/${windKt}, mưa ${rainMm}`, () => { const r = crew({ rwy, wx: { windKt, windDir, rainMm } }); assert.deepEqual(r.faults, []); assert.ok(r.touch.vs > -400 && r.touch.vs < 0, 'vs ' + r.touch.vs); assert.ok(r.touch.nz < 1.7, 'g ' + r.touch.nz); assert.ok(r.along > 150 && r.along < 900, 'điểm chạm ' + r.along); assert.ok(Math.abs(r.cross) < 8, 'lệch tim ' + r.cross); assert.ok(r.used > 900 && r.used < 2200); assert.ok(r.cab < 8000); });

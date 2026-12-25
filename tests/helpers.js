@@ -1,0 +1,7 @@
+import { Aircraft, defaultEnv } from '../src/systems/aircraft.js';
+export const DT = 0.05;
+export function rig(sw, env) { const ac = new Aircraft(sw), e = { ...defaultEnv(), ...env }; ac.easyPark = true; const r = { ac, env: e, run(s, f) { for (let t = 0; t < s; t += DT) { f?.(t); ac.step(e, DT); } return r; }, set(o) { for (const k in o) ac.set(k, o[k]); return r; }, until(p, max = 300) { let t = 0; while (!p(ac) && t < max) { ac.step(e, DT); t += DT; } return t < max ? t : Infinity; }, L: n => { const l = ac.warn.L[n]; if (!l) throw new Error('Không có đèn ' + n); return l.on; } }; r.run(0.1); return r; }
+export const pumps = { fuelL1Aft: 'ON', fuelL1Fwd: 'ON', fuelR2Aft: 'ON', fuelR2Fwd: 'ON' };
+export function onApu(o = {}) { const r = rig(); r.set({ bat: 'ON' }).run(1); r.set({ apu: 'START' }); r.until(a => a.apu.ready); r.set({ apuGenL: 'ON', apuGenR: 'ON' }).run(62); r.set({ ...pumps, hydElec1: 'ON', hydElec2: 'ON', apuBleed: 'ON', ...o }).run(8); return r; }
+export function startEng(r, k) { r.set({ ['start' + k]: 'GRD' }); r.until(a => a.engines[k - 1].n2 >= 25, 60); r.set({ ['startLever' + k]: 'IDLE' }); return r.until(a => a.engines[k - 1].running && a.engines[k - 1].n2 > 58.5, 90); }
+export function running(o = {}) { const r = onApu(); startEng(r, 2); startEng(r, 1); r.run(5); r.set({ gen1: 'ON', gen2: 'ON' }).run(1); r.set({ apuBleed: 'OFF', packL: 'AUTO', packR: 'AUTO', probeA: 'ON', probeB: 'ON', yawDamper: 'ON', ...o }).run(5); return r; }

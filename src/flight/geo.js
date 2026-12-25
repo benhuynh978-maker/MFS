@@ -1,0 +1,10 @@
+// Mercator ngang trên ellipsoid WGS84, kinh tuyến trục 107,5, gốc vĩ độ 11,3. Phải khớp tools/fetch_imagery.py.
+const a = 6378137, f = 1 / 298.257223563, e2 = f * (2 - f), ep2 = e2 / (1 - e2), D = Math.PI / 180, LON0 = 107.5 * D;
+const M = p => a * ((1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256) * p - (3 * e2 / 8 + 3 * e2 ** 2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * p) + (15 * e2 ** 2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * p) - 35 * e2 ** 3 / 3072 * Math.sin(6 * p));
+const M0 = M(11.3 * D);
+export function toXY(lat, lon) { const p = lat * D, s = Math.sin(p), c = Math.cos(p), N = a / Math.sqrt(1 - e2 * s * s), T = (s / c) ** 2, C = ep2 * c * c, A = (lon * D - LON0) * c; return { x: N * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5 / 120), y: M(p) - M0 + N * (s / c) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24) }; }
+export function toLL(x, y) { const m = M0 + y, mu = m / (a * (1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256)), e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2)); const p = mu + (1.5 * e1 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 ** 2 / 16) * Math.sin(4 * mu) + 151 * e1 ** 3 / 96 * Math.sin(6 * mu); const s = Math.sin(p), c = Math.cos(p), N = a / Math.sqrt(1 - e2 * s * s), T = (s / c) ** 2, C = ep2 * c * c, R = a * (1 - e2) / (1 - e2 * s * s) ** 1.5, d = x / N; return { lat: (p - N * (s / c) / R * (d * d / 2 - (5 + 3 * T + 10 * C - 4 * C * C - 9 * ep2) * d ** 4 / 24)) / D, lon: 107.5 + (d - (1 + 2 * T + C) * d ** 3 / 6) / c / D }; }
+export const NM = 1852, FT = 0.3048, KT = 0.514444;
+export const wrap360 = h => ((h % 360) + 360) % 360, wrap180 = h => ((h + 540) % 360 + 360) % 360 - 180;
+export const dist = (p, q) => Math.hypot(q.x - p.x, q.y - p.y), brg = (p, q) => wrap360(Math.atan2(q.x - p.x, q.y - p.y) / D);
+export const dms = s => { const [i, fr = ''] = s.split('.'), sec = +(i.slice(-2) + '.' + fr), min = +i.slice(-4, -2), deg = +i.slice(0, -4); return deg + min / 60 + sec / 3600; };

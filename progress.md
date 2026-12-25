@@ -193,3 +193,12 @@ Lượt sửa cuối theo vòng 2 (chưa có người chấm lại, vì đã h�
 - Thân: mép kính trước thẳng khi nhìn chính diện, gạt nước thẳng, ô tĩnh áp viền đỏ, cửa 2 và 3 thấp hơn, cửa sổ có viền và rèm, lõi xả theo bản vẽ, giá treo rõ hơn, mép trước cánh kim loại, vỏ ray dẹt hông, hốc bánh chính luôn kín, cửa càng mũi ngắn, ống xả APU to hơn, sơn trắng lạnh. Bớt sọc bóng bằng cách tắt đổ bóng ở các tấm mỏng.
 - Mã chung: `mat.js` thêm `uDir` (mặc định 1, Nhạn 180 như cũ).
 - Còn thấy: vệt sáng ngang mặt sân ban đêm nhìn từ ghế (cảnh sân bay, có từ trước), chưa sửa.
+
+Kiểm tra cuối trên bản `0ad8007`:
+- Kiểm thử 321 đạt, 0 hỏng; golden 3 ca trùng.
+- Trỏ chuột từng nút: Hạc 220 420/420, Nhạn 180 294/294. Chạy sau khi sửa buồng lái lượt cuối, trước khi chỉnh lõi xả động cơ (chỉ đụng thân).
+- Khung hình, 4 cảnh × 2 lượt xen kẽ, CPU không hãm: buồng lái 102,1 → 100,1 (giảm 2,0 %), nhìn ngoài 116,8 → 117,8.
+- Ba chuyến liền cùng một trang Chrome, tổ bay máy lái, đều 100 điểm, 0 lỗi trang: trời quang 183 fpm, 1,37 g, lệch tim 0,2 m; mưa 150, 1,29, 0,1; gió ngang 309, 1,66, 3,9.
+- Bản web dựng lại 286,1 MB, bay trọn một chuyến mỗi máy: 100 điểm, 0 lỗi, 0 tệp thiếu.
+- Chụp lại phím nhìn 1 tới 8 (phím 2 đủ bảy góc) ban ngày: đúng chỗ, không gì che màn hình.
+- Trong ảnh của `ba_chuyen.mjs` màn hình có thể còn SELF TEST lúc đã cất cánh: tự kiểm tra tính theo giờ thật 6 tới 8 giây, còn công cụ tua khoảng 400 lần. Không phải lỗi.

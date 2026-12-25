@@ -23,12 +23,12 @@ const di = C.lights_fragment_begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && define
 if (di < 0 || de < 0) throw new Error('Chunk đèn hướng của Three đã đổi');
 C.lights_fragment_begin = C.lights_fragment_begin.slice(0, di) + `
 #if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
-	DirectionalLight directionalLight = directionalLights[ 0 ]; getDirectionalLightInfo( directionalLight, directLight ); float shd_ = 1.; bool got_ = false;
+	DirectionalLight directionalLight = directionalLights[ 0 ]; getDirectionalLightInfo( directionalLight, directLight ); float shd_ = 1., rem_ = 1.;
 	#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
 	DirectionalLightShadow dls_;
 	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i ++ ) {
-		if ( ! got_ && receiveShadow ) { vec3 sc_ = vDirectionalShadowCoord[ i ].xyz; if ( all( greaterThan( sc_, vec3( .012, .012, .0 ) ) ) && all( lessThan( sc_, vec3( .988, .988, 1. ) ) ) ) { got_ = true; dls_ = directionalLightShadows[ i ]; shd_ = getShadow( directionalShadowMap[ i ], dls_.shadowMapSize, dls_.shadowIntensity, dls_.shadowBias, dls_.shadowRadius, vDirectionalShadowCoord[ i ] ); } }
+		if ( rem_ > .004 && receiveShadow ) { vec3 sc_ = vDirectionalShadowCoord[ i ].xyz; float e_ = max( abs( sc_.x - .5 ), abs( sc_.y - .5 ) ) * 2.; if ( e_ < .976 && sc_.z > 0. && sc_.z < 1. ) { dls_ = directionalLightShadows[ i ]; float k_ = rem_ * smoothstep( .976, .84, e_ ); rem_ -= k_; /* sát mép tầng thì trộn dần sang tầng sau, khỏi thấy vạch cắt bóng */ shd_ -= k_ * ( 1. - getShadow( directionalShadowMap[ i ], dls_.shadowMapSize, dls_.shadowIntensity, dls_.shadowBias, dls_.shadowRadius, vDirectionalShadowCoord[ i ] ) ); } }
 	}
 	#pragma unroll_loop_end
 	#endif
@@ -125,7 +125,7 @@ export class Gfx {
     const gl = r.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); this.gpu = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?'; this.rev = r.capabilities.reversedDepthBuffer;
     this.q = { msaa: 4, cloud: 0.5, steps: 40, shadow: 2048, scale: 1, bloom: true, ao: true, ...q }; this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(60, 1, 0.05, FAR); this.atm = new Atmosphere(r); this.fs = this.atm.scene; this.quad = this.atm.quad;
     this.exposure = 1; this.sunDir = new THREE.Vector3(0.5, 0.5, 0.5); this.sunC = new THREE.Color(); this.frame = 0; this.prevVP = new THREE.Matrix4(); this.prevCam = null; this.cam = { x: 0, y: 0, h: 100 }; this.layers = [];
-    this.casc = [3.2, 34, 260, 2600].map((rad, i) => { const l = new THREE.DirectionalLight(0xffffff, i ? 0 : 1); l.castShadow = true; l.shadow.mapSize.set(this.q.shadow, this.q.shadow); l.shadow.bias = [-.0008, -.0005, -.0005, -.0007][i] * -1 * -1; l.shadow.normalBias = [.004, .03, .22, 2.2][i]; l.shadow.radius = 1.6; const c = l.shadow.camera; c.left = c.bottom = -rad; c.right = c.top = rad; c.near = 1; const D = rad * 4 + 60; c.far = D * 2; c.updateProjectionMatrix(); this.scene.add(l, l.target); return { l, rad, D, every: [1, 1, 3, 12][i] }; });
+    this.casc = [3.2, 34, 260, 2600].map((rad, i) => { const l = new THREE.DirectionalLight(0xffffff, i ? 0 : 1); l.castShadow = true; l.shadow.mapSize.set(this.q.shadow, this.q.shadow); l.shadow.bias = [-.0008, -.0005, -.0005, -.00025][i]; l.shadow.normalBias = [.004, .03, .22, 2.2][i]; l.shadow.radius = 1.6; const c = l.shadow.camera; c.left = c.bottom = -rad; c.right = c.top = rad; c.near = 1; const D = rad * 4 + 60; c.far = D * 2; c.updateProjectionMatrix(); this.scene.add(l, l.target); return { l, rad, D, every: [1, 1, 3, 12][i] }; });
     // Nội thất buồng lái chỉ đổ bóng ở lớp gần nhất. Các lớp xa bỏ qua nó để bớt khoảng 200 lệnh vẽ mỗi khung
     this.casc.forEach((c, i) => { const s = c.l.shadow, up = s.updateMatrices.bind(s); s.updateMatrices = l => { if (this.deck) { this.deck.visible = i === 0 && this.deckV; if (this.inside) for (const o of this.hull) o.visible = i > 0; } up(l); }; });
     for (const c of this.casc) c.l.intensity = 1; this.pm = new THREE.PMREMGenerator(r); this.envScene = new THREE.Scene(); this.envU = { ...this.atm.u, uGround: { value: new THREE.Color() }, uOver: { value: 0 }, uOverC: { value: new THREE.Color() } };

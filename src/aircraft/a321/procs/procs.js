@@ -6,6 +6,8 @@ const zfw = g => (g.plan.zfw / 1000).toFixed(1), blk = g => (blockFuel(g.plan) /
 // Tần số vô tuyến trên RMP: chỉnh ô STBY rồi bấm nút chuyển
 export const tune = (d, f, n = 1) => { const r = d.rmp[n - 1], c = () => r.sby[r.sel - 1]; for (let i = 0; i < 30 && Math.floor(c() + 1e-6) !== Math.floor(f + 1e-6); i++) d.act(`rmp${n}Knob`, 10 * Math.sign(Math.floor(f) - Math.floor(c() + 1e-6))); for (let i = 0; i < 45 && Math.abs(c() - f) > .012; i++) d.act(`rmp${n}Knob`, 1); return d.act(`rmp${n}Xfr`); };
 // Khung chỉ của bước chuyển tần số: xoay ô STBY tới khi đúng số, rồi nút chuyển, rồi thôi (còn lại là nhấn T)
+// Đài cũ bàn giao xong (mã h) mới sáng nút đổi tần số; đổi sớm thì bỏ lỡ lời bàn giao
+const BAN = (h, f) => g => sec(g, h) ? RM(f)(g) : [], cgT = (h, ai, t) => g => sec(g, h) ? 'Chuyển ' + t : `Chờ ${ai} bàn giao, rồi chuyển ${t}`;
 const RM = f => g => { const r = g.deck.rmp[0]; return near(g.radios.vhf[0].act, f, .003) ? [] : r.sel !== 1 ? ['rmp1Vhf1'] : near(r.sby[0], f, .003) ? ['rmp1Xfr'] : ['rmp1Knob']; };
 // Đặt nhiều nút, mỗi nút một vị trí. want cho khung chỉ biết nút nào còn thiếu
 const M = (o, khi) => Object.assign((d, g) => { if (!khi || khi(g)) for (const k in o) d.set(k, o[k]); }, { want: o });
@@ -91,7 +93,7 @@ export const PHASES = [
     ['cross', 'Giữ trước đường băng đang chắn ngang, chỉ cắt ngang khi có lệnh', 'Đường lăn này đi qua một đường băng khác. Dừng trước vạch, nghe Ground, đọc lại rồi mới đi.', ['parkBrk'], g => sec(g, 'CROSS'), undefined, g => !!g.route?.cross],
     ['roll', 'Lăn tới điểm chờ, dưới 20 kt', 'Thân dài: bánh mũi ở sau lưng 5 mét, bánh chính sau nữa. Cho mũi vượt tim đường lăn rồi mới bẻ lái, cua dưới 10 kt.', ['parkBrk'], g => g.flag.atHold],
     ['cfg', 'Nhấn T.O CONFIG', 'Máy tự soát flaps, trim, phanh, cửa. T.O MEMO phải xanh hết, không còn dòng xanh dương.', ['toCfg'], g => g.ac.warn.cfgOk && g.ac.fm.cabReady, P1('toCfg')],
-    ['twr', 'Chuyển Tower 118.7, báo sẵn sàng', 'Ground bàn giao trước điểm chờ. Dừng trước vạch, không vượt.', RM(118.7), g => sec(g, 'LINEUP')],
+    ['twr', cgT('TWRH', 'Ground', 'Tower 118.7, báo sẵn sàng'), 'Ground bàn giao trước điểm chờ. Dừng trước vạch, không vượt.', BAN('TWRH', 118.7), g => sec(g, 'LINEUP')],
     ['tcas', 'TCAS ở TA/RA', 'Bật tránh va chạm trước khi lên đường băng.', ['tcasMode'], sw(['tcasMode'], 'TA/RA'), S(['tcasMode'], 'TA/RA')],
   ], check: 'beforeTakeoff' },
   { id: 'TAKEOFF', name: 'Cất cánh', steps: [
@@ -105,13 +107,13 @@ export const PHASES = [
     ['ap', 'Trên 100 ft: AP1', 'Từ đây sidestick để yên. Đẩy cần mạnh tay là tự lái ngắt.', ['fcuAp1'], g => g.af.engaged || ft(g) > 6000, (d, g) => { if (!g.af.engaged && g.env.raFt > 400) d.act('fcuAp1'); }],
     ['cl', 'LVR CLB nháy: kéo hai cần về nấc CL', 'Tới 1.500 ft trên sân. Vào nấc CL thì tự động ga mới nhận việc, FMA hiện THR CLB.', ['thr1', 'thr2'], g => near(g.sw.thr1, 25, 1.5) && near(g.sw.thr2, 25, 1.5) && !g.env.onGround && ft(g) > 900],
     ['fl', 'Thu flaps: qua F thì 1, qua S thì 0', 'Chữ F và S xanh trên thang tốc độ. Thu dưới các mốc này là mất lực nâng.', ['flapLever'], g => g.sw.flapLever === '0' && g.ac.surf.real === '0'],
-    ['app', 'Chuyển Approach 125.5', 'Tower bàn giao sau khi rời đất.', RM(125.5), g => sec(g, 'APP')],
+    ['app', cgT('APPH', 'Tower', 'Approach 125.5'), 'Tower bàn giao sau khi rời đất.', BAN('APPH', 125.5), g => sec(g, 'APP')],
     ['spl', 'GND SPLRS DISARM, NOSE và RWY TURN OFF', 'Đẩy cần SPEED BRAKE xuống. Đèn mũi tự tắt theo càng nhưng công tắc vẫn phải về OFF.', ['gndSplrs', 'noseLt', 'rwyTurn'], g => g.sw.gndSplrs === 'DISARM' && g.sw.noseLt === 'OFF' && g.sw.rwyTurn === 'OFF', M({ gndSplrs: 'DISARM', noseLt: 'OFF', rwyTurn: 'OFF' })],
     ['fl230', 'Được leo thì đặt FCU 23.000 và nhấn núm', 'Xoay chưa đủ. Nhấn núm ALT để leo theo máy tính (CLB). Kéo thì leo thẳng, bỏ qua các mốc.', ['fcuAlt'], g => near(g.af.fcu.alt, 23000, 50) && sec(g, 'FL230') && (['CLB', 'OP CLB', 'ALT*', 'ALT', 'ALT CRZ'].includes(g.af.ver) || ft(g) > 20000), (d, g) => { if (sec(g, 'FL230')) { setAlt(23000)(d, g); if (!['CLB', 'OP CLB'].includes(g.af.ver)) d.act('fcuAlt', 1, 'push'); } }],
     ['ten', 'Qua 10.000 ft: LAND RETRACT, SEAT BELTS AUTO, STROBE AUTO', 'Đèn đáp gập vào bụng cánh cho bớt cản. Dưới 10.000 ft máy tính tự giữ 250 kt.', [...LAND, 'seatBelts'], g => ft(g) > 10000 && all(g, LAND, 'RETRACT') && g.sw.seatBelts !== 'ON', (d, g) => { if (ft(g) > 10000) { S(LAND, 'RETRACT')(d); d.set('seatBelts', 'AUTO'); d.set('strobe', 'AUTO'); } }],
   ], check: 'afterTakeoff' },
   { id: 'CRUISE', name: 'Lên FL230 và bay bằng', steps: [
-    ['acc', 'Chuyển Ho Chi Minh Control 120.1', 'Trung tâm đường dài quản lý FL230.', RM(120.1), g => sec(g, 'ACC')],
+    ['acc', cgT('ACCH', 'Approach', 'Ho Chi Minh Control 120.1'), 'Trung tâm đường dài quản lý FL230.', BAN('ACCH', 120.1), g => sec(g, 'ACC')],
     ['std', 'Qua 13.000 ft: kéo hai núm BARO và núm ISIS về STD', 'Trên độ cao chuyển tiếp mọi máy bay dùng chung 1013 hPa để giữ đúng khoảng cách với nhau.', g => BARO.filter((_, i) => !sides(g)[i].std), g => g.efis.side.every(s => s.std) && g.efis.isis.std || g.fmc.phase === 'DES', (d, g) => { if (ft(g) > 13000) BARO.forEach((k, i) => { if (!sides(g)[i].std) d.act(k, 1, 'pull'); }); }],
     ['lvl', 'Ổn định FL230, FMA hiện ALT CRZ', 'Xem trang CRUISE: dầu từng bên, độ cao cabin khoảng 4.500 ft. Vào mây mà ECAM báo ICE DETECTED thì bật ENG 1, ENG 2 ANTI ICE.', [], g => ft(g) > 22800 || g.fmc.phase === 'DES'],
     ['appr', g => `PERF APPR: QNH ${aQ(g)}, ${arrT(g)} °C, gió ${String(g.plan.wx.arr.windDir || 360).padStart(3, '0')}/${g.plan.wx.arr.windKt}, MDA ${MDA}`, 'Từ gió và trọng lượng, máy tính ra VAPP. Độ cao tối thiểu nhập ở đây thì tiếng MINIMUM mới kêu.', g => seq('PERF', ...Array(toAppr(g)).fill('R6'), '"' + aQ(g), 'L1', '"' + arrT(g), 'L2', `"${String(g.plan.wx.arr.windDir || 360).padStart(3, '0')}/${g.plan.wx.arr.windKt}`, 'L3', '"' + MDA, 'R2'), g => near(g.fmc.appr.qnh || 0, aQ(g), 1) && near(g.fmc.appr.mda || 0, MDA, 15) && g.fmc.appr.wspd != null],
@@ -120,7 +122,7 @@ export const PHASES = [
     ['td', 'Tới mũi tên hạ độ cao (T/D): nhấn núm ALT', 'FMA đổi sang DES. Quên nhấn thì máy bay bay ngang qua điểm hạ, ECAM không nhắc.', ['fcuAlt'], g => ['DES', 'OP DES', 'EXP DES', 'V/S', 'FPA'].includes(g.af.ver) && g.env.vsFpm < -300 && ft(g) < 22900 || ft(g) < 20000 && g.fmc.phase === 'DES', (d, g) => { if (g.fmc.prof && g.fmc.dg < g.fmc.prof.tod + 1.5 * 1852 && sec(g, 'DESC')) d.act('fcuAlt', 1, 'push'); }],
   ] },
   { id: 'DESCENT', name: 'Hạ độ cao', steps: [
-    ['lk', 'Chuyển Liên Khương 118.4', 'Đài chỉ huy tại sân nhận máy bay đến.', RM(118.4), g => sec(g, 'LKIN')],
+    ['lk', cgT('LKH', 'Control', 'Liên Khương 118.4'), 'Đài chỉ huy tại sân nhận máy bay đến.', BAN('LKH', 118.4), g => sec(g, 'LKIN')],
     ['q', g => `Dưới 11.000 ft: nhấn núm BARO, QNH ${aQ(g)}`, 'Rời STD, về QNH sân đến, cả ISIS. Quên bước này là sai độ cao so với núi.', g => BARO.filter((_, i) => sides(g)[i].std || !near(sides(g)[i].baro, aQ(g), .6)), g => qnhOk(aQ)(g), (d, g) => { if (ft(g) < 11200) setQnh(aQ)(d, g); }],
     ['l10', 'Dưới 10.000 ft: LAND ON, SEAT BELTS ON', 'Khu vực đông máy bay và chim. Cabin bắt đầu dọn.', [...LAND, 'seatBelts'], g => all(g, LAND, 'ON') && g.sw.seatBelts === 'ON', M({ landLtL: 'ON', landLtR: 'ON', seatBelts: 'ON' }, g => ft(g) < 10000)],
     ['ls', 'Nhấn LS hai bên', 'Hiện thang LOC và G/S trên PFD. Kiểm tần số 110.90 và chữ nhận diện ở góc dưới.', g => g.efis.side[0].ls ? ['lsR'] : ['lsL'], g => g.efis.side.every(s => s.ls), (d, g) => g.efis.side.forEach((s, i) => { if (!s.ls) d.act('ls' + 'LR'[i]); })],

@@ -61,5 +61,7 @@ export class Game {
     const f = this.f, env = this.env, jump = { POWER: this.latched.has('POWER.gpu') && this.fmc.pos && this.mode === 'line' && this.fmc.route.dest, PREFLIGHT: this.done('PUSH'), FMC: this.done('PUSH'), BEFORE_START: this.flag.pushed, PUSH: this.done('TAXI') && f.gs > 2, BEFORE_TAXI: this.done('TAXI') && f.gs > 2.5 && this.toHold < 900, TAXI: this.done('LINEUP') && this.onRunway(), TAKEOFF: !env.onGround && env.raFt > 1500, CLIMB: f.h / FT > 22700, CRUISE: this.fmc.phase === 'DES' && f.h / FT < 19000, DESCENT: this.done('ILS') && env.raFt < 3200 && !env.onGround, APPROACH: env.raFt < 450 && this.done('ILS'), LANDING: this.flag.vacated && this.done('TAXIIN'), AFTER_LDG: this.flag.onStand && this.flag.bothOff }[P.id];
     if (jump) { for (const s of P.steps) if (!s[6] || s[6](this)) if (!this.latched.has(P.id + '.' + s[0])) { this.missed.push(P.id + '.' + s[0]); this.log.add('miss.' + P.id + '.' + s[0], 'Bỏ sót: ' + s[1], 2); } if (!ck) this.log.add('ck.' + P.check, `Không đọc checklist ${CHECK[P.check].name}`, 4); this.next(); }
   }
+  // Người chơi xin bỏ qua bước đang chỉ. Huấn luyện thì không trừ điểm, ca bay thì tính như bỏ sót
+  skip() { const s = this.step_; if (!s) return null; this.latched.add(s.key); this.missed.push(s.key); this.log.add('skip.' + s.key, 'Bỏ qua: ' + s.t, this.mode === 'train' ? 0 : 2); this.emit('step', s.key); return s; }
   next() { this.ph++; this.emit('phase', this.phase); }
 }

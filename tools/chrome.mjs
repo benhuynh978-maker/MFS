@@ -1,0 +1,13 @@
+// Mở game trong Chrome thật cho các công cụ thử. const { p, E, to, shot, close } = await open('?fly=line')
+import { chromium } from 'playwright-core'; import { spawn } from 'node:child_process'; import fs from 'node:fs';
+export async function open(q = '', { out, set = { seen: true }, init, w = 1920, h = 1080 } = {}) {
+  const PORT = 8790 + (process.pid % 900), srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT } }); await new Promise(r => srv.stdout.once('data', r)); if (out) fs.mkdirSync(out, { recursive: true });
+  const b = await chromium.launch({ channel: 'chrome', headless: false, args: ['--force_high_performance_gpu', '--window-position=0,0', '--window-size=1936,1160', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--mute-audio'] }), p = await b.newPage({ viewport: { width: w, height: h } }), err = []; p.setDefaultTimeout(6000);
+  p.on('pageerror', e => { err.push(e.message); console.log('[LỖI]', e.message, e.stack?.split('\n')[1]); }); p.on('console', m => { const t = m.text(); if (/X3595|favicon|404/.test(t)) return; if (m.type() === 'error' || t.startsWith('#')) console.log('>>', t.slice(0, 400)); });
+  if (set) await p.addInitScript(s => { if (!localStorage.getItem('cc.set')) localStorage.setItem('cc.set', JSON.stringify(s)); }, set); if (init) await p.addInitScript(init);
+  const close = async () => { await b.close(); srv.kill(); }; try { await p.goto(`http://127.0.0.1:${PORT}/${q}`); await p.waitForFunction(() => window.app?.ready, null, { timeout: 60000 }); } catch (e) { await close(); throw e; }
+  const E = (f, a) => p.evaluate(f, a), shot = (n, clip) => p.screenshot({ path: `${out}/${n}.jpg`, type: 'jpeg', quality: 90, clip });
+  // Máy tự bay tới khi điều kiện đúng. Cần ?robot hoặc app.robotOn()
+  const to = c => E(c => new Promise(done => { const a = window.app, C = new Function('g', 'sim', 'f', 'e', 'fmc', 'af', 'return ' + c); a.budget = 60; a.warpK = 400; const m = a.view.mode; a.view.mode = 'ck'; a.stopped = false; a.stopIf = () => { const s = a.sim; return C(a.g, s, s.f, s.env, s.fmc, s.af); }; const t = performance.now(), k = setInterval(() => { const ok = a.stopped; if (ok || a.g.over || a.err || performance.now() - t > 100000) { a.stopIf = null; a.warpK = 1; a.budget = 14; a.acc = 0; a.view.mode = m; clearInterval(k); done(ok ? 'ok' : a.err ? 'err' : 'timeout ' + a.g.phase.id + ' ' + a.g.step_?.key); } }, 15); }), c);
+  return { p, b, E, to, shot, close, err, tiles: () => p.waitForFunction(() => !(window.app.ter?.pending > 0), null, { timeout: 12000 }).catch(() => {}) };
+}

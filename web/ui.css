@@ -37,3 +37,6 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;p
 /* Báo lỗi khi nạp, nguồn và giấy phép */
 #nap.loi_ p{max-width:52ch;color:var(--kem);font-size:18px}#nap.loi_ i{visibility:hidden}#nap .chinh{align-self:flex-start;margin-top:8px}
 .giay a{color:var(--rung);text-underline-offset:3px}.giay a:focus-visible{outline-color:var(--rung)}.giay .ng td:first-child{width:38%;padding-right:20px}.giay .ng td:last-child{text-align:left}
+
+/* Gán trục cần lái */
+.gan td{vertical-align:middle!important}.gan .gt{font-size:13px;white-space:nowrap}.gan td:last-child button{margin-left:14px;text-decoration:underline;text-underline-offset:3px}.gan .thanh{display:block;position:relative;width:100px;height:6px;background:#0d443822;border-radius:3px}.gan .thanh b{position:absolute;left:47px;top:-3px;width:6px;height:12px;background:var(--rung);border-radius:1px}.gan tr.dang td{background:#dca04633}.gan tr.nhan_ td{background:#0d443822}.nhacgan{font-weight:600}

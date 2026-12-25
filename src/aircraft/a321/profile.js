@@ -1,5 +1,5 @@
 // Hồ sơ máy bay Hạc 220: mọi thứ mã chung cần biết về nó. Chỉ có logic, chạy được trong Node. Phần hình ở view.js.
-import { Aircraft, defaultEnv } from './systems/aircraft.js'; import { A321 } from './flight/model.js'; import { Laws } from './flight/laws.js'; import { Fm } from './avionics/fm.js'; import { Afs } from './avionics/afs.js'; import { Efis } from './avionics/efis.js'; import { Mcdu } from './avionics/mcdu.js'; import { Deck } from './cockpit/deck.js'; import { PHASES, CHECK } from './procs/procs.js'; import { load, perf, ths } from './procs/perf.js'; import { Robot } from './dev/robot.js';
+import { Aircraft, defaultEnv } from './systems/aircraft.js'; import { A321 } from './flight/model.js'; import { Laws } from './flight/laws.js'; import { Fm } from './avionics/fm.js'; import { Afs } from './avionics/afs.js'; import { Efis } from './avionics/efis.js'; import { Mcdu } from './avionics/mcdu.js'; import { Deck } from './cockpit/deck.js'; import { PHASES, CHECK, relight } from './procs/procs.js'; import { load, perf, ths } from './procs/perf.js'; import { Robot } from './dev/robot.js';
 import { FIX } from '../../avionics/navdata.js'; import { FT, KT } from '../../flight/geo.js';
 const hot = g => g.ac.engines.some(e => e.running);
 export const P = {
@@ -31,6 +31,7 @@ export const P = {
   onDeck(g, id) { const pw = g.ac.elec.batBus; if (id === 'fireTest1' && pw) g.flag.fire1 = true; if (id === 'fireTest2' && pw) g.flag.fire2 = true; if (id === 'apuTest' && pw) g.flag.apuTest = true; if (id === 'dfdrEvent' && pw) { g.log.add('dfdr' + Math.round(g.sim.time), 'Tổ bay đánh dấu máy ghi dữ liệu', 0); g.emit('note', 'Đã đánh dấu thời điểm này trên máy ghi dữ liệu bay.'); } if (id === 'callMech' && pw && g.ph <= 3) g.ground(); if (/^call(Fwd|Aft|All)$/.test(id) && pw) g.emit('cabin', 'attend'); },
   // Việc của mặt đất và tiếp viên theo thời gian: chốt lái mũi khi có xe kéo, báo cabin sẵn sàng
   step(g, dt) {
+    relight(g);
     const { ac, env, flag, f } = g, c = g.cab_ ||= { t: 0, air: false }; ac.nwPin = !!g.sim.push || g.done('PUSH') && !flag.tugOff && flag.closed; ac.groundCrew = env.onGround && f.gs < .5 && (!flag.closed || !!flag.onStand);
     const low = !env.onGround && g.fmc.phase === 'DES' && env.altFt < 10500; if (!env.onGround && env.raFt > 1500 && !c.air) { c.air = true; c.t = 0; ac.fm.cabReady = false; } if (flag.vacated && ac.fm.cabReady) ac.fm.cabReady = false;
     const want = !c.air ? !!flag.closed && hot(g) && env.onGround : low; if (!ac.fm.cabReady && want && !flag.vacated && ac.sw.seatBelts === 'ON') { c.t += dt; if (c.t > (c.air ? 55 : 75)) { ac.fm.cabReady = true; g.emit('cabinMsg', c.air ? 'Cabin sẵn sàng hạ cánh.' : 'Cabin sẵn sàng cất cánh.'); } }
@@ -41,7 +42,7 @@ export const P = {
     fmc.tmp = null; fmc.legs = [{ id: 'PPOS', x: f.x, y: f.y, via: 'DIR' }, mk('DL501', { alt: alt(1860) }), ...tail]; fmc.idx = 1; fmc.fromPt = { x: f.x, y: f.y, df: true }; fmc.hold = null; fmc.prof = null; g.keep = null;
   },
   // Sự kiện thật vượt lên trước bước đang chờ, thì sang pha
-  jump(g) { const { f, env } = g, alt = f.h / FT; return { POWER: g.latched.has('POWER.ext') && g.fmc.posInit && g.mode === 'line' && g.fmc.route.to, PREFLIGHT: g.done('PUSH'), FMC: g.done('PUSH'), BEFORE_START: g.flag.pushed, PUSH: g.done('TAXI') && f.gs > 2, BEFORE_TAXI: g.done('TAXI') && f.gs > 2.5 && g.toHold < 900, TAXI: g.done('LINEUP') && g.onRunway(), TAKEOFF: !env.onGround && env.raFt > 1500, CLIMB: alt > 22700, CRUISE: g.fmc.phase === 'DES' && alt < 19000, DESCENT: g.done('ILS') && env.raFt < 3200 && !env.onGround, APPROACH: env.raFt < 450 && g.done('ILS'), LANDING: g.flag.vacated && g.done('TAXIIN'), AFTER_LDG: g.flag.onStand && g.flag.bothOff }; },
+  jump(g) { const { f, env } = g, alt = f.h / FT; return { POWER: g.latched.has('POWER.ext') && g.fmc.posInit && g.mode === 'line' && g.fmc.route.to, PREFLIGHT: g.done('PUSH'), FMC: g.done('PUSH'), BEFORE_START: g.flag.pushed, PUSH: g.done('TAXI') && f.gs > 2 && (!g.flag.relight || !env.onGround), BEFORE_TAXI: g.done('TAXI') && f.gs > 2.5 && g.toHold < 900, TAXI: g.done('LINEUP') && g.onRunway(), TAKEOFF: !env.onGround && env.raFt > 1500, CLIMB: alt > 22700, CRUISE: g.fmc.phase === 'DES' && alt < 19000, DESCENT: g.done('ILS') && env.raFt < 3200 && !env.onGround, APPROACH: env.raFt < 450 && g.done('ILS'), LANDING: g.flag.vacated && g.done('TAXIIN'), AFTER_LDG: g.flag.onStand && g.flag.bothOff }; },
   // Giới hạn và lỗi riêng của máy bay này trong nhật ký chấm điểm
   rules: {
     roll(l, g) {

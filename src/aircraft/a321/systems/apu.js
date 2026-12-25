@@ -6,7 +6,7 @@ export class Apu {
   event(ac, id, pos) { if (id === 'apuStart' && pos === 'IN' && ac.sw.apuMaster === 'ON' && !this.lit && !this.fault && ac.elec.batBus) { this.req = true; if (!this.tested) ac.note('apuNoTest'); } if (id === 'apuTest' && pos === 'IN') this.tested = true; }
   step(ac, env, dt) {
     const { sw, elec, fuel } = ac, on = sw.apuMaster === 'ON', dc = elec.dcBat, fire = sw.apuFire === 'OUT' || ac.fire?.apu && env.onGround; this.bleedT = ac.air?.apuValve ? 0 : this.bleedT + dt;
-    if (!on && this.was) { this.fault = false; this.coolT = this.avail && this.bleedT < 60 ? 60 - this.bleedT : 0; } this.was = on; if (!on) this.req = false; if (this.coolT > 0 && !on) this.coolT -= dt; const hold = on || this.coolT > 0;
+    if (!on && this.was) { this.fault = false; this.coolT = this.avail && this.bleedT < 60 ? 60 - this.bleedT : 0; } this.was = on; if (!on) this.req = false; if (on) this.coolT = 0; /* bật lại lúc đang chạy nguội thì thôi chạy nguội */ if (this.coolT > 0) this.coolT -= dt; const hold = on || this.coolT > 0;
     // Mất DC BAT thì bộ điều khiển chết, APU dừng ngay
     if (this.lit && (!dc || fire || fuel.q.l < 5)) { this.lit = false; this.starter = false; this.coolT = 0; if (on) this.fault = true; } if (this.lit && !hold) this.lit = false;
     const open = hold && dc || this.n > 7; if (dc) this.flap = toward(this.flap, open ? 1 : 0, dt / (open ? 9 : 14)); else if (this.flap > .05 && this.n < 7) ac.fault('apuFlapOpen');

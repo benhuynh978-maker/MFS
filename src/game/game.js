@@ -10,7 +10,7 @@ export class Game {
   apply() { this.ac.pitotBlock = this.defects.has('pitot'); this.ac.gearPin = this.defects.has('pin'); this.ac.doorFault = this.defects.has('door'); }
   get phase() { return this.P.PHASES[this.ph]; }
   done(id) { return this.atc.done.has(id); }
-  steps(p = this.phase) { return p.steps.filter(s => !s[6] || s[6](this)).map(s => ({ id: s[0], key: p.id + '.' + s[0], t: typeof s[1] === 'function' ? s[1](this) : s[1], w: s[2], c: typeof s[3] === 'function' ? s[3](this) : s[3], ok: this.latched.has(p.id + '.' + s[0]), run: s[5], want: { ...s[4]?.want, ...s[5]?.want } })); }
+  steps(p = this.phase) { return p.steps.filter(s => !s[6] || s[6](this)).map(s => ({ id: s[0], key: p.id + '.' + s[0], t: typeof s[1] === 'function' ? s[1](this) : s[1], w: s[2], c: typeof s[3] === 'function' ? s[3](this) : s[3], ok: this.latched.has(p.id + '.' + s[0]), run: s[5], want: { ...s[4]?.want, ...(typeof s[5]?.want === 'function' ? s[5].want(this) : s[5]?.want) } })); }
   get step_() { return this.steps().find(s => !s.ok) || null; }
   local(id, x = this.f.x, y = this.f.y, fwd = this.P.geom.nose) { const o = this.nets[id].o, a = this.f.hdg * Math.PI / 180; return [x - o[0] + Math.sin(a) * fwd, y - o[1] + Math.cos(a) * fwd]; }
   get apt() { return this.f.x > 0 ? 'VVDL' : 'VVTS'; }

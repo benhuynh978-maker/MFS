@@ -16,6 +16,8 @@ export const n1For = (F, env) => { const m = env.mach || 0, r = F / (SLS * lapse
 export class Engine {
   constructor(i) { this.i = i; this.n1 = this.n2 = 0; this.egt = 28; this.ff = 0; this.oilP = 0; this.oilT = 28; this.oilQ = 18.5 + i * .4; this.vib = [0, 0]; this.lit = false; this.startValve = 0; this.ign = ''; this.hp = false; this.seq = null; this.startFault = null; this.rev = 0; this.n1Cmd = 0; this.lim = 'TOGA'; this.flx = false; this.thrust = 0; this.ice = 0; this.peak = 0; this.toT = 0; this.pwrT = 0; this.fadec = false; this.wasM = false; }
   get running() { return this.lit && this.n2 > 50; }
+  // Đã nổ xong và ở vòng quay không tải (quanh 60 %), van đề đã đóng: lúc này mới được làm việc kế tiếp
+  get stable() { return this.lit && !this.seq && this.n2 > 57; }
   step(ac, env, dt) {
     const k = this.i + 1, { sw, elec, fuel, air, fail } = ac, m = sw['engMaster' + k] === 'ON', mode = sw.engMode, fire = sw['engFire' + k] === 'OUT', duct = air.duct[this.i];
     // Điện FADEC: máy phát riêng trên 15 % N2, dưới đó lấy mạng 5 phút sau khi có điện hoặc khi đang nổ máy

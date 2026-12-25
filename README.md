@@ -4,6 +4,13 @@ Game bay 3D trên trình duyệt máy tính: một chuyến trọn vẹn từ T�
 
 Cần máy tính có bàn phím, chuột và Chrome hoặc Edge. Nên có GPU rời.
 
+## Hai máy bay
+
+Chọn trong tờ kế hoạch chuyến bay.
+
+- **Nhạn 180**: cần lái ở giữa, cần ga tự chạy theo tự động ga, máy tính bay CDU.
+- **Hạc 220**: cần lái cạnh, máy tính giữ máy bay trong giới hạn an toàn, cần ga theo nấc và không tự chạy, ECAM nhắc việc, máy tính bay MCDU.
+
 ## Chạy trên máy
 
 Windows: cài Node.js 20 trở lên rồi bấm đúp `CAT CANH.bat`. Hệ khác: `node server.mjs` rồi mở địa chỉ nó in ra. Không cần cài gói nào.
@@ -34,6 +41,7 @@ Nối repo này với Netlify là đủ, `netlify.toml` đã khai báo lệnh d�
 ## Tài liệu
 
 - `systems.md`: từng hệ thống máy bay mô phỏng tới đâu, chỗ nào chưa tìm được nguồn
+- `systems_a321.md`: như trên, cho Hạc 220
 - `sources.md`: nguồn số liệu
 - `licences.txt`: giấy phép của dữ liệu, giọng nói, phông chữ, thư viện
 - `data/world/LICENCE.txt`: giấy phép của từng tệp dữ liệu

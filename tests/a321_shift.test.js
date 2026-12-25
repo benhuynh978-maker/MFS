@@ -4,6 +4,7 @@ const only = process.env.CA, T = (k, n, f) => test(n, { skip: only && only !== k
 const sach = (r, vs = 400) => { assert.ok(r.ok, r.out.at(-1)); assert.deepEqual(r.err.map(e => e.text), []); assert.deepEqual(r.q.faults, []); assert.ok(r.q.td.vs < vs && r.q.td.nz < 1.9, `chạm ${r.q.td.vs} ${r.q.td.nz}`); };
 T('mua', 'mưa rào 07R: đủ pha từ cấp điện tới tắt máy, không lỗi', () => sach(bay({ wx: 'rain', rwy: '07R' })));
 T('dem', 'gió ngang ban đêm: không lỗi, chạm gần tim', () => { const r = bay({ wx: 'xwind', rwy: undefined, hour: 20 }); sach(r); assert.ok(Math.abs(r.q.td.cross) < 9, r.q.td.cross); });
+T('gio', 'gió giật cắt ngang, chuyến từng lệch 11 m vì trim lái hướng đuổi theo gió: chạm gần tim, trim về 0', () => { let rt = 0; const r = bay({ wx: 'xwind', rwy: undefined, seed: 31683, hour: 12.5, onTick: g => { if (g.sim.af.engaged && g.phase.id === 'APPROACH') rt = Math.max(rt, Math.abs(g.sw.rudTrim || 0)); } }); sach(r); assert.ok(Math.abs(r.q.td.cross) < 6, r.q.td.cross); assert.ok(rt < .3, 'trim ' + rt); });
 T('tudong', 'mây thấp, hạ cánh tự động hai AP', () => sach(bay({ wx: 'lowcloud', auto: true })));
 T('baylai', 'bay lại ở 350 ft: làm lại bước tiếp cận, bật lại APPR, hạ cánh lần hai, không trừ điểm', () => {
   const thay = []; const r = bay({ ga: 350, onTick: g => { if (g.phase.id !== thay.at(-1)) thay.push(g.phase.id); } }); sach(r); assert.ok(r.g.flag.ga); assert.equal(thay.filter(p => p === 'APPROACH').length, 2); assert.ok(r.g.latched.has('DESCENT.react')); assert.ok(r.q.errs.some(e => e.text.startsWith('Bay lại')));

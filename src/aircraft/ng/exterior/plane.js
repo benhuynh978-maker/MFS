@@ -51,6 +51,6 @@ export class Plane extends Airframe {
     const le = clamp(s.le ?? 0, 0, 1), full = fl > 5.5 ? 1 : .55; for (const n of ['slat1', 'slat2', 'slat3']) rot(n, -le * full * 24 * D * 1, -le * full * .34, -le * full * .13); rot('krug', le * 105 * D);
     for (let i = 0; i < 5; i++) rot('sp' + i, k => { const r = i && !s.gndSpoiler ? clamp(e.a * k, 0, 1) * (Math.abs(e.a) > .12 ? .32 : 0) : 0; return -clamp((s.gndSpoiler ? 1 : (i ? s.spoiler * .62 : 0)) + r, 0, 1) * 55 * D; });
     this.rud.p.quaternion.setFromAxisAngle(this.rud.ax, -(e.r || 0) * 24 * D); for (const q of this.stab) { q.piv.rotation.x = (ac.sw.stabTrim - 4) * 1.0 * D * -1 * -1; q.p.quaternion.setFromAxisAngle(q.ax, -(e.e || 0) * 22 * D); }
-    this.tickFans(ac.engines, 5175, dt); this.tickGear(s, f, dt);
+    this.tickFans([ac.engines[1], ac.engines[0]], 5175, dt); this.tickGear(s, f, dt);
   }
 }

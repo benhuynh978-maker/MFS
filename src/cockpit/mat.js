@@ -26,7 +26,9 @@ export function ck(m, { extra, pars = '', color = '', emis = '', rough = '', gra
 }
 export const std = (color, roughness = .6, metalness = 0, o = {}) => ck(new THREE.MeshStandardMaterial({ color, roughness, metalness, side: o.side ?? THREE.FrontSide, ...o }), o.ck);
 // Bảng màu cho đồ nhỏ: [màu, nhám, kim loại]
-export const PAL = [['#17181a', .55, 0], ['#d8d6cf', .45, 0], ['#6e6d67', .6, 0], ['#a9abac', .3, 1], ['#b3271a', .42, 0], ['#2c2d30', .5, 0], ['#e8e6df', .5, 0], ['#0d4438', .5, 0], ['#dca046', .45, 0], ['#8c8a82', .55, 0], ['#3c3d40', .62, 0], ['#54565a', .35, .9], ['#c9a35a', .4, .3], ['#1f2a4a', .8, 0], ['#4a4238', .85, 0], ['#f3eee2', .7, 0]];
+export const PAL = [['#17181a', .55, 0], ['#d8d6cf', .45, 0], ['#6e6d67', .6, 0], ['#a9abac', .3, 1], ['#b3271a', .42, 0], ['#2c2d30', .5, 0], ['#e8e6df', .5, 0], ['#0d4438', .5, 0], ['#dca046', .45, 0], ['#8c8a82', .55, 0], ['#3c3d40', .62, 0], ['#54565a', .35, .9], ['#c9a35a', .4, .3], ['#1f2a4a', .8, 0], ['#4a4238', .85, 0], ['#f3eee2', .7, 0],
+  // Thêm cho Hạc 220: núm xám nhạt, sơn bảng, nhựa xanh đen, đỏ nắp, cao su, đen bóng, nhôm, xanh vạch, bàn cạnh, núm trắng
+  ['#a9aeac', .46, 0], ['#5c7080', .55, 0], ['#1d2942', .42, 0], ['#b8231a', .4, 0], ['#0b0c0d', .9, 0], ['#0e0f11', .20, 0], ['#c9ccce', .32, .85], ['#3fae5e', .6, 0], ['#323a42', .62, 0], ['#d2d4cf', .42, 0]];
 const N = PAL.length; export const pc = (g, i) => { const u = g.attributes.uv, a = u.array; for (let k = 0; k < u.count; k++) { a[k * 2] = (i + .5) / N; a[k * 2 + 1] = .5; } return g; };
 export function palMat() { const px = f => { const t = canvasTex(N * 4, 4, c => PAL.forEach((p, i) => { c.fillStyle = f(p); c.fillRect(i * 4, 0, 4, 4); }), { mip: false }); return t; }; const map = px(p => p[0]), rm = px(p => `rgb(0,${Math.round(p[1] * 255)},${Math.round(p[2] * 255)})`); rm.colorSpace = THREE.NoColorSpace; return ck(new THREE.MeshStandardMaterial({ map, roughnessMap: rm, metalnessMap: rm, roughness: 1, metalness: 1 })); }
 // Bảng: nhãn trắng tự phát sáng theo núm PANEL. zone 0 bảng chính, 1 trần, 2 bệ

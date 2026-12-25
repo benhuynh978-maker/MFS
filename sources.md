@@ -66,6 +66,67 @@ Chỗ hai nguồn lệch nhau: bến 17 và 18 ở Tân Sơn Nhất cách nhau k
 ## Giọng nói
 Piper (rhasspy/piper). Tiếng Anh thu sẵn: libritts high (luyện từ đầu, CC BY 4.0). Bản trên máy đọc trực tiếp bằng libritts_r, không phát hành lại vì gốc là mô hình lessac (dữ liệu chỉ cho nghiên cứu: https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html). Tiếng Việt: vais1000. Xem `licences.txt`.
 
+## Đối chiếu hình buồng lái và thân Hạc 220
+
+Các ảnh dưới đây chỉ để nhìn và so, nằm trong `data/raw/a321` (không lên git), không đưa ảnh hay mô hình 3D của người khác vào game. Số đo lấy từ tài liệu sân bay công khai của hãng (Aircraft Characteristics, bản 03/2022): hình 2-2-0 (đường bao thân, cánh, đuôi, cửa), 2-7-0 (cửa), 4-4-0 (tầm nhìn từ mắt phi công). Bề rộng bảng, cỡ nút, độ cao bảng trong khoang ước theo tỉ lệ trên ảnh: **chưa đối chiếu**.
+
+| Ảnh | Tác giả | Giấy phép |
+|---|---|---|
+| [A320-cockpit-night](https://commons.wikimedia.org/wiki/File:A320-cockpit-night.jpg) | Fyodor Borisov | CC BY-SA 3.0 |
+| [A32S Pedestal (7978377378)](https://commons.wikimedia.org/wiki/File:A32S_Pedestal_(7978377378).jpg) | Pablo Andrés Ortega Chávez | GFDL 1.2 |
+| [A32S Pedestal (7978377656)](https://commons.wikimedia.org/wiki/File:A32S_Pedestal_(7978377656).jpg) | Pablo Andrés Ortega Chávez | GFDL 1.2 |
+| [Airbus A320-211, Air France AN1428674](https://commons.wikimedia.org/wiki/File:Airbus_A320-211,_Air_France_AN1428674.jpg) | Alex Beltyukov - RuSpotters Team | CC BY-SA 3.0 |
+| [Airbus A320-211, Ural Airlines AN2146514](https://commons.wikimedia.org/wiki/File:Airbus_A320-211,_Ural_Airlines_AN2146514.jpg) | Gleb Osokin - Russian AviaPhoto Team | CC BY-SA 3.0 |
+| [Airbus A320-211 Vueling EC-FNR cockpit (6503776229)](https://commons.wikimedia.org/wiki/File:Airbus_A320-211_Vueling_EC-FNR_cockpit_(6503776229).jpg) | Curimedia | CC BY 2.0 |
+| [Airbus A320-214, S7 - Siberia Airlines AN1651673](https://commons.wikimedia.org/wiki/File:Airbus_A320-214,_S7_-_Siberia_Airlines_AN1651673.jpg) | Gleb Osokin - Russian AviaPhoto Team | CC BY-SA 3.0 |
+| [Airbus A320-214, Ural Airlines AN1994467](https://commons.wikimedia.org/wiki/File:Airbus_A320-214,_Ural_Airlines_AN1994467.jpg) | Gleb Osokin - Russian AviaPhoto Team | CC BY-SA 3.0 |
+| [Airbus A320-214 Vueling EC-HHA cockpit (5508849819)](https://commons.wikimedia.org/wiki/File:Airbus_A320-214_Vueling_EC-HHA_cockpit_(5508849819).jpg) | Curimedia | CC BY 2.0 |
+| [Airbus A320-214 Vueling EC-HHA cockpit detail (5509454124)](https://commons.wikimedia.org/wiki/File:Airbus_A320-214_Vueling_EC-HHA_cockpit_detail_(5509454124).jpg) | Curimedia | CC BY 2.0 |
+| [Airbus A320-232, British Airways JP230870](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_British_Airways_JP230870.jpg) | Dale Coleman | GFDL 1.2 |
+| [Airbus A320-232, British Airways JP230872](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_British_Airways_JP230872.jpg) | Dale Coleman | GFDL 1.2 |
+| [Airbus A320-232, Jetstar Airways AN0808337](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_Jetstar_Airways_AN0808337.jpg) | Grahame Hutchison | GFDL 1.2 |
+| [Airbus A320-232, Turkish Airlines AN1308610](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_Turkish_Airlines_AN1308610.jpg) | Ercan Karakas - SpotTR | GFDL |
+| [Airbus A320-232, Turkish Airlines AN1336416](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_Turkish_Airlines_AN1336416.jpg) | Ercan Karakas - SpotTR | GFDL |
+| [Airbus A320-232, Turkish Airlines AN1350250](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_Turkish_Airlines_AN1350250.jpg) | Ercan Karakas - SpotTR | GFDL |
+| [Airbus A320-232, bmi British Midland International JP331283](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_bmi_British_Midland_International_JP331283.jpg) | Dale Coleman | GFDL 1.2 |
+| [Airbus A320-232, bmi British Midland International JP331286](https://commons.wikimedia.org/wiki/File:Airbus_A320-232,_bmi_British_Midland_International_JP331286.jpg) | Dale Coleman | GFDL 1.2 |
+| [Airbus A320 EC-KNM Iberia cockpit (6211312673)](https://commons.wikimedia.org/wiki/File:Airbus_A320_EC-KNM_Iberia_cockpit_(6211312673).jpg) | Curimedia | CC BY 2.0 |
+| [Airbus A320 Vueling EC-HHA](https://commons.wikimedia.org/wiki/File:Airbus_A320_Vueling_EC-HHA.jpg) | Curimedia | CC BY 2.0 |
+| [Airbus A320 pilot in the flight deck (6768127977)](https://commons.wikimedia.org/wiki/File:Airbus_A320_pilot_in_the_flight_deck_(6768127977).jpg) | Jetstar Airways from Melbourne, Australia | CC BY-SA 2.0 |
+| [CP MCDU](https://commons.wikimedia.org/wiki/File:CP_MCDU.jpg) | Christoph Paulus | Public domain |
+| [Cabina de un Airbus 320, aeropuerto de Arlanda](https://commons.wikimedia.org/wiki/File:Cabina_de_un_Airbus_320,_aeropuerto_de_Arlanda.jpg) | ProtoplasmaKid | CC BY-SA 4.0 |
+| [Cockpit View PR-AVP A320-214 msn 4891 (6349154954)](https://commons.wikimedia.org/wiki/File:Cockpit_View_PR-AVP_A320-214_msn_4891_(6349154954).jpg) | Joao Carlos Medau from Campinas, Brazil | CC BY 2.0 |
+| [Cockpit detail, ready for start (5669632616)](https://commons.wikimedia.org/wiki/File:Cockpit_detail,_ready_for_start_(5669632616).jpg) | Curimedia | CC BY 2.0 |
+| [Cockpit of Airbus A320-211 Air France (F-GFKH)](https://commons.wikimedia.org/wiki/File:Cockpit_of_Airbus_A320-211_Air_France_(F-GFKH).jpg) | Louis from Paris, France | CC BY-SA 2.0 |
+| [Cockpit of Kam Air Airbus A320](https://commons.wikimedia.org/wiki/File:Cockpit_of_Kam_Air_Airbus_A320.jpeg) | UR-SDV | GFDL |
+| [EZY nose close up](https://commons.wikimedia.org/wiki/File:EZY_nose_close_up.jpg) | PierreSelim | CC BY 3.0 |
+| [Final runway 02, Night Procedures (5668883239)](https://commons.wikimedia.org/wiki/File:Final_runway_02,_Night_Procedures_(5668883239).jpg) | Curimedia | CC BY 2.0 |
+| [Flight Controls Check (6544305263)](https://commons.wikimedia.org/wiki/File:Flight_Controls_Check_(6544305263).jpg) | Joao Carlos Medau from Campinas, Brazil | CC BY 2.0 |
+| [Flight Deck (5669063517)](https://commons.wikimedia.org/wiki/File:Flight_Deck_(5669063517).jpg) | Curimedia | CC BY 2.0 |
+| [Flight Deck (5669063983)](https://commons.wikimedia.org/wiki/File:Flight_Deck_(5669063983).jpg) | Curimedia | CC BY 2.0 |
+| [HA-LYN kokpit](https://commons.wikimedia.org/wiki/File:HA-LYN_kokpit.jpg) | Kudak | CC BY-SA 4.0 |
+| [Main panel taxi with one-engine (5669062307)](https://commons.wikimedia.org/wiki/File:Main_panel_taxi_with_one-engine_(5669062307).jpg) | Curimedia | CC BY 2.0 |
+| [Overhead panel detail Airbus A320 (5669634612)](https://commons.wikimedia.org/wiki/File:Overhead_panel_detail_Airbus_A320_(5669634612).jpg) | Curimedia | CC BY 2.0 |
+| [Panel detail (5669455384)](https://commons.wikimedia.org/wiki/File:Panel_detail_(5669455384).jpg) | Curimedia | CC BY 2.0 |
+| [А319.А320.А321](https://commons.wikimedia.org/wiki/File:%D0%90319.%D0%90320.%D0%90321.jpg) | Palach195 | CC BY-SA 3.0 |
+| [Airbus A321-200 Almasria SU-TCP. Moscow 31.07.2025](https://commons.wikimedia.org/wiki/File:Airbus_A321-200_Almasria_SU-TCP._Moscow_31.07.2025.jpg) | SmallSonMarex | CC0 |
+| [Airbus A321 Flyone Armenia. Moscow 31.07.2025](https://commons.wikimedia.org/wiki/File:Airbus_A321_Flyone_Armenia._Moscow_31.07.2025.jpg) | SmallSonMarex | CC0 |
+| [Close up A321 windows (8144984546)](https://commons.wikimedia.org/wiki/File:Close_up_A321_windows_(8144984546).jpg) | Angelo DeSantis from Berkeley, US | CC BY 2.0 |
+| [D-AIRN AIRCRAFT Airbus A321-131 -1a](https://commons.wikimedia.org/wiki/File:D-AIRN_AIRCRAFT_Airbus_A321-131_-1a.jpg) | Sg1959 | CC BY-SA 4.0 |
+| [D-AISV AIRCRAFT Airbus A321-231 (1)](https://commons.wikimedia.org/wiki/File:D-AISV_AIRCRAFT_Airbus_A321-231_(1).jpg) | Sg1959 | CC BY-SA 4.0 |
+| [IndiGo A321 VT-IMG at Colombo](https://commons.wikimedia.org/wiki/File:IndiGo_A321_VT-IMG_at_Colombo.jpg) | Zarniwoop und Zarquon | CC BY-SA 4.0 |
+| [Lufthansa Airbus A321 Retrojet](https://commons.wikimedia.org/wiki/File:Lufthansa_Airbus_A321_Retrojet.jpg) | Lh Boeing 727 | CC BY-SA 4.0 |
+| [RP-C4114 MNL (005) (CFM56-5B engine) 2023-08-05](https://commons.wikimedia.org/wiki/File:RP-C4114_MNL_(005)_(CFM56-5B_engine)_2023-08-05.jpg) | LMP 2001 | CC BY-SA 4.0 |
+| [SINGAPORE MARCH 2004 VIETNAM AIRLINES AIRBUS A321 VN-A342](https://commons.wikimedia.org/wiki/File:SINGAPORE_MARCH_2004_VIETNAM_AIRLINES_AIRBUS_A321_VN-A342.jpg) | simon butler | CC BY 2.0 |
+| [Thai Vietjet HS-VKJ A321-211](https://commons.wikimedia.org/wiki/File:Thai_Vietjet_HS-VKJ_A321-211.jpg) | Alec Wilson | CC BY-SA 2.0 |
+| [Wing.slat.600pix](https://commons.wikimedia.org/wiki/File:Wing.slat.600pix.jpg) |  | Public domain |
+| [Airbus A321-111 (cn 541, HB-IOF) 2024-09-03 Andre Gerwing Collection ID 021949](https://commons.wikimedia.org/wiki/File:Airbus_A321-111_(cn_541,_HB-IOF)_2024-09-03_Andre_Gerwing_Collection_ID_021949.jpg) | André Gerwing | CC BY-SA 4.0 |
+| [Airbus A321 wingtip fence](https://commons.wikimedia.org/wiki/File:Airbus_A321_wingtip_fence.jpg) | 4300streetcar | CC BY 4.0 |
+| [D-AIRO 220709D (6726108693)](https://commons.wikimedia.org/wiki/File:D-AIRO_220709D_(6726108693).jpg) | Eric Salard | CC BY-SA 2.0 |
+| [Finnair Airbus A321 OH-LZF Oslo Gardermoen 2024 (01)](https://commons.wikimedia.org/wiki/File:Finnair_Airbus_A321_OH-LZF_Oslo_Gardermoen_2024_(01).jpg) | Bahnfrend | CC BY-SA 4.0 |
+| [Finnair Airbus A321 OH-LZF Oslo Gardermoen 2024 (02)](https://commons.wikimedia.org/wiki/File:Finnair_Airbus_A321_OH-LZF_Oslo_Gardermoen_2024_(02).jpg) | Bahnfrend | CC BY-SA 4.0 |
+| [N102DN - Airbus A321-211 - Delta Air Lines](https://commons.wikimedia.org/wiki/File:N102DN_-_Airbus_A321-211_-_Delta_Air_Lines.jpg) | Colin Brown | CC BY 2.0 |
+
 ## Ước lượng, không có nguồn
 - Hệ số khí động, mô men quán tính, đường cong lực đẩy theo độ cao: tự chỉnh để khớp với tốc độ, góc ngóc và suất tiêu thụ thường thấy của cỡ máy bay này. Không phải số liệu nhà sản xuất.
 - Tốc độ V1, VR, V2 và VREF tính theo công thức riêng từ khối lượng, flap, nhiệt độ và độ cao. Không phải bảng tính năng thật.

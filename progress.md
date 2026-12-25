@@ -144,3 +144,25 @@ Năm điểm của bước 1 đã được duyệt: A321-211 với CFM56-5B3/P, 
 2. `npm test` tự chia phần chạy song song: khoảng 30 giây khi CPU chạy đủ tốc độ, tới 210 giây khi CPU tự hãm.
 3. Đụng tới mã chung thì chạy `tools/golden.mjs so` cho đủ ba ca.
 4. Nguồn đã tải nằm trong `data/raw/a321/` (git bỏ qua). Đừng xoá `data/raw` khi chưa làm xong máy mới.
+
+## Nâng độ giống thật buồng lái và thân Hạc 220
+
+Vòng chấm 1 (trước khi sửa). Cột 1 mình tự chấm, cột 2 do một agent mới chấm độc lập, lấy điểm thấp hơn.
+
+| Buồng lái | Tự | Độc lập | Lấy | | Thân | Tự | Độc lập | Lấy |
+|---|---|---|---|---|---|---|---|---|
+| Khối, tỉ lệ | 5 | 5 | 5 | | Mũi, kính lái | 5 | 4 | 4 |
+| Khung kính | 5 | 4 | 4 | | Tỉ lệ thân | 6 | 7 | 6 |
+| Bảng chính | 6 | 6 | 6 | | Cửa, cửa sổ | 5 | 5 | 5 |
+| FCU | 5 | 5 | 5 | | Cánh | 6 | 5 | 5 |
+| Bệ giữa | 5 | 5 | 5 | | Đầu cánh | 4 | 5 | 4 |
+| Cần ga, bánh trim | 3 | 3 | 3 | | Động cơ | 5 | 5 | 5 |
+| Bảng trần | 5 | 5 | 5 | | Càng | 4 | 3 | 3 |
+| Ghế | 3 | 3 | 3 | | Đuôi | 6 | 6 | 6 |
+| Sidestick | 6 | 5 | 5 | | Vật liệu | 6 | 5 | 5 |
+| Màu | 4 | 5 | 4 | | Nước sơn | 7 | 6 | 6 |
+| Vật liệu | 5 | 4 | 4 | | | | | |
+| Chữ nhãn | 6 | 5 | 5 | | | | | |
+| Ánh sáng | 4 | 4 | 4 | | | | | |
+
+Đợt sửa buồng lái: đặt lại mắt, ô kính, đường bao mũi theo bản vẽ hãng (mắt cách mũi 2,41 m); bảng chính hạ thấp nằm dưới mái che, dải FCU nhô về phía phi công và chạy hết bề ngang; trần, vách, khung kính xanh xám; bảng trần có dầm đen, đường sơ đồ xanh lá, nắp đỏ; cần ga, bánh trim, ghế, sidestick, bàn đạp dựng lại; núm xám nhạt; đêm có chữ hổ phách và ánh hắt. Mã nút không đổi, trỏ chuột 420/420 và 294/294.

@@ -479,7 +479,7 @@ Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR
 | `clrR` | ECP CLR phải | như trên | như CLR trái | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ |
 | `rcl` | ECP RCL | như trên | Gọi lại lỗi đã xoá. Không có lỗi: NORMAL trong 5 giây (K) | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ |
 | `sts` | ECP STS | như trên | Mở trang STATUS | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ |
-| `emerCanc` | ECP EMER CANC, có nắp | như trên | Tắt âm và đèn đang kêu. Với lỗi hổ phách: tắt hẳn tới hết chuyến | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ |
+| `emerCanc` | ECP EMER CANC, có nắp | như trên | Tắt âm và đèn đang kêu. Với lỗi hổ phách: tắt hẳn tới hết chuyến, giữ RCL 3 giây thì trả lại (chưa đối chiếu) | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ |
 | `toCfg` | ECP TO CONFIG | như trên | Thử cấu hình cất cánh như lúc đẩy ga | - | CLR sáng khi còn việc | P2, P7, X | M, B | Khá | đủ | đủ |
 | `ecpBrt` | Hai núm sáng UPPER, LOWER | - | Độ sáng ECAM. Tắt màn trên: ảnh nhảy xuống dưới | - | - | P2 | B | Vừa | đủ | đủ |
 | `dfdrEvent` | DFDR EVENT, bệ giữa | - | Đánh dấu băng ghi | - | - | - | B | Vừa | giản lược (ghi vào nhật ký chấm điểm) | giản lược |

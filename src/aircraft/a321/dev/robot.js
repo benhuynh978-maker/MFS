@@ -88,7 +88,7 @@ export class Robot {
     // Chạm bánh rồi: đảo chiều, giữ tim, giảm tốc
     if (f.touch && !g.flag.vacated && env.onGround) {
       this.tdT ??= sim.time; m.roll = rol(0); this.fl = Math.max(-1, (this.fl ?? f.pitch) - 1.5 * dt); m.pitch = env.iasKt > 60 ? clamp((this.fl - f.pitch) * .1 - f.w[1] * .8, -.5, .5) : 0; m.yaw = clamp(wrap180(L.trueBrg - c * .4 - f.hdg) * .15 - f.w[2] * 2, -1, 1);
-      if (kt > 70) { if (sw.thr1 < .5) { set('rev1', 'UP'); set('rev2', 'UP'); } this.thr(sw.rev1 === 'UP' ? -20 : 0, dt, 60); } else if (kt > 40) this.thr(sw.rev1 === 'UP' ? -4 : 0, dt); else if (sw.rev1 === 'UP') { this.thr(0, dt); if (sw.thr1 > -.5) { set('rev1', 'DOWN'); set('rev2', 'DOWN'); } } this.brake(kt < 60 && kt > 18 ? .22 : 0); if (af.engaged && this.every('disc', 1)) D('apDiscL');
+      if (kt > 70) { if (sw.thr1 < .5) { set('rev1', 'UP'); set('rev2', 'UP'); } this.thr(sw.rev1 === 'UP' ? -20 : 0, dt, 60); } else if (kt > 40) this.thr(sw.rev1 === 'UP' ? -4 : 0, dt); else if (sw.rev1 === 'UP') { this.thr(0, dt); if (sw.thr1 > -.5) { set('rev1', 'DOWN'); set('rev2', 'DOWN'); } } this.brake(kt < 60 && kt > 18 ? .32 : 0); if (af.engaged && this.every('disc', 1)) D('apDiscL');
     }
   }
 }

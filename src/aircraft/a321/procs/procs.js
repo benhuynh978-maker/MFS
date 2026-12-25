@@ -135,11 +135,12 @@ export const PHASES = [
     ['spl', 'GND SPLRS ARMED, NOSE ở T.O, RWY TURN ON', 'Không arm thì phải có đảo chiều tấm cản mới bung.', ['gndSplrs', 'noseLt', 'rwyTurn'], g => g.sw.gndSplrs === 'ARM' && g.sw.noseLt !== 'OFF', M({ gndSplrs: 'ARM', noseLt: 'TO', rwyTurn: 'ON' })],
     ['full', 'FLAPS 3, rồi FULL', 'Ổn định ở 1.000 ft: đúng VAPP, càng, flaps, ga không ở idle. Không ổn định thì TOGA, bay lại.', ['flapLever'], g => g.ac.surf.real === 'FULL' || g.sw.gpwsLdg3 === 'ON' && g.ac.surf.real === '3'],
     ['clr', 'Nhận lệnh hạ cánh', 'Không có câu "cleared to land" thì không được chạm bánh.', [], g => sec(g, 'LAND')],
+    ['memo', 'LDG MEMO: năm dòng đều xanh', 'Dưới 2.000 ft trên sân ECAM hiện LDG MEMO. Dòng nào còn xanh dương là còn việc. Đủ rồi mới đọc checklist.', [], g => g.ac.warn.memo.kind === 'LDG' || g.env.raFt < 800],
   ], check: 'landing' },
   { id: 'LANDING', name: 'Hạ cánh', steps: [
     ['man', 'Ngắt AP bằng nút đỏ trên sidestick, hoặc để tự hạ cánh', 'Lái tay thì ngắt trước độ cao tối thiểu. Muốn tự hạ thì FMA phải là CAT 3 và hai AP cùng nối.', ['apDiscL'], g => !g.af.engaged && g.env.raFt < 1500 || g.f.touch],
     ['flare', '30 ft: nâng mũi nhẹ. RETARD: hai cần ga về IDLE', 'Máy bay tự chúi xuống từ 50 ft nên phải giữ cần kéo nhẹ. Cần ga còn ở CL thì tấm cản không bung.', ['thr1', 'thr2'], g => !!g.f.touch],
-    ['rev', 'Đảo chiều hết cỡ, giảm tốc', 'Kéo lẫy, đưa cần về REV MAX. Dưới 70 kt về REV IDLE, dưới 40 kt thì đóng.', ['rev1', 'rev2'], g => g.f.touch && g.f.gs < 15],
+    ['rev', 'Đảo chiều hết cỡ, giảm tốc', 'Kéo lẫy, đưa cần về REV MAX. Dưới 70 kt về REV IDLE, dưới 40 kt thì đóng. Phanh tự động giữ tới dừng hẳn: đạp phanh một cái để nhả rồi mới lăn ra.', ['rev1', 'rev2'], g => g.f.touch && g.f.gs < 15],
     ['vac', 'Rời đường băng', 'Đạp phanh nhẹ để ngắt phanh tự động. Ra khỏi vạch chờ rồi mới làm việc khác.', [], g => g.flag.vacated],
   ] },
   { id: 'AFTER_LDG', name: 'Sau hạ cánh', steps: [

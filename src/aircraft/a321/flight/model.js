@@ -27,7 +27,7 @@ export class A321 extends Body {
     const qh = this.w[1] * MAC / (2 * Vs), ph = this.w[0] * B / (2 * Vs), rh = this.w[2] * B / (2 * Vs), gr = (s.gear[0] + s.gear[1] + s.gear[2]) / 3, lift = cl * (1 - .5 * s.spoiler - .55 * s.gs) + 4.6 * qh, md = Math.max(0, this.mach - .775);
     const cd = cd0(u) + .0405 * cl * cl * (1 - .33 * ge) + .018 * gr + .07 * s.spoiler + .055 * s.gs + 11 * md * md + .016 * iceW + over * 1.3 + .4 * be * be;
     const q = qb * S, ca = Math.cos(al), sa = Math.sin(al), Fa = [q * (lift * sa - cd * ca), q * (-.88 * be + .07 * sf.r * -1), q * (-lift * ca - cd * sa)];
-    const cm = cmF(u) - 1.5 * al - (this.cg - .25) * -5 * al + .065 * sw.pitchTrim * (au.ths || s.wowAny ? 1 : 1) + .85 * sf.e - 26 * qh - over * 1.5 + .04 * s.spoiler + .05 * s.gs;
+    const cm = cmF(u) - 1.5 * al - (this.cg - .25) * -5 * al + .065 * (this.ths = au.ths || s.wowAny || this.ths === undefined ? sw.pitchTrim : this.ths) + .85 * sf.e - 26 * qh - over * 1.5 + .04 * s.spoiler + .05 * s.gs;
     const Ma = [q * B * (-.10 * be - .47 * ph + .13 * rh + sf.a * (.045 + .03 * (s.spoilRoll ?? 1)) + .01 * sf.r + (over > 0 ? this.rnd() * .05 : 0)), q * MAC * cm, q * B * (.15 * be - .04 * ph - .22 * rh + .1 * sf.r - .003 * sf.a)];
     const E = ac.engines.map(e => e.thrust); Fa[0] += E[0] + E[1]; Ma[1] += (E[0] + E[1]) * 1.3; Ma[2] += (E[0] - E[1]) * 5.755; ac.alpha = this.alpha; ac.massKg = m; ac.decel = -(this.fwdAcc || 0); ac.dragDecel = this.otherDecel || 0;
     return { Fa, Ma, T: E, drag: q * cd };

@@ -32,7 +32,7 @@ export class Laws {
         this.push = st.p < -.03 ? (this.push || 0) + dt : 0; if (ap || st.p < -.5 || this.push > .5 || env.raFt < 50) this.hold = false; if (this.hold) flo(Math.min(nA, n0 + (tm - th) * .9 * Vg));
         // Quá tốc độ: tính trước 6 giây theo đà tăng hay giảm. Phần đà giảm là để hãm dao động, thiếu nó thì ghìm cần là mũi máy bay lên xuống mãi
         const vm = Math.min(x.fac?.vmo ?? 350, 350) + 6, ax = clamp(x.afs?.ax || 0, -6, 6) * 6, hot = Math.max(f.ias - vm, (f.mach - .83) * 550) + ax; if (hot > 0) A.spd = true; if (hot > -50) flo(n0 + clamp(hot * .04, -2, .75));
-      } else if (alt && law !== 'ALTN_NP') { const v = x.fac?.vls ?? 130; if (f.ias < v - 5 && !env.onGround) cap(n0 + (f.ias - v + 5) * .02 + Math.max(0, sp) * .5); if (f.ias > 345) flo(n0 + (f.ias - 345) * .01); }
+      } else if (alt && law !== 'ALTN_NP') { const v = x.fac?.vls ?? 130; if (f.ias < v - 5 && !env.onGround) cap(n0 + Math.max(-.25, (f.ias - v + 5) * .012) + Math.max(0, sp) * .6); /* chỉ gợi chúi nhẹ, người lái kéo là thắng */ if (f.ias > 345) flo(n0 + (f.ias - 345) * .01); }
       ac.alphaProt = A.aoa; this.nCmd = n; const qr = (n - cth * cph) * G / V + 0, er = (qr - q) + .9 * (n - f.nz) * G / V, k = 7.5; const raw = (k * er + this.I) * qs; capped = Math.abs(raw) > 1; if (!capped || Math.sign(er) !== Math.sign(this.I)) this.I = clamp(this.I + er * 10 * dt, -6, 6); const fly = clamp(raw, -1, 1); e = gnd * (1 - W) * (env.raFt < 50 ? 1 : 0) + fly * W;
     } else { this.flare = null; this.hold = false; this.I = clamp(this.surfE(f) / qs, -1, 1) * 0; ac.alphaProt = false; }
     if (env.onGround) this.fl0 = undefined;

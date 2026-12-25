@@ -28,7 +28,8 @@ export class Engine {
     if (q && this.fadec) {
       q.t += dt; const bad = (why) => { this.lit = false; q.t = 0; if (q.st === 'man') { this.seq = null; this.startFault = why; } else if (q.n >= 2) { q.st = 'dead'; this.startFault = why; ac.note('startFail' + k); } else { q.st = 'dry'; q.n++; this.startWhy = why; } };
       if (q.st === 'crank' || q.st === 'man') {
-        open = q.st === 'man' ? man : true; const auto = q.st === 'crank'; if (this.n2 > 16 || this.lit || !auto) ign = q.n > 1 || !auto ? 'AB' : this.i ? 'B' : 'A'; fuelOn = auto ? this.n2 > 22 || this.lit : true;
+        open = q.st === 'man' ? man : true; const auto = q.st === 'crank'; if (this.n2 > 16 || this.lit || !auto) ign = q.n > 1 || !auto ? 'AB' : this.i ? 'B' : 'A'; fuelOn = auto ? this.n2 > (env.onGround ? 22 : 17) || this.lit : true; // trên không gió đủ quay máy từ khoảng 240 kt, ngưỡng chưa đối chiếu
+       
         if (!this.lit && fuelOn && ign && this.n2 > 9) { q.f = (q.f || 0) + dt; if (q.f > 2.5 && fuel.src[this.i] && !fail.has('ign' + k)) { this.lit = true; this.litN2 = this.n2; q.f = 0; q.l = 0; } else if (q.f > 15) bad('NO LIGHT UP'); }
         if (this.lit) q.l = (q.l || 0) + dt; if (this.lit && this.egt > 725 && env.onGround) { if (auto) bad('EGT OVERLIMIT'); else { ac.fault('hotStart' + k); } } else if (auto && !this.lit && q.t > 55 || this.lit && q.l > 75 && this.n2 < 50) bad(duct < 22 ? 'START AIR LOW' : 'HUNG START');
         if (this.n2 >= 50) { this.seq = null; ac.note('started' + k); if (sw['manStart' + k] === 'ON') sw['manStart' + k] = 'OFF'; }
@@ -47,7 +48,7 @@ export class Engine {
   dynamics(ac, env, dt, duct, k) {
     const { sw } = ac, x = Math.sqrt(th(env.oatC, env.mach || 0)), motor = this.startValve > .5 ? clamp((duct - 8) * .98, 0, 31) : 0, wm2 = env.onGround ? 0 : clamp(env.iasKt / 14, 0, 26), wm1 = env.onGround ? 0 : env.iasKt / 9;
     if (this.lit) {
-      if (this.n2 < 59.5) { const as = clamp((motor - 8) / 20, 0, 1); this.n2 = Math.min(60.5, this.n2 + (this.n2 < 50 ? .25 + 1.35 * as : 1.5) * dt); this.n1 = lag(this.n1, clamp((this.n2 - 19) * .47, 1, 19.4), 1.4, dt); const slow = this.n2 < 50 ? (1 - as) * 330 : 0; this.egt = lag(this.egt, (this.n2 < 45 ? 610 : 500) + slow + Math.max(0, 22 - (this.litN2 ?? 22)) * 30, 6, dt); this.ff = lag(this.ff, 240, 1.4, dt); }
+      if (this.n2 < 59.5) { const as = Math.max(clamp((motor - 8) / 20, 0, 1), clamp((wm2 - 12) / 12, 0, 1)); this.n2 = Math.min(60.5, this.n2 + (this.n2 < 50 ? .25 + 1.35 * as : 1.5) * dt); this.n1 = lag(this.n1, clamp((this.n2 - 19) * .47, 1, 19.4), 1.4, dt); const slow = this.n2 < 50 ? (1 - as) * 330 : 0; this.egt = lag(this.egt, (this.n2 < 45 ? 610 : 500) + slow + Math.max(0, 22 - (this.litN2 ?? 22)) * 30, 6, dt); this.ff = lag(this.ff, 240, 1.4, dt); }
       else {
         const tg = this.n1Cmd - this.ice * 6, f = clamp((this.n1 - 18) / 80, 0, 1); this.n1 = toward(this.n1, tg, dt * (tg > this.n1 ? 2.4 + 21 * f : 5 + 14 * f)); this.n2 = lag(this.n2, N2(this.n1 / x) * (.6 + .4 * x), .8, dt); this.egt = lag(this.egt, EGT(this.n1 / x / 97) + (env.oatC - 15) * 2 + (this.lim === 'TOGA' ? 0 : 0), 3, dt);
         const F = Math.max(0, thrustOf(this.n1, env)); this.ff = lag(this.ff, 175 * (.45 + .55 * rho(env.altFt)) + F * (.0345 + .034 * (env.mach || 0)), .8, dt);

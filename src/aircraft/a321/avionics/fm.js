@@ -63,8 +63,11 @@ export class Fm {
   climbCap() { let m = null; for (let i = this.idx; i < this.legs.length; i++) { const l = this.legs[i]; if (l.gap || l.via !== this.route.sid) break; if (l.alt && l.alt[0] !== '+') m = Math.min(m ?? 1e9, l.alt[1]); } return m; }
   // ---- Tốc độ managed ----
   econ(p) { const c = this.ci ?? 30; return p === 'clb' ? { spd: Math.round(clamp(278 + c * .5, 270, 330)), mach: .76 } : p === 'des' ? { spd: Math.round(clamp(270 + c * .5, 260, 320)), mach: .76 } : { spd: Math.round(clamp(282 + c * .45, 270, 330)), mach: +clamp(.76 + c * .0004, .76, .8).toFixed(3) }; }
+  // Trần nên bay theo cân nặng, ước lượng, chưa đối chiếu
+  opt(m) { return Math.min(39100, Math.round((54500 - m * .27) / 100) * 100); } recMax(m) { return Math.min(39100, this.opt(m) + 2200); }
   managed(f, ac, env, fac) {
     const alt = f.h / FT, P = this.ph, leg = this.legs[this.idx], cst = leg?.spd && !leg.gap && ['CLIMB', 'TAKEOFF', 'DESCENT'].includes(P) ? leg.spd : 999, conf = ac.surf.real; if (P === 'APPROACH') return this.apprSpeed(ac, f, fac, conf); if (P === 'GO AROUND') return conf === '0' || alt > (this.ga.acc ?? this.destElev() + 1500) ? greenDot(f.mass) : conf === '1' ? fac.s : fac.f;
+    if (this.eo && ['CLIMB', 'CRUISE'].includes(P)) return greenDot(f.mass); // còn một máy thì về green dot, tới khi bấm EO CLR
     const [ls, la] = P === 'DESCENT' ? this.lim.des : this.lim.clb, e = this.econ(P === 'DESCENT' ? 'des' : P === 'CRUISE' ? 'crz' : 'clb'), pre = P === 'CLIMB' ? this.sel.clb : P === 'DESCENT' ? this.sel.des : null; let v = pre ?? e.spd; if (P === 'DESCENT' ? alt < la + 350 : alt < la) v = Math.min(v, P === 'DESCENT' ? ls : ls); return Math.min(v, cst);
   }
   apprSpeed(ac, f, fac, conf) { const last = conf === this.appr.conf || conf === 'FULL'; if (last && ac.surf.gearDown) return this.gsMini(f, fac); return conf === '0' ? fac.gd : conf === '1' || conf === '1+F' ? fac.s : Math.max(fac.f, this.vappNow(fac)); }
@@ -97,6 +100,7 @@ export class Fm {
     ac.fm.destElev = this.destElev(); ac.fm.flex = this.to.flex; ac.fm.v2 = this.to.v2; ac.fm.posInit = this.posInit; ac.fm.ldgConf = this.appr.conf; ac.fm.check = true; this.gpsPrimary = this.posInit && ac.adirs.some(a => a.nav);
     // Tự dò ILS: sân đi khi còn dưới đất, sân đến khi gần
     if (this.radio.auto && ac.elec.acEss) { const dep = this.ph === 'PREFLIGHT' || this.ph === 'TAKEOFF', r = dep ? AIRPORTS[this.route.from]?.runways[this.route.depRwy] : AIRPORTS[this.route.to]?.runways[APPR[this.route.appr]?.rwy], q = this.radio.ils ?? r?.ils?.freq; if (q && (dep || dg < 160 * NM)) for (const i of [0, 1]) if (Math.abs(radios.nav[i].act - q) > .003) { radios.nav[i].act = q; radios.crs[i] = r?.ils?.crs ?? radios.crs[i]; } this.ilsOn = q && (dep || dg < 160 * NM) ? q : null; }
+    const one = ac.engines.filter(e => e.running).length === 1; if (!one) this.eoClr = false; this.eo = one && !env.onGround && !this.eoClr; if (this.crz && this.crz > this.recMax(this.gw(ac) ?? f.mass) + 50) this.say('CRZ ABOVE MAX FL'); else this.unsay('CRZ ABOVE MAX FL');
     const A = this.ph; if (!env.onGround || ac.engines.some(e => e.running)) { if (!this.w.zfw) this.say('INITIALIZE WEIGHT/CG'); else this.unsay('INITIALIZE WEIGHT/CG'); } if (['CRUISE', 'DESCENT'].includes(A) && dg < 180 * NM && !this.appr.qnh) this.say('ENTER DEST DATA'); else this.unsay('ENTER DEST DATA'); if (this.w.zfw && !env.onGround && this.efob(ac, f) < this.minDest()) this.say('DEST EFOB BELOW MIN'); else this.unsay('DEST EFOB BELOW MIN'); if (A === 'CRUISE' && this.prof && dg < this.prof.tod - 1 * NM) this.decelMsg = true; else this.decelMsg = false;
   }
 }

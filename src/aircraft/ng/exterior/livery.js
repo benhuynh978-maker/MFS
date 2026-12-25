@@ -1,9 +1,6 @@
 // Sơn Sao La Airways: vẽ bằng canvas. Kích thước theo mét trên thân, mỗi bên một nửa.
-import * as THREE from 'three'; import { canvasTex } from '../../../world/kit.js';
-export const COL = { green: '#0d4438', deep: '#08302a', gold: '#dca046', cream: '#f3eee2', red: '#a43c28' };
+import * as THREE from 'three'; import { canvasTex } from '../../../world/kit.js'; import { COL, horns } from '../../../world/brand.js'; export { COL, horns };
 export const FL = 39.5, R = 1.95;
-// Cặp sừng sao la: hai đường cong dài gần song song. x,y,h: gốc và chiều cao
-export function horns(c, x, y, h, col = COL.gold) { c.save(); c.translate(x, y); c.scale(h / 100, h / 100); c.fillStyle = col; for (const [dx, k] of [[0, 1], [15, 0.93]]) { c.beginPath(); c.moveTo(dx, 0); c.bezierCurveTo(dx + 4 * k, -38 * k, dx + 20 * k, -74 * k, dx + 52 * k, -100 * k); c.bezierCurveTo(dx + 29 * k, -70 * k, dx + 15 * k, -36 * k, dx + 11, 0); c.closePath(); c.fill(); } c.beginPath(); c.moveTo(-1, 5); c.lineTo(28, 5); c.bezierCurveTo(27, 15, 22, 25, 11, 34); c.bezierCurveTo(6, 25, 1, 15, -1, 5); c.closePath(); c.fill(); c.restore(); }
 const SX = 8192 / FL, SY = 2048 / (2 * Math.PI * R);
 // side: +1 bên phải (mũi ở bên phải người xem), -1 bên trái. Toạ độ: s mét từ mũi, q mét cung tính từ ngang thân, dương lên trên
 export const frame = (c, side, fn) => { c.save(); if (side > 0) { c.translate(0, 2048 - 2048 * 0.25); c.scale(SX, -SY); } else { c.translate(0, 2048 * 0.25); c.scale(SX, SY); } fn(side); c.restore(); };

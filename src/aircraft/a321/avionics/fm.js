@@ -9,13 +9,13 @@ export class Fm {
   constructor() {
     this.route = blank(); this.tmp = null; this.sec = null; this.legs = []; this.idx = 1; this.fromPt = null; this.passed = []; this.flt = ''; this.ci = null; this.crz = null; this.crzTemp = null; this.tropo = 36090; this.posInit = false; this.ph = 'PREFLIGHT'; this.msgs = []; this.act = null;
     this.w = { zfw: null, zfwcg: null, block: null, taxi: 200, rsv: 5, altn: 1450, final: 1150, trip: null }; this.to = { v1: null, vr: null, v2: null, flaps: null, ths: null, flex: null, thrRed: 1500, acc: 1500, eoAcc: 1500, trans: 13000, shift: null };
-    this.appr = { qnh: null, temp: null, wdir: null, wspd: null, trans: 13000, vapp: null, mda: null, dh: null, conf: 'FULL' }; this.ga = { thrRed: null, acc: null, eoAcc: null }; this.sel = { clb: null, crz: null, des: null }; this.lim = { clb: [250, 10000], des: [250, 10000] }; this.radio = { ils: null, vor1: null, vor2: null, auto: true }; this.hold = null; this.prof = null; this.tP = 0; this.rwyChk = false; this.gpsPrimary = false; this.descRate = 350; this.wind = []; this.decelMsg = false;
+    this.appr = { qnh: null, temp: null, wdir: null, wspd: null, trans: 13000, vapp: null, mda: null, dh: null, conf: 'FULL' }; this.ga = { thrRed: null, acc: null, eoAcc: null }; this.sel = { clb: null, crz: null, des: null }; this.lim = { clb: [250, 10000], des: [250, 10000] }; this.radio = { ils: null, vor1: null, vor2: null, auto: true }; this.hold = null; this.prof = null; this.tP = 0; this.rwyChk = false; this.gpsPrimary = false; this.descRate = 350; this.wind = []; this.decelMsg = false; this.hush = new Set();
   }
   // Tên pha mà mã chung hiểu
   get phase() { return { PREFLIGHT: 'PRE', TAKEOFF: 'TO', CLIMB: 'CLB', CRUISE: 'CRZ', DESCENT: 'DES', APPROACH: 'DES', 'GO AROUND': 'DES', DONE: 'DES' }[this.ph]; }
   get apprRef() { return { vref: this.appr.vapp ?? this.vappCalc, flaps: this.appr.conf }; }
   // ---- Tin nhắn ---- loại 2 do tình hình, xếp hàng, tối đa 5
-  say(t, amber = true) { if (this.msgs.some(m => m.t === t)) return; this.msgs.push({ t, amber }); if (this.msgs.length > 5) this.msgs.shift(); } unsay(t) { this.msgs = this.msgs.filter(m => m.t !== t); }
+  say(t, amber = true) { if (this.msgs.some(m => m.t === t) || this.hush.has(t)) return; this.msgs.push({ t, amber }); if (this.msgs.length > 5) this.msgs.shift(); } unsay(t) { this.hush.delete(t); this.msgs = this.msgs.filter(m => m.t !== t); } drop() { const m = this.msgs.shift(); if (m) this.hush.add(m.t); return !!m; } // xoá tay thì không báo lại tới khi tình hình đổi
   // ---- Đường bay ----
   build(r = this.route) {
     const ap = AIRPORTS[r.from], ds = AIRPORTS[r.to]; if (!ap || !ds) return []; const L = []; let gap = false;
@@ -28,7 +28,7 @@ export class Fm {
   }
   // Sửa thì vào bản tạm (vàng), INSERT mới thành thật. Chưa có đường bay thì ghi thẳng.
   edit(fn) { this.tmp ||= { route: structuredClone(this.route), legs: structuredClone(this.legs), idx: this.idx, fromPt: this.fromPt }; fn(this.tmp); return true; }
-  setRoute(o) { return this.edit(t => { Object.assign(t.route, o); const old = t.legs; t.legs = this.build(t.route); const cur = old[t.idx]?.id, k = t.legs.findIndex(l => l.id === cur); t.idx = k > 0 ? k : 1; }); }
+  setRoute(o) { return this.edit(t => { Object.assign(t.route, o); const old = t.legs; t.legs = this.build(t.route); const cur = old[t.idx]?.id, k = this.ph === 'PREFLIGHT' ? 1 : t.legs.findIndex(l => l.id === cur); t.idx = k > 0 ? k : 1; }); }
   direct(o) { Object.assign(this.route, o); this.legs = this.build(); this.idx = 1; this.tmp = null; this.act = this.legs.length > 1 ? this.route : null; }
   erase() { this.tmp = null; } insert() { const t = this.tmp; if (!t) return false; if (t.route.depRwy !== this.route.depRwy && this.to.v2) { this.say('CHECK TAKEOFF DATA'); } this.route = t.route; this.legs = t.legs; this.idx = clamp(t.idx, 1, Math.max(1, t.legs.length - 1)); this.fromPt = t.fromPt; this.tmp = null; this.act = this.route; this.prof = null; return true; }
   clearLeg(i, L = this) { return this.edit(t => { const l = t.legs[i]; if (!l) return; if (l.gap) l.gap = false; else if (i > 0 && i < t.legs.length - 1) { t.legs.splice(i, 1); if (t.legs[i]) t.legs[i].gap = i > t.idx || t.legs[i].gap; if (i < t.idx) t.idx--; } }); }

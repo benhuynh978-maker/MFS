@@ -3,7 +3,7 @@ import { Aircraft, defaultEnv } from './systems/aircraft.js'; import { A321 } fr
 import { FIX } from '../../avionics/navdata.js'; import { FT, KT } from '../../flight/geo.js';
 const hot = g => g.ac.engines.some(e => e.running);
 export const P = {
-  id: 'a321', name: 'Hạc 220', Deck, Robot, PHASES, CHECK, load, perf, geom: { nose: 15.55, base: 16.9, tail: 9.7, clear: -24, sit: 3.33, main: [1.35, 3.8] },
+  id: 'a321', name: 'Hạc 220', Deck, Robot, PHASES, CHECK, load, perf, geom: { nose: 15.55, base: 16.9, tail: 9.7, clear: -24, sit: 3.33, main: [1.35, 3.8], line: 1 }, boQua: true, // bước không áp dụng cho chuyến này thì không giữ pha lại
   make(s, ground) {
     s.ac = new Aircraft(); s.env = defaultEnv(); s.f = new A321(s.ac, ground); s.fmc = s.fm = new Fm(); s.af = s.afs = new Afs(); s.efis = new Efis(); s.laws = new Laws(); s.cdu = new Mcdu(s, 1); s.cdu2 = new Mcdu(s, 2); s.clock = () => s.utc ?? (8.5 + s.time / 3600 + 17) % 24;
     // Khung dùng chung mỗi nhịp, thêm phần riêng của máy bay này

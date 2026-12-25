@@ -1,6 +1,6 @@
 // Chữ trên các ô số: FCU, QNH, vô tuyến, phát đáp, đồng hồ, ắc quy, trim hướng, ADIRS. Chuỗi trả về cũng là khoá để biết khi nào cần vẽ lại.
 import { FT, KT, wrap360 } from '../../../flight/geo.js';
-const p = (v, n) => String(Math.round(v)).padStart(n, '0'), AMB = '#ffb347', LCD = '#ffcf8a', GRN = '#7dff9a';
+const p = (v, n) => String(Math.round(v)).padStart(n, '0'), AMB = '#ffb347', LCD = '#ffa63c', GRN = '#7dff9a';
 const MAN = new Set(['CLB', 'DES', 'ALT CST', 'ALT CST*', 'G/S', 'G/S*', 'LAND', 'FLARE', 'ROLL OUT', 'FINAL']);
 const held = {}; // giờ đang giữ khi núm đồng hồ ở SET
 export function ledText(a, s, deck, t) {
@@ -25,5 +25,7 @@ function adirs(s, w, e) {
 export function ledDraw(c, a, t, w, h) {
   if (!t) return; const T = (s, x, y, z, al = 'center', col = LCD) => { c.font = `700 ${z}px "B612 Mono"`; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y, w - 4); };
   if (a.f) { const [l, v, d] = t.split(';'); if (a.id === 'fcuMid') { T(l, w * .5, h * .27, h * .44); T(v, w * .5, h * .75, h * .44); return; } if (/^baro/.test(a.id)) { if (l) T(l, w * .34, h * .16, h * .28); T(v, w / 2, h * (l ? .64 : .54), h * .66); return; } T(l, w * .04, h * .15, h * .26, 'left'); T(v, w * .46, h * .65, h * .68); if (+d) { c.fillStyle = LCD; c.beginPath(); c.arc(w * .92, h * .66, h * .13, 0, 7); c.fill(); } return; }
+  // Đồng hồ ba cửa sổ: bấm giờ, giờ UTC, giờ trôi qua
+  if (a.id === 'clock') { const [v, q] = t.split(';'), g = '#b9f5cf', cell = (y, z) => { c.fillStyle = '#0c1310'; c.fillRect(w * .06, y, w * .88, z); c.strokeStyle = '#4c565c'; c.lineWidth = 2.5; c.strokeRect(w * .06, y, w * .88, z); }; cell(h * .03, h * .27); cell(h * .36, h * .30); cell(h * .72, h * .25); if (/^CHR/.test(q)) T(q.slice(4), w / 2, h * .175, h * .22, 'center', g); T(v, w * .46, h * .52, h * .27, 'center', g); T(q === 'SET' ? 'SET' : 'UTC', w * .82, h * .52, h * .11, 'center', g); if (/^ET/.test(q)) T(q.slice(3), w / 2, h * .855, h * .20, 'center', g); return; }
   const col = a.col === 'a' ? AMB : a.col === 'g' ? GRN : a.id.startsWith('batV') ? GRN : '#e9efe9', l = t.split(';'); l.forEach((q, i) => T(q, a.id.startsWith('batV') ? w * .42 : w / 2, h * (i + .5) / l.length + 1, Math.min(h / l.length * .84, w / Math.max(q.length, 4) * 1.55), 'center', col)); if (a.id.startsWith('batV')) T('V', w - 8, h / 2, h * .5, 'center', col);
 }

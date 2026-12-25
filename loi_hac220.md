@@ -43,6 +43,7 @@ Mức: **nặng** là thấy ngay hoặc làm kẹt chuyến bay; **vừa** là 
 | # | Mức | Lỗi | Số đo, ảnh | Nguyên nhân | Cách sửa | Kiểm thử giữ lỗi |
 |---|---|---|---|---|---|---|
 | 25 | nặng | Kẹt hẳn ở pha hạ độ cao khi làm theo gợi ý | Đứng ở bước "Chuyển Liên Khương 118.4" từ giây 1593, chờ hơn 5 phút không qua | Gợi ý bảo đổi tần số ngay, nhưng đài cũ chỉ bàn giao dưới 17.500 ft; đổi sớm thì không nghe được lời bàn giao, kịch bản đứng luôn. Bốn lần chuyển đài đều có bẫy này | Chờ bàn giao xong gợi ý mới sáng nút; lỡ đổi sớm thì đài mới vẫn nhận, trừ 2 điểm | `a321_misc`, ca đổi tần số |
+| 26 | nặng | Hai màn ND đứng hình, trang báo lỗi liên tục | Lượt chơi lại, giây 79 | Do chính lần sửa 23: viền chữ dùng lệnh vẽ mà luồng vẽ phụ không ghi được. Kiểm thử cũ không thấy vì canvas giả nhận mọi lệnh | Thêm lệnh vào máy ghi | Canvas giả trong `a321_du.js` giờ chỉ nhận lệnh mà máy ghi thật có |
 
 Không coi là lỗi: đèn cảnh báo tắt không đọc được ban đêm; nắp FIRE che một phần nút AGENT (ảnh thật cũng vậy). Để lại vì nhẹ: mép đường lăn gãy khúc theo dữ liệu OSM, người và xe còn thô, chấm lặp trên bê tông.
 

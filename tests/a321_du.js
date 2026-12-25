@@ -1,9 +1,11 @@
 // Máy ghi chữ thay cho canvas, để kiểm thử đọc được màn hình Hạc 220 mà không cần trình duyệt.
 import * as D from '../src/aircraft/a321/cockpit/displays.js'; import * as K from '../src/aircraft/a321/cockpit/ecam.js'; import { COLS } from '../src/aircraft/a321/cockpit/draw.js';
+import { Recorder } from '../src/cockpit/recorder.js'; // máy ghi lệnh vẽ thật: lệnh nào nó không có thì trong game màn hình chết đứng
+const CO = new Set(Object.getOwnPropertyNames(Recorder.prototype));
 const NAME = Object.fromEntries(Object.entries(COLS).map(([k, v]) => [v, k]));
 export function canvas() {
   const out = [], bad = [], st = [], s = { fillStyle: '#000', strokeStyle: '#000', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'top', globalAlpha: 1 }, fix = (n, a) => { for (const v of a) if (typeof v === 'number' && !Number.isFinite(v)) bad.push(`${n}(${a.join()})`); };
-  const c = new Proxy(s, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? t => ({ width: String(t).length * 12 }) : k === 'save' ? () => { st.push({ ...s }); } : k === 'restore' ? () => { Object.assign(s, st.pop()); } : (...a) => { fix(String(k), a); if (k === 'fillText') { if (/NaN|undefined|Infinity|null/.test(a[0])) bad.push('chữ ' + a[0]); out.push([String(a[0]), NAME[s.fillStyle] || s.fillStyle]); } }, set: (o, k, v) => { o[k] = v; return true; } });
+  const c = new Proxy(s, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? t => ({ width: String(t).length * 12 }) : k === 'save' ? () => { st.push({ ...s }); } : k === 'restore' ? () => { Object.assign(s, st.pop()); } : typeof k === 'string' && !CO.has(k) ? (bad.push('máy ghi không có lệnh ' + k), () => {}) : (...a) => { fix(String(k), a); if (k === 'fillText') { if (/NaN|undefined|Infinity|null/.test(a[0])) bad.push('chữ ' + a[0]); out.push([String(a[0]), NAME[s.fillStyle] || s.fillStyle]); } }, set: (o, k, v) => { o[k] = v; return true; } });
   return { c, out, bad };
 }
 // Trả { t: các chữ, has(chữ, màu), bad }

@@ -2,9 +2,10 @@ import { LB } from './atmos.js';
 const A = 'amber', B = 'blue', G = 'green', R = 'red', W = 'white';
 // Mỗi đèn: [mã, màu, nhóm six-pack hoặc null, điều kiện, đèn mờ khi]
 export const GROUPS = ['FLT CONT', 'IRS', 'FUEL', 'ELEC', 'APU', 'OVHT/DET', 'ANTI-ICE', 'HYD', 'DOORS', 'ENG', 'OVERHEAD', 'AIR COND'];
-export function computeLights(ac, env) {
-  const { sw, elec: e, apu, fuel: f, engines: E, air, hyd: h, surf: s, ice, fire, irs } = ac, L = {};
-  const add = (id, col, grp, on, quiet) => { L[id] = { on: !!on && (on !== 'dim'), dim: on === 'dim', col, grp, quiet }; };   // quiet: đèn sáng nhưng chưa gọi MASTER CAUTION, chỉ hiện khi nhấn six-pack
+// Bảng đèn L được dùng lại từ khung này sang khung khác: hàm chạy 60 lần mỗi giây, tạo mới 150 đối tượng mỗi lần tốn gần nửa thời gian mô phỏng
+export function computeLights(ac, env, L = {}) {
+  const { sw, elec: e, apu, fuel: f, engines: E, air, hyd: h, surf: s, ice, fire, irs } = ac;
+  const add = (id, col, grp, on, quiet) => { const l = L[id]; if (!l) { L[id] = { on: !!on && (on !== 'dim'), dim: on === 'dim', col, grp, quiet }; return; } l.on = !!on && on !== 'dim'; l.dim = on === 'dim'; l.quiet = quiet; };   // quiet: đèn sáng nhưng chưa gọi MASTER CAUTION, chỉ hiện khi nhấn six-pack
   const lowOil = E.map(x => x.oilP < 13), run = E.map(x => x.running), any = run.some(Boolean);
   add('BAT DISCHARGE', A, 'ELEC', e.battAmps > 30); add('TR UNIT', A, 'ELEC', env.onGround ? e.bus.some(Boolean) && e.tr.some(x => !x) : !e.tr[0] || (!e.tr[1] && !e.tr[2]));
   add('ELEC', A, 'ELEC', false); add('STANDBY PWR OFF', A, 'ELEC', !e.acStby || !e.dcStby || !e.batBus);
@@ -55,18 +56,18 @@ export function computeLights(ac, env) {
   return L;
 }
 export class Warnings {
-  constructor() { this.L = {}; this.mc = false; this.grp = new Set(); this.seen = new Set(); this.hornCut = false; this.hold = {}; }
+  constructor() { this.L = {}; this.mc = false; this.grp = new Set(); this.seen = new Set(); this.hornCut = false; this.hold = {}; this.keys = []; }
   event(ac, id) { if (id === 'masterCaution') { this.mc = false; this.grp.clear(); } if (id === 'sixPack') { this.grp = new Set(Object.values(this.L).filter(l => l.on && l.grp).map(l => l.grp)); this.mc = this.grp.size > 0; } if (id === 'hornCut') this.hornCut = true; }
   step(ac, env, dt = 1 / 60) {
-    const pwr = ac.elec.batBus, L = computeLights(ac, env), test = ac.sw.lightsTest === 'TEST';
-    this.raw = L; const cur = new Set(), vis = new Set();
-    for (const [k, l] of Object.entries(L)) {
+    const pwr = ac.elec.batBus, L = computeLights(ac, env, this.raw ||= {}), test = ac.sw.lightsTest === 'TEST';
+    if (!this.keys.length) this.keys = Object.keys(L); const cur = new Set(), vis = new Set();
+    for (const k of this.keys) { const l = L[k];
       if (typeof l.quiet === 'number') { this.hold[k] = l.on ? (this.hold[k] || 0) + dt : 0; l.quiet = this.hold[k] < l.quiet; }
       if (!(l.on && l.col === 'amber' && l.grp && pwr)) continue;
       vis.add(l.grp); if (l.quiet) continue; cur.add(k); if (!this.seen.has(k)) { this.mc = true; this.grp.add(l.grp); }
     }
     for (const g of [...this.grp]) if (!vis.has(g)) this.grp.delete(g); if (!this.grp.size) this.mc = false;
-    this.seen = cur; this.L = {}; for (const [k, l] of Object.entries(L)) this.L[k] = { ...l, on: pwr && (l.on || test), dim: pwr && l.dim };
+    this.seen = cur; for (const k of this.keys) { const l = L[k], o = this.L[k] ||= { ...l }; o.on = pwr && (l.on || test); o.dim = pwr && l.dim; o.quiet = l.quiet; }
     // Âm báo
     const s = ac.surf, sw = ac.sw, idle = sw.throttle1 < 0.04 && sw.throttle2 < 0.04, notDn = !s.gearDown && !env.onGround;
     const gh = notDn && (s.flap > 25 || (idle && env.raFt < 800)); const canCut = s.flap <= 10 && env.raFt > 200; if (!gh) this.hornCut = false;

@@ -9,12 +9,6 @@ export const STEPS = [
   ['Gạt nút trong khung vàng', 'Bấm chuột trái vào nút. Để yên chuột trên nút bất kỳ để đọc tên và tác dụng.', L => L.deck],
   ['Khi cần người nhắc', '[I] việc kế tiếp, [C] checklist, [T] gọi vô tuyến, [M] bản đồ, [Esc] tạm dừng. Đài hỏi thì chọn câu đáp bằng [1] [2] [3].', () => false]
 ];
-export const TIPS = {
-  TAXI: ['Lăn bánh', 'Giữ [R] cho máy bay chuyển bánh rồi giữ [F] kéo ga về. [Q] [E] rẽ mũi, [B] phanh. Dưới 20 kt, vào cua dưới 10 kt.'],
-  TAKEOFF: ['Cất cánh', 'Giữ [R] đẩy ga tới 40% N1, chờ hai máy đều rồi nhấn [X]. [Q] [E] giữ giữa vạch. Nghe "Rotate" thì giữ [S], nâng mũi từ từ tới 15°. [G] thu càng.'],
-  CRUISE: ['Bay bằng', 'Nhấn [J] để tua nhanh khi autopilot đang giữ máy bay, [Shift] [J] để về bình thường.'],
-  LANDING: ['Hạ cánh', '[Z] ngắt autopilot, [Shift] [Z] ngắt ga tự động. Từ 30 ft giữ nhẹ [S], [Shift] [F] kéo ga về idle. Bánh chạm đất thì giữ [Space] đảo chiều, [B] phanh.']
-};
 export class Learn {
   constructor(app, ui) { this.app = app; this.ui = ui; this.i = -1; this.first = false; }
   // Gọi khi vào buồng lái. Bộ thử tự lái (?fly=) không cần làm quen
@@ -24,7 +18,7 @@ export class Learn {
   end() { this.i = -1; this.tip = 0; document.getElementById('hoc')?.remove(); if (!S.seen) { S.seen = true; save(); } }
   get pointing() { return this.i === 3 || this.i === 4; }
   key(c) { if (this.i < 0) return; this.keys.add(c); this.last = c; }
-  phase(id) { if (!this.first || this.i >= 0 || this.ui.mode === 'train' || this.app.robot || !TIPS[id]) return; const [t, w] = TIPS[id]; this.tip = 40; this.draw(`<h2>${t}</h2><p>${K(w)}</p><div><button data-a="ok">Đã hiểu</button></div>`); }
+  phase(id) { if (!this.first || this.i >= 0 || this.ui.mode === 'train' || this.app.robot || !this.app.A.TIPS[id]) return; const [t, w] = this.app.A.TIPS[id]; this.tip = 40; this.draw(`<h2>${t}</h2><p>${K(w)}</p><div><button data-a="ok">Đã hiểu</button></div>`); }
   update(dt) {
     const e = document.getElementById('hoc'); if (e) e.hidden = !!(this.app.photoOn || this.app.blocked); if (this.tip > 0 && (this.tip -= dt) <= 0) return this.end(); if (this.i < 0 || this.app.blocked) return;
     const v = this.app.view, l = v.look, p = this.p; if (!v.to) { this.turn += Math.abs(l.yaw - p[0]) + Math.abs(l.pitch - p[1]); this.zoom += Math.abs(l.fov - p[2]); } this.p = [l.yaw, l.pitch, l.fov]; if (STEPS[this.i][2](this)) this.go(this.i + 1);

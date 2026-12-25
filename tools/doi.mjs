@@ -1,0 +1,12 @@
+// Đổi máy bay ngay trong game: gỡ cái cũ, dựng cái mới, lặp lại; bộ nhớ GPU không được phình. node tools/doi.mjs <thư mục ảnh>
+import { open } from './chrome.mjs'; const { E, p, shot, close, err } = await open('', { out: process.argv[2] || 'doi', w: 1600, h: 900 }); let sai = 0; const ok = (t, c, m = '') => { console.log((c ? 'đạt ' : 'SAI ') + t, m); sai += !c; };
+try {
+  // Chờ mặt đất tải xong, số hình khối đứng yên 1 giây rồi mới đếm
+  const mem = async () => { let k = '', n = 0; for (let i = 0; i < 60 && n < 4; i++) { const q = await E(() => app.ter.pending + ':' + app.gfx.r.info.memory.geometries); n = q === k && q.startsWith('0:') ? n + 1 : 0; k = q; await p.waitForTimeout(250); } return dem(); }, dem = () => E(() => { const i = app.gfx.r.info; return { g: i.memory.geometries, t: i.memory.textures, p: i.programs.length }; }), ids = await E(async () => (await import('/src/aircraft/index.js')).CRAFT.map(c => c.id)); await p.waitForTimeout(1500); await shot('menu0'); const a = await mem(), M = [a];
+  // Chỉ có một máy bay thì ép dựng lại chính nó
+  for (let i = 0; i < 4; i++) { const id = ids[(i + 1) % ids.length]; const t = await E(async id => { const t = performance.now(); if (app.A.id === id) app.A = { ...app.A }; await app.swap(id); return performance.now() - t; }, id); await p.waitForTimeout(1200); M.push(await mem()); console.log(id, Math.round(t) + ' ms', JSON.stringify(M.at(-1))); }
+  await shot('menu1'); ok('bộ nhớ không phình', M[4].g <= M[4 - ids.length % 2 * 2 || 2].g + 3 && M[4].t <= M[2].t + 3, JSON.stringify([M[2], M[4]]));
+  await E(() => app.ui.brief('line')); await p.waitForTimeout(500); await shot('brief'); ok('có hàng chọn máy bay', await E(n => document.querySelectorAll('[data-ac]').length === n, ids.length));
+  if (ids.length > 1) for (const id of [ids[1], ids[0]]) { await p.click(`[data-ac=${id}]`); await p.waitForFunction(id => app.A.id === id && document.querySelector(`[data-ac=${id}][aria-pressed=true]`), id, { timeout: 30000 }); ok('bấm chọn ' + id, await E(id => JSON.parse(localStorage['cc.set']).ac === id, id)); }
+  await p.click('[data-a=ck]'); await p.waitForTimeout(1500); await shot('ck'); ok('vào buồng lái', await E(() => app.state === 'fly' && app.view.mode === 'ck' && app.ck.group.parent === app.plane.group));
+} catch (e) { console.log('[SỰ CỐ]', e.message); sai++; } ok('không lỗi', !err.length, err.join('|')); await close(); console.log('sai', sai); process.exitCode = sai ? 1 : 0;

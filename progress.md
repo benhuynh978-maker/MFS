@@ -1,6 +1,28 @@
 # progress.md
 
 ## Đang ở đâu
+Máy bay cũ (tên trong game: Nhạn 180) xong. Đang làm máy bay thứ hai (Hạc 220) trên nhánh `a321`, theo `ke_hoach_a321.md`. Đặc tả ở `systems_a321.md`.
+
+| Bước | Tình trạng |
+|---|---|
+| 1. Đặc tả, kế hoạch | Đã duyệt |
+| 2. Tách code, màn chọn máy bay | Xong. Golden trùng cả 3 ca, 92 kiểm thử đạt, bay trọn chuyến trong Chrome 100 điểm, bản web dựng và nạp được |
+| 3. Hệ thống | Đang làm |
+| 4. Luật lái, khí động, tự lái | Chưa |
+| 5. Buồng lái, màn hình, ngoại hình | Chưa |
+| 6. Quy trình, huấn luyện, chấm điểm | Chưa |
+
+### Cách tách
+- Mã chung chỉ hỏi máy bay qua `app.P` (hồ sơ logic, `profile.js`), `app.H` (tay lái, `hands.js`), `app.A` (hình và lời, `view.js`). Danh sách ở `src/aircraft/index.js`. `tests/craft.test.js` báo lỗi nếu mã chung nhắc tên nút.
+- `src/core/body.js`: thân cứng, càng, gió, tiếp đất dùng chung. Máy bay chỉ đưa hằng số và lực khí động.
+- `tools/golden.mjs so`: so băm trạng thái từng giây của máy cũ. Lệch là lỗi, không sửa băm. Muốn thêm trường vào `f`, `ac`, `af`... phải để ở prototype vì mọi thuộc tính riêng đều bị băm.
+- Công cụ mới: `tools/doi.mjs` (đổi máy bay, bộ nhớ không phình), `keys.mjs` (phím thật), `joy.mjs` (cần lái giả), `khe.mjs` (khe hở buồng lái), `trees.mjs`, `shadow.mjs` (cây và bóng nháy). Chạy hai Chrome cùng lúc thì đặt `O=1`, `O=2`.
+
+### Rủi ro đang biết
+- Mức Rất cao dùng tới khoảng 5,8 GB bộ nhớ (tiến trình GPU 3 tới 4,3 GB). Máy 16 GB đang mở nhiều thứ thì trang có thể sập. Có từ trước, chưa giảm.
+- Joystick PXN: mới thử bằng cần giả, chưa thử bằng cần thật.
+
+## Lịch sử máy bay cũ
 Xong. Bay được từ lúc nhận ca tới lúc tắt máy. Hai vòng chê sửa đã xong. Ba chuyến trọn vẹn liên tiếp trong Chrome (máy tự lái bấm nút, có tua) đều 100 điểm, không lỗi: trời quang 06:12 25L, mưa 17:24 25L, gió ngang 20:00 25R.
 
 ## Cách chạy và cách kiểm tra

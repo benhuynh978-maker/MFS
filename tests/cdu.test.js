@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { Sim, standXY } from '../src/flight/sim.js'; import { posStr } from '../src/aircraft/ng/avionics/cdu.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { Sim } from '../src/aircraft/ng/sim.js'; import { standXY } from '../src/flight/sim.js'; import { posStr } from '../src/aircraft/ng/avionics/cdu.js';
 export function gate() { const s = new Sim(), st = standXY('VVTS', 18); s.f.place(st.x, st.y, 90); s.env.gpu = true; s.f.zfw = 56500; s.ac.fuel.q = { l: 2900, r: 2900, c: 0 }; s.ac.irs.forEach(i => i.alignTime = 60); const run = t => { for (let i = 0; i < t * 60; i++) s.tick(); }; const type = t => { for (const c of t) s.cdu.key(c === ' ' ? 'SP' : c); }; return { s, c: s.cdu, run, type }; }
 export function program({ s, c, type }, sid = 'ANTRI2D', rwy = '25L') {
   const L = (t, k) => { if (t) type(t); assert.ok(c.key(k), `${k} ${t}: ${c.err}`); }; const p = s.lla(); c.key('INITREF'); L('', 'R6'); L('VVTS', 'L2'); L('', 'R1'); L('', 'R4'); L('', 'R6'); L('VVTS', 'L1'); L('VVDL', 'R1'); L('SLA361', 'R2'); c.key('NEXT'); L('ANTRI', 'R1');

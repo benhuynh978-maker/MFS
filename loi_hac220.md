@@ -45,6 +45,28 @@ Mức: **nặng** là thấy ngay hoặc làm kẹt chuyến bay; **vừa** là 
 | 25 | nặng | Kẹt hẳn ở pha hạ độ cao khi làm theo gợi ý | Đứng ở bước "Chuyển Liên Khương 118.4" từ giây 1593, chờ hơn 5 phút không qua | Gợi ý bảo đổi tần số ngay, nhưng đài cũ chỉ bàn giao dưới 17.500 ft; đổi sớm thì không nghe được lời bàn giao, kịch bản đứng luôn. Bốn lần chuyển đài đều có bẫy này | Chờ bàn giao xong gợi ý mới sáng nút; lỡ đổi sớm thì đài mới vẫn nhận, trừ 2 điểm | `a321_misc`, ca đổi tần số |
 | 26 | nặng | Hai màn ND đứng hình, trang báo lỗi liên tục | Lượt chơi lại, giây 79 | Do chính lần sửa 23: viền chữ dùng lệnh vẽ mà luồng vẽ phụ không ghi được. Kiểm thử cũ không thấy vì canvas giả nhận mọi lệnh | Thêm lệnh vào máy ghi | Canvas giả trong `a321_du.js` giờ chỉ nhận lệnh mà máy ghi thật có |
 
+### Phi công khó tính (chỉ xem ảnh và nhật ký bay)
+
+| # | Mức | Lỗi | Số đo, ảnh | Nguyên nhân | Cách sửa | Kiểm thử giữ lỗi |
+|---|---|---|---|---|---|---|
+| 27 | nặng | Rời đất là đích tốc độ nhảy lên 250 dù FMA còn SRS | Đích hồng 250 ở 240 ft và 590 ft | PFD lấy đích của pha sau khi hết chạm đất | Còn SRS thì hiện V2, bay lại thì tốc độ lúc bay lại | `a321_critic` |
+| 28 | nặng | 10 cần gạt chỉ ngược nhãn: ba công tắc RADIO, A/SKID, ALT RPTG, ATC SYS, bốn cần ADF/VOR | A/SKID đang ON mà cần nằm ở OFF (`efis_phai.jpg`, `radio_audio.jpg`) | Thứ tự nấc luôn bị đảo dù nhãn in chiều nào; cần gạt ngang không có trục xoay nên đứng im | Thứ tự nấc theo nhãn, thêm trục xoay ngang | `a321_critic` soát mọi cần |
+| 29 | vừa | Lời dặn FMA sai cột: LOC, G/S chờ ở "cột ba, bốn"; chạy đà đòi NAV xanh lá | So với chính PFD trong game | Viết theo trí nhớ | G/S cột hai, LOC cột ba; chạy đà là RWY | `a321_critic` |
+| 30 | vừa | Checklist AFTER LANDING đọc sau khi đã kéo phanh đỗ | Nhật ký bay | Bước vào bến nằm trước checklist | Dời bước vào bến sang đầu pha tắt máy | `a321_critic` |
+| 31 | vừa | Bảng EFIS phải chép nguyên bảng trái | Ảnh PR-AVP (`efis_phai.jpg`) | Chỉ đối xứng một nửa | ARPT tới CSTR, kim 1 rồi 2, LS rồi FD | `a321_critic` |
+| 32 | vừa | Sơ đồ ELEC mũi tên ngược; AIR COND thiếu PACK, START, GND HP, vòng X BLEED; LDG ELEV chỉ có hai chữ; số vôn ắc quy xanh lá | Ba ảnh bảng trần (`so_do_tran.jpg`) | Dựng theo sơ đồ | Vẽ lại theo ảnh; số vôn màu hổ phách | Không bắt được |
+| 33 | vừa | Có nút ENG N1 MODE, máy CFM56 không có | Ảnh chuyến 1549 và ảnh A320 đang bay đều chỉ có MAN START | Ảnh mẫu là máy A319 đời khác | Bỏ hai nút | Tài liệu và danh sách nút khớp nhau |
+| 34 | vừa | RADIO thiếu HF2, AM, hàng STBY NAV; AUDIO thiếu VHF3, HF2, INT, CAB, VOICE, RESET | Ảnh G-EUUA và bmi (`radio_audio.jpg`) | Dựng gọn | Xếp lại đủ phím. Phím mới có tên và ghi rõ chưa mô phỏng | Không bắt được cách xếp |
+| 35 | vừa | Dầu dự báo tới sân đến lệch 0,8 tấn: MCDU ghi 2,7, thực còn 3,4 | Ghi mỗi phút suốt một chuyến | Ba công thức khác nhau cho ba chỗ | Một công thức cho kế hoạch, MCDU và cảnh báo; giờ lệch dưới 0,1 tấn | `a321_critic` |
+| 36 | vừa | Số la bàn ở đỉnh ND cụt nửa; đứng yên vẫn hiện gió | `23_vao_vi_tri` | Khung cắt thấp quá; không xét tốc độ thật | Nâng khung cắt; gió chỉ hiện khi TAS trên 100 kt | `a321_critic` (phần gió) |
+| 37 | nhẹ | ISIS kẹt "ATT 1S"; HUD ghi IAS 3 tới 6 kt lúc đứng yên; T.O INHIBIT hiện muộn; BRK MAX đè khung MAN FLX; dải xanh bánh trim phủ hết hành trình | Ảnh lượt chơi 1 | Lặt vặt | ISIS đếm lùi 90 giây; dưới 30 kt hiện "--"; T.O INHIBIT từ ga cất cánh; dải xanh từ 2,5 UP tới 2,5 DN kèm thang CG (mốc CG suy ra, chưa đối chiếu) | `a321_critic` |
+| 38 | nhẹ | Câu chữ: VLO XUỐNG/LÊN, "Máy bay ngủ", "bơm chạy không", "Nút này đã ở hết nấc"; dặn đặt QNH ở 11.000 ft dù mực chuyển tiếp là 13.000 | Đọc lại toàn bộ lời dặn | | Viết lại | Không cần |
+| 39 | nhẹ | Địa chỉ trang ghi tên thời tiết lạ thì trang chết | `?wx=lowvis` | Gán lại hằng số | Về trời quang | Không cần |
+
+Người soi nêu nhưng không phải lỗi: leo ở 155 tới 160 kt (mũi chạm giới hạn 18° của SRS vì máy nhẹ); LDG MEMO muộn (chỉ trong bộ thử không có địa hình, nơi độ cao radio đo từ mực biển, nên **kiểm thử không bắt được lỗi độ cao radio khi tiếp cận**); FMA "LAND LOC" (tên biến nội bộ, màn hình gộp đúng); BAT 1, 2 (có bước, nhật ký bắt đầu sau bước đó); đèn đáp và lệch tim lúc chạy đà (do người chơi máy).
+
+Để lại: Đài Liên Khương nhận máy bay ở FL229, tốc độ F và S, lời thoại vô tuyến và bảng cộng dầu trên tờ kế hoạch (dùng chung với Nhạn 180, chưa có tài liệu đối chiếu).
+
 Không coi là lỗi: đèn cảnh báo tắt không đọc được ban đêm; nắp FIRE che một phần nút AGENT (ảnh thật cũng vậy). Để lại vì nhẹ: mép đường lăn gãy khúc theo dữ liệu OSM, người và xe còn thô, chấm lặp trên bê tông.
 
 Nhạn 180 cũng có lỗi 1 (lệch 14 m, hướng 7,7°), 4, 6, 7, 14, 15 và 25. Theo yêu cầu, chỉ ghi lại, không sửa.

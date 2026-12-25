@@ -29,7 +29,7 @@ export class Robot {
       case 'DESCENT.ils': if (['DL902', 'DL900', 'FAF09', 'RW09'].includes(g.fmc.legs[g.fmc.idx]?.id)) s.run(deck, g); return;
       case 'DESCENT.react': if (sw.flapLever === '0' && g.f.h / FT > 5900) break; return;
       case 'APPROACH.spl': if (sw.gearLever === 'DN') s.run(deck, g); return;
-      case 'AFTER_LDG.park': if (g.flag.onStand) { ac.surf.pedal = [.6, .6]; deck.set('parkBrk', 'ON'); } return;
+      case 'SHUTDOWN.park': if (g.flag.onStand) { ac.surf.pedal = [.6, .6]; deck.set('parkBrk', 'ON'); } return;
       case 'SHUTDOWN.cut': if (sim.time - (this.tdT || 0) > 180) s.run(deck, g); return;
     }
     if (s.c[0]?.startsWith?.('cdu:')) { for (let n = 0; n < 30 && (sim.cdu.sp || sim.cdu.err); n++) deck.act('cdu:CLR'); for (const k of s.c) { deck.act(k); if (sim.cdu.err) { this.say(`MCDU ${key} phím ${k}: ${sim.cdu.err}`); break; } } return; }
@@ -45,7 +45,7 @@ export class Robot {
   fly(dt) {
     const { g } = this, { sim, deck, ac, sw, f, env, af, fmc } = g, m = sim.man, E = ac.engines, P = g.phase.id, kt = f.gs / KT, S = af.fac, D = (id, d, how) => deck.act(id, d, how), set = (k, v) => { if (sw[k] !== v) ac.set(k, v); }, pit = th => clamp((th - f.pitch) * .17 - f.w[1] * .9, -1, 1), rol = bk => clamp((bk - f.roll) * .045 - f.w[0] * .4, -1, 1);
     if (P === 'BEFORE_TAXI' && g.flag.ctl !== 63 && g.step_?.id === 'ctl') { const k = Math.floor(sim.time) % 6; m.pitch = k === 0 ? 1 : k === 1 ? -1 : 0; m.roll = k === 2 ? 1 : k === 3 ? -1 : 0; m.yaw = k === 4 ? 1 : k === 5 ? -1 : 0; return; }
-    const out = P === 'TAXI' || P === 'TAKEOFF' && !g.done('TKOF'), back = P === 'AFTER_LDG' || P === 'LANDING' && f.touch && kt < 30; if (env.onGround && (out && g.done('TAXI') || back) && g.route) return this.taxi(dt, out, back);
+    const out = P === 'TAXI' || P === 'TAKEOFF' && !g.done('TKOF'), back = P === 'AFTER_LDG' || P === 'SHUTDOWN' && !g.flag.onStand || P === 'LANDING' && f.touch && kt < 30; if (env.onGround && (out && g.done('TAXI') || back) && g.route) return this.taxi(dt, out, back);
     if (P === 'TAKEOFF' && !g.done('TKOF')) { this.thr(0, dt); this.brake(.32); return; }
     // Cất cánh
     if (P === 'TAKEOFF' && g.done('TKOF') && (!env.onGround || g.steps().find(s => s.id === 'lts').ok)) {

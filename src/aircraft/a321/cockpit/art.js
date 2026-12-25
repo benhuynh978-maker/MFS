@@ -4,6 +4,8 @@ const EDGE = '#92a5b1', W = '#efece2', CAP = '#25272b', RIM = '#15171a', PI = Ma
 export const SKIN = { base: '#667783', gap: '#1b2126', bx: ['#697b88', '#5d6e7b', '#8a9ba7'] };
 // Chữ khắc trên mặt phím: phím ECP lấy chữ trong bảng đèn, phím khác lấy ở bản vẽ
 export const capText = i => i.key ? LAMPS[i.id]?.[0]?.[0] || '' : i.eng || i.t2 || '';
+// Mặt chia LDG ELEV: AUTO ở trên, rồi -2 tới 14 nghìn ft theo chiều kim đồng hồ
+export const elevAng = v => v < -2.4 ? 0 : (32 + (v + 2) * 17.3) * PI / 180;
 const fitS = (t, w, h, mx) => { const l = t.split('|'); return Math.min(mx, w / Math.max(...l.map(q => q.length)) * 1.42, h / l.length * .8); };
 const rr = (c, x, y, w, h, r, f) => { c.fillStyle = f; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, r); c.fill(); };
 export function draw(c, i, { text, shade, screw }) {
@@ -30,6 +32,7 @@ export function draw(c, i, { text, shade, screw }) {
     case 'crank': shade(c, x, y, i.r, .5); c.fillStyle = '#3d474e'; c.beginPath(); c.arc(x, y, i.r + 3, 0, 7); c.fill(); c.strokeStyle = W; c.lineWidth = .5; c.beginPath(); c.arc(x, y, i.r, -.6, 4.2); c.stroke(); rr(c, x + i.r * .1, y - i.r - 8, 26, 9, 1, '#a8231a'); text(c, 'GEAR EXTN', x + i.r * .1, y - i.r - 8, 3); text(c, 'UNFOLD, TURN 3 CW', x, y + i.r + 8, 3); return true;
     case 'hset': rr(c, x, y, i.w, i.h, 6, '#2a2f34'); return true;
     case 'tg': { if (i.oh) { shade(c, x, y, 7); c.fillStyle = '#14171a'; c.beginPath(); c.arc(x, y, 6.6, 0, 7); c.fill(); const n = i.p.length; if (i.t) text(c, i.t, x, y - 15.8, Math.min(3.1, 34 / i.t.length)); if (i.p[0]) text(c, i.p[0], x, y - 11.2, i.p[0].length > 5 ? 2.5 : 2.9); if (n === 3 && i.p[1]) text(c, i.p[1], x + 8, y, 2.6, W, 'left'); if (i.p[n - 1]) text(c, i.p[n - 1], x, y + 11.6, 2.8); return true; } if (!i.hz) return false; shade(c, x, y, 7); const n = i.p.length; if (i.t) text(c, i.t, x, y - 9, 2.8); if (i.p[0]) text(c, i.p[0], x - 13 - i.p[0].length * .5, y, 2.6); if (n === 3 && i.p[1]) text(c, i.p[1], x, y + 7.5, 2.5); if (i.p[n - 1]) text(c, i.p[n - 1], x + 13 + i.p[n - 1].length * .5, y, 2.6); return true; }
-    case 'kn': if (i.lb) { const r = i.r + 5; text(c, i.lb[0], x - r * .95, y + r * .85, 2.4); text(c, i.lb[1], x + r * .95, y + r * .85, 2.4); if (i.t) { shade(c, x, y, i.r); text(c, i.t, x, y + (i.ty ?? -i.r - 6), 2.7); } return !!i.t; } if (i.cf) { text(c, 'COLD', x - 17, y + 13, 2.8); text(c, 'HOT', x + 17, y + 13, 2.8); } return false;
+    case 'kn': if (i.elev) { shade(c, x, y, i.r); text(c, 'LDG ELEV', x, y + i.ty, 2.7); text(c, 'AUTO', x, y - i.r - 4.6, 2.4); c.strokeStyle = W; c.lineWidth = .4; for (let v = -2; v <= 14; v += 2) { const a = elevAng(v), s = Math.sin(a), q = -Math.cos(a); c.beginPath(); c.moveTo(x + s * (i.r + 1.4), y + q * (i.r + 1.4)); c.lineTo(x + s * (i.r + 2.6), y + q * (i.r + 2.6)); c.stroke(); if (v !== 6 && v !== 8) text(c, '' + v, x + s * (i.r + 5), y + q * (i.r + 5), 2.3); } return true; }
+      if (i.lb) { const r = i.r + 5; text(c, i.lb[0], x - r * .95, y + r * .85, 2.4); text(c, i.lb[1], x + r * .95, y + r * .85, 2.4); if (i.t) { shade(c, x, y, i.r); text(c, i.t, x, y + (i.ty ?? -i.r - 6), 2.7); } return !!i.t; } if (i.cf) { text(c, 'COLD', x - 17, y + 13, 2.8); text(c, 'HOT', x + 17, y + 13, 2.8); } return false;
   } void screw; return false;
 }

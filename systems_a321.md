@@ -341,8 +341,6 @@ Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR
 |---|---|---|---|---|---|---|---|---|---|---|
 | `manStart1` | ENG MAN START 1, trần, nút có nắp | MODE ở IGN hoặc CRANK, có khí nén, N2 dưới 20 % | Mở van đề cho kiểu nổ máy tay | Van đề không mở | ON xanh dương | X | B | Vừa | đủ | đủ |
 | `manStart2` | ENG MAN START 2, trần, nút có nắp | như trên | như trên, động cơ 2 | như trên | ON | X | B | Vừa | đủ | đủ |
-| `n1Mode1` | ENG N1 MODE 1, trần, nút | Mất EPR (chỉ động cơ khác). Trên CFM56 | Không có tác dụng vì CFM56 vốn điều khiển theo N1. Có lắp trên cấu hình CFM hay không: chưa đối chiếu | - | ON | - | K | Thấp | chưa làm | chưa làm |
-| `n1Mode2` | ENG N1 MODE 2, trần, nút | như trên | như trên | - | ON | - | K | Thấp | chưa làm | chưa làm |
 | `fadecGnd1` | ENG 1 FADEC GND PWR, trần sau, có nắp | Mặt đất | Cấp điện FADEC khi máy tắt | - | ON xanh dương | - | B | Vừa | đủ | đủ |
 | `fadecGnd2` | ENG 2 FADEC GND PWR, trần sau, có nắp | như trên | như trên | - | ON | - | B | Vừa | đủ | đủ |
 | `cbPanel` | Bảng cầu dao trần và sau ghế phải | - | Cắt từng mạch | - | C/B TRIPPED trên ECAM | X | M, B | Vừa | chưa làm | chưa làm |
@@ -456,10 +454,10 @@ Ba bộ ADIRU, mỗi bộ gồm phần đo khí (ADR) và phần quán tính (IR
 | `sideR` | Sidestick phải | như trái | như trái | như trái | như trái | X | A3, M, B | Khá | giản lược (không có cơ phó thật cầm, chỉ có lỗi do test và người chơi) | giản lược |
 | `mcdu1` | MCDU 1, trái, 2 cột nút dòng | AC ESS | Xem mục 17 | Màn hỏng thì dùng máy kia | FM, IND, RDY | P2, P9, P11 | M, B | Khá | đủ | đủ |
 | `mcdu2` | MCDU 2, phải | AC 2 | Xem mục 17. Cùng cơ sở dữ liệu với MCDU 1 | như trên | như trên | P2 | M, B | Khá | đủ | đủ |
-| `rmp1` | RMP 1, núm, nút VHF 1, 2, 3, HF, transfer | DC ESS | Đổi tần số, NAV dự phòng khi nút NAV bật | - | SEL trắng | P2, P6 | M, B | Khá | đủ | đủ |
+| `rmp1` | RMP 1, núm, nút VHF 1, 2, 3, HF 1, 2, AM, hàng STBY NAV, transfer | DC ESS | Đổi tần số, NAV dự phòng khi nút NAV bật | - | SEL trắng | P2, P6 | M, B | Khá | đủ | đủ |
 | `rmp2` | RMP 2 | DC 1 | như trên | - | SEL | P2 | M, B | Khá | đủ | đủ |
 | `rmp3` | RMP 3, trần | DC 1 | như trên | - | SEL | P2 | M, B | Vừa | đủ | đủ |
-| `acp` | Bảng âm thanh ACP (trái, phải, trần): nút MECH, ATT, CAB, PA, VHF, HF, INT/RAD | DC | Chọn kênh nghe và nói. Đèn MECH, ATT nháy khi có gọi | - | đèn xanh | P2 | M, B | Vừa | giản lược (VHF 1, 2, INT, CAB, PA chạy; HF, SAT chưa) | giản lược |
+| `acp` | Bảng âm thanh ACP (trái, phải, trần): nút VHF 1, 2, 3, HF 1, 2, INT, CAB, PA, VOICE, RESET | DC | Chọn kênh nghe và nói. Đèn MECH, ATT nháy khi có gọi | - | đèn xanh | P2 | M, B | Vừa | giản lược (VHF 1, 2, INT, CAB, PA chạy; HF, SAT chưa) | giản lược |
 | `xpdr` | Transponder: STBY/AUTO/ON, chọn 1/2, mã, IDENT, CLR | AC | Phát mã. AUTO: tự bật khi rời đất | Quên bật: đài không thấy | ATC FAULT | P2, P7, P14 | M, B | Khá | đủ | đủ |
 | `tcas` | TCAS: STBY/TA/TA-RA, THRT/ALL/ABV/BLW | Máy phát đáp AUTO hoặc ON | Cảnh báo va chạm | - | TCAS STBY memo | P7, P14 | M, B | Khá | đủ | giản lược (chế độ, memo và ATC chạy; chưa có máy bay khác trên trời để hiện) |
 | `wxr` | Radar thời tiết: 1/OFF/2, mode, GAIN, TILT, PWS AUTO/OFF | AC, không quay về người gần | Hiện mưa trên ND, gió giật | Bật trên bãi đỗ: phạt an toàn | W/S AHEAD | P2, P7 | M, B | Vừa | đủ | đủ |
@@ -679,7 +677,7 @@ Không tìm được nguồn công khai hợp lệ, hoặc chỉ tìm được t
 8. Phần trăm lưu lượng của ECON FLOW trên A321, và màu đèn của nút.
 9. Tốc độ mở, thời gian chạy của flaps, slats, càng, spoiler.
 10. Quy tắc giữ lại báo động theo pha, chi tiết từng thông báo.
-11. Các nút tuỳ chọn trên trần sau, CALLS EXIT, N1 MODE.
+11. Các nút tuỳ chọn trên trần sau, CALLS EXIT. (Nút N1 MODE đã bỏ: ảnh trần A320-214 của chuyến 1549 để trống chỗ đó.)
 12. Lực phanh thật, nhiệt độ phanh theo năng lượng.
 13. Đặc tính khí động (lực nâng, lực cản, mômen): suy từ các điểm neo, không phải dữ liệu nhà sản xuất.
 14. PCN/PCR, bề rộng đường lăn hai sân bay.
@@ -699,7 +697,7 @@ Bảng này do `node tools/a321_ratio.mjs --ghi` tính từ các bảng ở trê
 | 8. Chữa cháy | 14 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | 9. ADIRS, máy tính điều khiển, GPWS, ghi âm | 28 | 25 | 3 | 0 | 25 | 3 | 0 | 1 |
 | 10. Oxy, tín hiệu khoang, liên lạc, đèn | 25 | 22 | 2 | 1 | 22 | 2 | 1 | 2 |
-| 11. Động cơ trên trần và trần sau | 12 | 4 | 1 | 7 | 4 | 1 | 7 | 2 |
+| 11. Động cơ trên trần và trần sau | 10 | 4 | 1 | 5 | 4 | 1 | 5 | 0 |
 | 12. Bảng FCU và EFIS (glareshield) | 48 | 47 | 0 | 1 | 47 | 0 | 1 | 0 |
 | 13. Bảng trước | 25 | 23 | 1 | 1 | 23 | 1 | 1 | 0 |
 | 14. Bệ giữa và ghế | 51 | 43 | 7 | 1 | 42 | 8 | 1 | 2 |
@@ -708,5 +706,5 @@ Bảng này do `node tools/a321_ratio.mjs --ghi` tính từ các bảng ở trê
 | 17. MCDU và dẫn đường | 23 | 11 | 9 | 3 | 11 | 9 | 3 | 1 |
 | 18. Luật điều khiển bay | 19 | 19 | 0 | 0 | 19 | 0 | 0 | 0 |
 | 19. Cửa, thân ngoài, khu vực đỗ | 5 | 4 | 1 | 0 | 4 | 1 | 0 | 0 |
-| **Tổng** | 351 | 301 | 31 | 19 | 299 | 33 | 19 | 9 |
+| **Tổng** | 349 | 301 | 31 | 17 | 299 | 33 | 17 | 7 |
 <!-- hết -->

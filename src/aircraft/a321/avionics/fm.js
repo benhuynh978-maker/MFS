@@ -1,7 +1,7 @@
 // Phần quản lý chuyến bay của FMGC: đường bay, dữ liệu INIT và PERF, mặt cắt hạ độ cao, tốc độ managed, dự báo dầu. Trang MCDU chỉ gọi vào đây.
 // Toạ độ mét (x đông, y bắc), độ cao ft, tốc độ kt, khối lượng kg.
 import { FIX, AIRPORTS, SID, STAR, APPR } from '../../../avionics/navdata.js'; import { dist, brg, wrap180, NM, FT, KT } from '../../../flight/geo.js'; import { clamp } from '../../../systems/atmos.js';
-import { vTo, greenDot, sSpeed, fSpeed, vapp, vls, thsFor } from '../flight/speeds.js';
+import { vTo, greenDot, sSpeed, fSpeed, vapp, vls, thsFor, fuelToGo } from '../flight/speeds.js';
 const D = Math.PI / 180, con = a => a ? [a[0], Math.round(a[1] / FT / 10) * 10] : undefined, tan = Math.tan;
 export const PH = ['PREFLIGHT', 'TAKEOFF', 'CLIMB', 'CRUISE', 'DESCENT', 'APPROACH', 'GO AROUND', 'DONE'];
 const blank = () => ({ from: null, to: null, altn: null, depRwy: null, sid: null, star: null, trans: null, appr: null });
@@ -77,10 +77,12 @@ export class Fm {
   headwind() { const a = this.appr, r = AIRPORTS[this.route.to]?.runways[APPR[this.route.appr]?.rwy]; return a.wspd && r ? Math.max(0, a.wspd * Math.cos((a.wdir - r.trueBrg) * D)) : 0; }
   // ---- Trọng lượng và dầu ----
   tow() { const w = this.w; return w.zfw && w.block ? w.zfw + w.block - w.taxi : null; } gw(ac) { return this.w.zfw ? this.w.zfw + ac.fuel.total : null; }
-  trip() { const d = this.legs.length > 2 ? this.total() / NM : 120, t = this.tow() ?? (this.w.zfw ?? 68000) + 6000; return Math.round((370 + d * 7.4 * t / 75000) / 10) * 10; }
+  trip() { const d = this.legs.length > 2 ? this.total() / NM : 120, t = this.tow() ?? (this.w.zfw ?? 68000) + 6000; return Math.round((100 + fuelToGo(d, 0, true, this.crz ?? 23000, t)) / 10) * 10; }
   total() { let d = 0; for (let i = 0; i < this.legs.length - 1; i++) d += dist(this.legs[i], this.legs[i + 1]); return d; }
   lw() { const t = this.tow(); return t ? t - this.trip() : null; } minDest() { return this.w.altn + this.w.final; } rsvKg() { return Math.round(this.trip() * this.w.rsv / 100); } extra() { return this.w.block ? this.w.block - this.w.taxi - this.trip() - this.rsvKg() - this.minDest() : null; }
-  efob(ac, f) { const d = this.distToGo(f), ff = ac.engines.reduce((s, e) => s + e.ff, 0); if (f.touch && f.gs < 80) return ac.fuel.total; if (this.ph === 'PREFLIGHT' || this.ph === 'TAKEOFF' && f.gs < 80) return ac.fuel.total - this.trip(); const cl = Math.max(0, (this.crz ?? 23000) - f.h / FT) * (this.ph === 'CLIMB' || this.ph === 'TAKEOFF' ? .045 : 0); return ac.fuel.total - d / NM * (this.ph === 'DESCENT' || this.ph === 'APPROACH' ? 5.5 : 7.6) - cl - 60; void ff; }
+  efob(ac, f) { if (f.touch && f.gs < 80) return ac.fuel.total; if (this.ph === 'PREFLIGHT' || this.ph === 'TAKEOFF' && f.gs < 80) return ac.fuel.total - this.trip(); return ac.fuel.total - this.burn(this.distToGo(f) / NM, f.h / FT); }
+  // Dầu đốt từ đây tới sân đến, theo pha đang bay
+  burn(d, h, up = ['PREFLIGHT', 'TAKEOFF', 'CLIMB', 'GO AROUND'].includes(this.ph)) { return fuelToGo(d, h, up, this.crz ?? 23000, this.tow() ?? 73000); }
   calcTo(cg, wet) { const t = this.tow(); return t && this.to.flaps ? vTo(t, this.to.flaps === '1' ? '1+F' : this.to.flaps, wet) : null; }
   get vappCalc() { const l = this.lwNow ?? this.lw(); return l ? Math.round(vapp(l, this.appr.conf, this.headwind())) : null; }
   apprTable() { const l = this.lwNow ?? this.lw(); return l ? { f: Math.round(fSpeed(l)), s: Math.round(sSpeed(l)), o: Math.round(greenDot(l)), vls: Math.round(vls(l, this.appr.conf)), vapp: this.appr.vapp ?? this.vappCalc } : null; }

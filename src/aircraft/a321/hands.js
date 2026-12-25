@@ -21,7 +21,7 @@ export const hands = {
   // Giữ chuột có lặp không: núm FCU và baro thì mỗi lần bấm là một lệnh
   repeats: id => CONTROLS[id]?.type === 'ax' || /^rmp/.test(id),
   spring: id => !!CONTROLS[id]?.spring, isButton: id => CONTROLS[id]?.type === 'mo',
-  nudge: id => /^rev/.test(id) ? 'Kéo cần ga về nấc idle rồi mới nhấc được cần đảo chiều.' : id === 'gearLever' ? 'Cần càng bị khoá khi bánh còn chạm đất.' : /^win/.test(id) ? 'Khoang đang có áp, không mở được cửa sổ.' : id === 'speedbrake' ? 'Phanh gió bị khoá từ nấc cánh tà 3.' : 'Nút này đã ở hết nấc.',
+  nudge: id => /^rev/.test(id) ? 'Kéo cần ga về nấc idle rồi mới nhấc được cần đảo chiều.' : id === 'gearLever' ? 'Cần càng bị khoá khi bánh còn chạm đất.' : /^win/.test(id) ? 'Khoang đang có áp, không mở được cửa sổ.' : id === 'speedbrake' ? 'Phanh gió bị khoá từ nấc cánh tà 3.' : 'Đã hết nấc bên này. Nhấn chuột phải để gạt về chiều kia.',
   tiller: 'tiller',
   drag(I, id, dx, dy, e) {
     const { app } = I, { ac } = app.sim, up = -dy; if (/^thr/.test(id)) { const L = e.altKey ? [id] : T2, rv = L.every(k => ac.sw['rev' + k[3]] === 'UP'); for (const k of L) { const r = I.tl ||= {}; if (I.app.input.dn && r.dn !== I.app.input.dn || e.type === 'wheel') { r.dn = I.app.input.dn; r.thr1 = ac.sw.thr1; r.thr2 = ac.sw.thr2; } r[k] = cl(r[k] + up * (e.type === 'wheel' ? .3 : .15), rv ? -20 : 0, rv ? 0 : 45); const was = ac.sw[k], v = snap(r[k]); ac.set(k, v); if (was !== v && DET.includes(v)) app.audio?.click('tg'); } return; }

@@ -197,3 +197,9 @@ Người chấm nêu nhưng đo lại thì không sai:
 Để lại, có lý do:
 - Mặt bệ giữa dốc: mẫu dốc từ y 0,504 xuống 0,434, game phẳng 0,412. Chỉ có mẫu nói vậy, chưa đối chiếu được với ảnh hay bản vẽ, nên để phẳng.
 - Vây gốc đuôi còn nếp gãy, vật liệu quá sạch, thân phản chiếu yếu, hàng cửa sổ đều tăm tắp: mức nhẹ và vừa, để đợt sau.
+
+## Âm thanh (27-12-2026)
+
+86. (nặng, đã sửa) APU to gấp khoảng 10.000 lần trong mã, đè cả đài và cảnh báo: vòng quay APU của Hạc 220 tính theo phần trăm, mã tiếng chung hiểu là 0 tới 1. Có ca kiểm thử.
+87. (vừa, đã sửa) Đài mỗi người nói một mức, lệch tới 10 dB: đưa về cùng độ to.
+88. (vừa, đã sửa) Vạch quạt động cơ tính theo 24 cánh, máy này 36 cánh: lớp tổng hợp dự phòng kêu sai cao độ.

@@ -315,8 +315,16 @@ Không theo mẫu: mặt bệ dốc (chỉ mẫu có, chưa đối chiếu), mũ
 - Bản web 287,0 MB, 6056 tệp; mỗi máy bay trọn một chuyến 100 điểm, thiếu 0 tệp.
 - Fps so với `9c8dde3`, đậu ở bến, 6 cặp xen kẽ: buồng lái 38,0 so với 39,0 (-2,6 %), ngoài 43,5 so với 44,2 (-1,6 %). Máy đang tự hãm (CPU 240 tới 464 ms, bình thường 150) nên số tuyệt đối thấp. Lệnh vẽ trong buồng lái 142 so với 140, tam giác bằng nhau. Các chặng khác chưa đo được số tin được.
 
+### Âm thanh Hạc 220 (27-12-2026)
+
+- `src/aircraft/a321/sound.js`: `mix()` là bảng trộn thuần (thử bằng Node), `Sound` là bộ phát. Ưu tiên `assets/rieng/a321` (71 tiếng cắt từ tệp người chơi, **ngoài git, không vào bản web** vì là tiếng trích từ video và phần bổ trợ có bản quyền), rồi `assets/sfx` (18 tiếng tự chế, có trong git), thiếu cả hai thì lớp tổng hợp cũ chạy thay từng phần. Nhạn 180 không dùng.
+- Dựng lại: `.venv/Scripts/python -X utf8 tools/am_thanh.py` (cắt, ghi rõ tệp và giây) và `tools/che_tieng.py` (tự chế). Thu tiếng thật trong game: `O=1 node tools/nghe.mjs <thư mục> a321 09,13`.
+- Độ to đo trong game (LUFS, chung 80, vô tuyến 85): buồng lái có điện -40, nổ máy -30 tới -38, chạy đà -24, thả càng -28, bay thấp -29. Đài và lời máy -15 tới -20. Khi có đài hoặc cảnh báo, nền nhường 6 dB.
+- Tiếng tốn thêm khoảng 0,1 ms mỗi khung. 364 ca đạt, golden 3 ca trùng. Bản web 287,5 MB, Hạc 220 trọn chuyến 100 điểm, thiếu 0 tệp.
+- Chưa ai nghe bằng tai: mọi kết luận dựa trên phổ, độ to và máy chép lời. Chờ người chơi duyệt bản nghe thử ở `D:\CatCanh-tam\nghe-thu`.
+
 ### Còn lại
 
-- Âm thanh: `D:\CatCanh-amthanh` mới có `DANH_SACH.md`, chưa có tệp tiếng nào; game vẫn dùng tiếng tổng hợp.
+- Người chơi duyệt tiếng. Lời DUAL INPUT, BANK ANGLE, PITCH, thử GPWS vẫn là giọng máy đọc vì nguồn thiếu hoặc bị cắt cụt.
 - Sau lỗi 63 tới 85 chưa có ai chấm điểm lại.
-- Chưa push.
+- Đã push nhánh `a321` tới `2c8cdac`. Các commit sau đó chưa push.

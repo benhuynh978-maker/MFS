@@ -1,5 +1,5 @@
 // Phần hình và lời của Hạc 220, nạp trong trình duyệt. Giao diện chung chỉ hỏi qua đây.
-import { P } from './profile.js'; import { hands } from './hands.js'; import { aural } from './aural.js'; import { Cockpit, EYE, WINDOWS } from './cockpit/build.js'; import { WIPE } from './cockpit/shell.js'; import { Plane } from './exterior/plane.js'; import { SEAT, WX } from './exterior/cabin.js'; import { X, MEN, defects, service, bridge } from './exterior/ground.js';
+import { P } from './profile.js'; import { hands } from './hands.js'; import { aural } from './aural.js'; import { Sound } from './sound.js'; import { Cockpit, EYE, WINDOWS } from './cockpit/build.js'; import { WIPE } from './cockpit/shell.js'; import { Plane } from './exterior/plane.js'; import { SEAT, WX } from './exterior/cabin.js'; import { X, MEN, defects, service, bridge } from './exterior/ground.js';
 // Nhìn nhanh từng bảng, phím 1 tới 8: hướng, ngước, góc mở, dời mắt x y z, nghiêng đầu.
 // Bảng trần có nhiều góc: toàn cảnh, rồi từng cụm gần đủ đọc chữ, nhấn lại phím 2 để sang cụm kế
 const LOOKS = { 1: [0, -15, 60, 0, 0, 0], 2: [[10, 55, 66, 0.4, -0.115, 0.4, 0, 'Toàn bảng trần'], [19.9, 30.1, 30, .329, -.095, .3, -16.7, 'Đèn, APU, chống băng, áp suất'], [28, 43.7, 34, .329, -.095, .3, -24.1, 'Điện, điều hoà'], [64.2, 66.6, 36, .329, -.095, .3, -60.4, 'Cháy, thuỷ lực, nhiên liệu'], [12.3, 39.9, 36, .167, -.095, .3, -10.6, 'Cảnh báo mặt đất, oxy, gọi tiếp viên'], [48.1, 75.7, 36, .167, -.095, .3, -46.2, 'ADIRS, máy tính lái'], [37.6, 34.1, 36, .45, -.095, .3, -31.1, 'Khoang hàng, thông gió, đề tay']], 3: [31, -19, 38, .06, 0, -.05], 4: [24, -52, 50, .34, .06, .10], 5: [23, -43, 32, .22, .04, .02], 6: [-62, -8, 66, 0, 0, 0], 7: [33, -26, 40, .10, 0, 0], 8: [0, -27, 32, 0, 0, 0] };
@@ -24,7 +24,7 @@ const TIPS = {
   LANDING: ['Hạ cánh', '[Z] ngắt autopilot. Cần ga cứ để ở nấc CL. Từ 40 ft giữ nhẹ [S], nghe "Retard" thì [Shift] [F] kéo ga về 0. Bánh chạm đất thì giữ [Space] đảo chiều, [B] phanh.']
 };
 export default {
-  id: P.id, P, H: hands, aural, Cockpit, Plane, EYE, WINDOWS, WIPE, SEAT, LOOKS, WALK, FV, TIPS, lean: p => p.y < .8 && p.x > .08 && p.x < .32 ? [.62, .1] : p.y > 1.45 ? [Math.max(-.12, Math.min(.36, (p.x + .53) * .62)), -.08, .28] : null, ground: { X, MEN, defects, service, bridge },
+  id: P.id, P, H: hands, aural, Sound, Cockpit, Plane, EYE, WINDOWS, WIPE, SEAT, LOOKS, WALK, FV, TIPS, lean: p => p.y < .8 && p.x > .08 && p.x < .32 ? [.62, .1] : p.y > 1.45 ? [Math.max(-.12, Math.min(.36, (p.x + .53) * .62)), -.08, .28] : null, ground: { X, MEN, defects, service, bridge },
   // Đèn soi cánh; mặt kính ngoài của cửa sổ khách theo độ cao
   LAMP: { wing: [2.75, .35, -8.2], wingD: [.74, -.13, .66], wingE: 9, wingI: 420, well: [0, -1.4, 1.35] }, cabX: y => WX(y) - .087
 };

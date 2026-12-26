@@ -1,0 +1,110 @@
+{
+"g_cua": {
+"s": 0.8,
+"lap": 0,
+"L": -18.0,
+"nguon": "tự chế: cửa càng"
+},
+"g_khoa": {
+"s": 0.9,
+"lap": 0,
+"L": -18.4,
+"nguon": "tự chế: khoá càng"
+},
+"g_chay": {
+"s": 8.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: dầu ép càng và gió vào hốc"
+},
+"rung": {
+"s": 8.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: gió đập vào tấm cản, càng"
+},
+"mua": {
+"s": 9.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: mưa trên kính"
+},
+"gat": {
+"s": 0.5,
+"lap": 0,
+"L": -22.0,
+"nguon": "tự chế: một lượt gạt mưa"
+},
+"can": {
+"s": 0.3,
+"lap": 0,
+"L": -20.0,
+"nguon": "tự chế: cần càng, phanh đỗ"
+},
+"nac": {
+"s": 0.25,
+"lap": 0,
+"L": -22.0,
+"nguon": "tự chế: cần cánh tà, phanh gió vào khấc"
+},
+"num0": {
+"s": 0.05,
+"lap": 0,
+"L": -30.0,
+"nguon": "tự chế: núm xoay một khấc"
+},
+"tg0": {
+"s": 0.12,
+"lap": 0,
+"L": -25.0,
+"nguon": "tự chế: công tắc gạt"
+},
+"num1": {
+"s": 0.05,
+"lap": 0,
+"L": -30.0,
+"nguon": "tự chế: núm xoay một khấc"
+},
+"tg1": {
+"s": 0.12,
+"lap": 0,
+"L": -25.0,
+"nguon": "tự chế: công tắc gạt"
+},
+"num2": {
+"s": 0.05,
+"lap": 0,
+"L": -30.0,
+"nguon": "tự chế: núm xoay một khấc"
+},
+"tg2": {
+"s": 0.12,
+"lap": 0,
+"L": -25.0,
+"nguon": "tự chế: công tắc gạt"
+},
+"khe": {
+"s": 0.4,
+"lap": 0,
+"L": -20.0,
+"nguon": "tự chế: bánh qua khe tấm bê tông"
+},
+"cuak": {
+"s": 0.9,
+"lap": 0,
+"L": -19.0,
+"nguon": "tự chế: cửa khách đóng và tay khoá"
+},
+"xekeo": {
+"s": 8.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: máy dầu xe kéo"
+},
+"ong": {
+"s": 6.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: mô tơ ống lồng và còi bíp"
+}
+}

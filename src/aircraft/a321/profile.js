@@ -9,6 +9,7 @@ export const P = {
     // Khung dùng chung mỗi nhịp, thêm phần riêng của máy bay này
     Object.defineProperty(s, 'x', { get() { return { ac: s.ac, f: s.f, env: s.env, fmc: s.fm, fm: s.fm, afs: s.afs, laws: s.laws, efis: s.efis, radios: s.radios, magVar: s.f.x > 0 ? 0 : -1, baro: s.efis.alt(s.f), stickP: s.laws.stick.p, fac: s.afs.fac }; } });
   },
+  fan: 34.9, apuN: .01, // vạch quạt CFM56-5B: 36 cánh, 83,3 vòng/giây ở 100 % N1; vòng quay APU tính theo phần trăm
   controls(s, x, dt) { const ap = s.afs.step(x, dt, s.man); return s.laws.step(x, s.man, ap, dt); },
   start(ac, kg, fast) { ac.fuel.load(kg); if (fast) ac.adirs.forEach(a => a.alignTime = 60); },
   // Câu hỏi trạng thái

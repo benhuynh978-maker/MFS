@@ -68,9 +68,17 @@ test('Thả hết cánh tà: vỏ ray không nhô lên quá lưng cánh', () => 
   const R = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), fl = [...pl.mv.flapI, ...pl.mv.flapO].map(q => q.p); for (const y of [4.87, 8.30, 11.91]) for (let z = 0; z < 7; z += .05) { R.set(new THREE.Vector3(y, 6, z), down); const f = R.intersectObject(pl.mv['fair' + y][0].o, false)[0], w = f && R.intersectObjects(fl, true)[0]; if (w) assert.ok(f.point.y < w.point.y + .005, `ray ${y} chọc qua cánh tà ${(f.point.y - w.point.y).toFixed(3)} m`); }
 });
 test('Bệ giữa: cần phanh gió và cần cánh tà ở khoảng 28 % và 72 % bề ngang, ngay sau bánh trim', async () => {
-  const { PANELS } = await import('../src/aircraft/a321/cockpit/layout.js'), S = PANELS.ped.items.filter(i => i.k === 'slot' && i.h > 100).map(i => i.x / 476).sort(); assert.equal(S.length, 2); assert.ok(S[0] > .22 && S[0] < .36 && S[1] > .62 && S[1] < .78, S.join());
+  const { PANELS } = await import('../src/aircraft/a321/cockpit/layout.js'), S = PANELS.pedA.items.filter(i => i.k === 'slot' && i.h > 100).map(i => i.x / PANELS.pedA.w).sort(); assert.equal(S.length, 2); assert.ok(S[0] > .22 && S[0] < .36 && S[1] > .62 && S[1] < .78, S.join());
 });
 test('Ống lồng của Hạc 220 chờ cả hai quạt gần dừng mới áp vào', () => {
   const m = fs.readFileSync('src/app/ops.js', 'utf8').match(/if \((g\.flag\.bothOff && !this\.fin && .+?)\) \{ \/\*/); assert.ok(m); const vao = (n1, br) => !!new Function('g', 'sim', 'return ' + m[1]).call({ fin: false, app: { A: { ground: { bridge: br } } } }, { flag: { bothOff: true } }, { ac: { engines: n1.map(v => ({ n1: v })) } });
   assert.equal(vao([14, 12], {}), false); assert.equal(vao([3, 6], {}), false); assert.equal(vao([3, 4], {}), true); assert.equal(vao([14, 12], undefined), true, 'máy kia giữ như cũ');
+});
+test('Cánh cao so với đất đúng hình 2-2-0 của hãng, tấm chắn đầu cánh cao chừng 0,97 m', async () => {
+  const { W } = await import('../src/aircraft/a321/exterior/form.js'), { FH } = await import('../src/aircraft/a321/exterior/plane.js'); for (const [y, top] of [[2.6, 3.29], [7.5, 3.69], [10, 3.88], [13, 4.12], [16, 4.36]]) { let m = -9; for (let x = 0; x <= 1; x += .02) m = Math.max(m, W.wp(y, x, true).y); assert.ok(Math.abs(m + 3.53 - top) < .2, `cách tim ${y} m: ${(m + 3.53).toFixed(2)}, hãng ${top}`); }
+  assert.ok(Math.abs(FH[0] + FH[1] - .97) < .05);
+});
+test('Bệ giữa thu hẹp ở phần sau, bánh trim không che nút hai tấm nghe', async () => {
+  const { PANELS: { ped, pedA } } = await import('../src/aircraft/a321/cockpit/layout.js'); assert.equal(ped.w, 496); assert.equal(pedA.w, 410); for (const P of [ped, pedA]) for (const i of P.items) if (i.w && i.k !== 'tx') assert.ok(i.x - (i.k === 'bx' ? 0 : i.w / 2) >= 0 && i.x + (i.k === 'bx' ? i.w : i.w / 2) <= P.w && i.y + (i.k === 'bx' ? i.h : i.h / 2) <= P.h, (i.id || i.k) + ' tràn mép');
+  for (const i of ped.items) if (/^(acp|rmp)/.test(i.id || '')) { const x = Math.abs(i.x - 248) - (i.w || 10) / 2; assert.ok(x > 91.5, `${i.id} cách tim ${x.toFixed(1)} mm, mép ngoài bánh trim 91,5 mm`); }
 });

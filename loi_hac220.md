@@ -180,6 +180,14 @@ Chuyển động (chỉ vòng 3): cánh tà 7,5; tấm cản 8; thu thả càng 
 | 75 | vừa | Tua bin gió lòi qua vỏ trước khi cửa mở; cửa trắng trên nền xanh | Chuỗi `rat` 1,17 s | | Cất sâu hơn 34 cm, cửa khép áp vỏ và cùng màu | Xem ảnh |
 | 76 | vừa | Ống lồng áp vào khi quạt còn quay 10 tới 14 % | Chuỗi `tatdat_ong` | Chỉ chờ tắt cần nhiên liệu | Hạc 220 chờ cả hai N1 dưới 5 %. Nhạn 180 giữ như cũ | `a321_motion` |
 | 77 | nhẹ | Gờ bàn kéo dưới màn hình sáng và nhô ra; hốc trên trần hình tam giác | Ảnh thật | | Gờ sẫm, lùi 18 mm; hốc hình chữ D | Xem ảnh |
+| 78 | nặng | Cả cánh thấp hơn thật 0,36 m ở gốc, 0,6 m ở ngoài; kiểm thử và người chấm không bắt được | Đo lưới so với hình 2-2-0 của hãng, bảng số ở `progress.md` | Dựng cánh theo đường thẳng 5,1° từ mốc gốc cánh quá thấp | Nâng theo đường cong `LIFT`, nâng gốc càng, bầu bụng, đèn hạ cánh; động cơ và bánh giữ nguyên | Đo lại lệch 0,02 tới 0,08 m; `a321_motion` |
+| 79 | vừa | Tấm chắn đầu cánh cao 1,52 m, hãng 0,97 m | Hình 2-3-0: đỉnh 4,78, đáy 3,80 m so với đất | Ước theo ảnh | Nhánh trên 0,50, nhánh dưới 0,47 m | Đo lại 3,84 tới 4,81 m; `a321_motion` |
+| 80 | vừa | Bệ giữa một bề ngang từ đầu tới cuối; hai cụm đài hẹp hơn thân bệ | Mẫu 3D: trước 0,53 m, sau 0,41 m; ảnh thật có thu | Một tấm phẳng 476 mm | Phần trước 496 mm, phần sau 410 mm là tấm riêng; hai cần ở 28 % và 72 % của phần sau | `a321_motion` |
+| 81 | vừa | Bánh trim mỏng, vạch trắng nhỏ | Dày 17 mm; mẫu 25 tới 30 mm, ba mảng trắng lớn | Hết chỗ giữa hai cụm đài | Hai cụm đài dời ra 10 mm, bánh dày 25 mm, mảng trắng 5,5 cm | `a321_motion`, xem ảnh |
+| 82 | nhẹ | Dưới dải FCU là hốc ngang rồi vách đứng | Mẫu và ảnh thật: mặt tối dốc vào bảng chính | | Mặt dốc từ đáy FCU vào đỉnh bảng, núm gió nằm trên mặt dốc | Xem ảnh |
+| 83 | vừa | Gối tựa đầu hẹp, rời khỏi lưng ghế | Rộng 0,39 m; mẫu 0,51 m, ôm liền | | Rộng 0,51 m, có vỏ sau, liền lưng ghế | Xem ảnh |
+| 84 | nhẹ | Cần phanh đỗ là thanh vuông; trụ giữa hai bàn đạp mảnh và chìm | Ảnh thật: tay chữ T, trụ hình nêm lớn | | Tay chữ T bo tròn; trụ rộng 0,18 m, sáng hơn | Xem ảnh |
+| 85 | nhẹ | Gốc cánh đuôi ngang không có tấm che | Ảnh HB-IOF, HS-VKJ | Vòng 3 bỏ hẳn theo ảnh D-AISV, nơi sơn trùng màu | Tấm đa giác nổi 12 mm, cùng màu sơn, viền khe tối | Xem ảnh |
 
 Người chấm nêu nhưng đo lại thì không sai:
 - Tấm cản bên trái mở khi nghiêng phải: chỉ là tên cột trong chuỗi khung. Ca `Nghiêng phải` đo trên mô hình thấy đúng bên.
@@ -187,6 +195,5 @@ Người chấm nêu nhưng đo lại thì không sai:
 - Mũi ngóc 5°/s rồi tụt: do máy lái thử nghiệm kéo cần cố định, không phải do máy bay.
 
 Để lại, có lý do:
-- Khoang tối dưới FCU: muốn có phải hạ cả bảng chính, mà chưa có số đo.
-- Bệ giữa thật thu hẹp ở phần sau; trong game vẫn một bề ngang vì chưa có số đo.
+- Mặt bệ giữa dốc: mẫu dốc từ y 0,504 xuống 0,434, game phẳng 0,412. Chỉ có mẫu nói vậy, chưa đối chiếu được với ảnh hay bản vẽ, nên để phẳng.
 - Vây gốc đuôi còn nếp gãy, vật liệu quá sạch, thân phản chiếu yếu, hàng cửa sổ đều tăm tắp: mức nhẹ và vừa, để đợt sau.

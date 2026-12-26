@@ -220,3 +220,94 @@ Lệnh:
 - Bản đồ mã nguồn: `python -X utf8 tools/bando.py` (Python có cài `graphifyy`), khoảng 12 giây, ghi vào `graphify-out/` ngoài git. Chạy lại sau mỗi nhóm sửa.
 - Tra trước khi đọc tệp: `graphify def TÊN`, `callers TÊN`, `outline TỆP`, `importers TỆP`, `section "Tiêu đề"`, `query "..." --budget 1500`. Đặt `PYTHONUTF8=1` cho chữ tiếng Việt. Cạnh ghi INFERRED là đoán theo tên, phải mở mã xem lại.
 - Chơi thử: `O=4 node tools/choi.mjs <thư mục ra> <clear|xwind|rain|lowcloud|haze> <dawn|morning|noon|dusk|night> <line|train>`, khoảng 50 phút.
+
+## Hạc 220: vòng 3, kiểm tra cuối và so với mẫu 3D (26-12-2026)
+
+Đã xong: lỗi 60 tới 77 (commit `d935662`), 355 ca đạt, golden 3 ca trùng. Trỏ chuột Hạc 220 448 nút, Nhạn 180 294 nút, sai 0. Ba chuyến máy lái liền (quang, mưa, gió ngang) đều 100 điểm, 0 lỗi trang. Bản web 286,9 MB, bay trọn chuyến mỗi máy 100 điểm, thiếu 0 tệp. Fps so với `9c8dde3`: chưa có số tin được vì CPU máy lúc đo 300 tới 440 ms (cần khoảng 150 ms).
+
+### Mẫu dùng làm thước
+
+- Tệp ở `a320/a320_cockpit_2/`, ngoài git. Giấy phép CC-BY-4.0. Là đời neo, cánh cong đầu, động cơ khác, thân ngắn hơn, nên chỉ lấy số đo; không chép lưới hay ảnh vào game.
+- 537.648 tam giác, 135 lưới, 13 vật liệu, 40 MB hình, 3,8 MB ảnh, không có hoạt ảnh. Vỏ Hạc 220 khoảng 81 nghìn tam giác.
+- Tỉ lệ 4,123, dời y 0,404 m. Sau khi quy: thân 4,20 × 3,97 m, bản vẽ hãng 4,14 × 3,95.
+- Lệch nhau thì tin bản vẽ hãng (Aircraft Characteristics 3/2022, mục 2-2-0 và 2-3-0) rồi ảnh thật, sau cùng mới tới mẫu.
+
+### Số đo, mét
+
+Buồng lái dùng toạ độ khoang game: x sang phải, y lên, z về sau.
+
+| Bộ phận | Mẫu | Hạc 220 | Đối chiếu |
+|---|---|---|---|
+| Mặt dốc tối dưới dải FCU | y 0,98 (z -0,32) xuống 0,88 (z -0,50) | không có; đáy FCU 0,952, bảng chính bắt đầu ngay 0,885 | ảnh thật có |
+| Mặt bảng chính | z -0,61 ở y 0,86, nghiêng ra -0,52 ở y 0,56 | đỉnh y 0,885, z -0,557 | ảnh thật có hốc sâu |
+| Gờ dưới hai màn | y 0,70 tới 0,64, z -0,45 tới -0,40 | chưa đo | |
+| Bệ giữa, phần trước | rộng 0,53 | rộng 0,496 | |
+| Bệ giữa, phần sau từ z 0,10 | thu còn 0,41, hết ở z 0,40 | không thu | ảnh thật có thu |
+| Mặt bệ | dốc: 0,504 (z -0,34), 0,485 (-0,20), 0,462 (-0,06), 0,431 (0,08), rồi phẳng 0,434 | phẳng 0,412 | |
+| Bánh trim | x ±0,09, dày 0,025 tới 0,03, dây cung 0,24, đỉnh y 0,56, ba mảng trắng lớn | x ±0,0745, dày 0,017, bán kính 0,138 | |
+| Cần phanh gió, cần cánh tà | x -0,08 và +0,08 | chưa đo | |
+| Cần phanh đỗ | tay chữ T | núm xoay | ảnh thật chữ T |
+| Trụ bàn đạp | khối nêm lớn giữa hốc chân | không có khối nêm | ảnh thật có |
+| Ghế: gối tựa | rộng gần bằng lưng ghế (0,51), ôm liền qua mép trên | gối rời, hẹp hơn | ảnh thật như mẫu |
+| Tay vịn ghế | y 0,654 | chưa đo | |
+| Trụ giữa kính | rộng 0,11 | chưa đo | |
+
+Vỏ, cao so với mặt đất, máy đứng yên:
+
+| Bộ phận | Bản vẽ hãng, 93,9 t | Hạc 220 | Mẫu |
+|---|---|---|---|
+| Tấm chắn đầu cánh, đỉnh | 4,73 tới 4,76 | 4,69 | không có tấm chắn |
+| Tấm chắn đầu cánh, đáy | 3,76 tới 3,84 | 3,17 | |
+| Tấm chắn cao tổng cộng | 0,97 | 1,52 | |
+| Đầu cánh ở x 16,5 | khoảng 4,2 (suy từ hình vẽ) | 3,69 | 4,64, nhưng càng của mẫu đang duỗi |
+| Đầu cánh đuôi ngang | 5,34 tới 5,37 | 5,48 | |
+| Đáy vỏ động cơ (CFM 5B) | 0,59 tới 0,60 | 0,62 | |
+| Đỉnh cánh đuôi đứng | 11,85 tới 11,97 | 11,79 | |
+| Vệt bánh chính, mép ngoài | 8,97 | 8,90 | 8,98 |
+
+- Cánh Hạc 220 so với thân thấp hơn mẫu 0,49 m ở x 8, 0,57 ở x 14 và 0,64 ở x 16,5; ở gốc (x 3) thấp hơn 0,13.
+- Mũi: Hạc 220 tròn hơn mẫu ở 1 m đầu, đỉnh cao hơn 7 tới 9 cm.
+- Gốc cánh đuôi ngang: mẫu và ảnh thật HB-IOF, HS-VKJ có tấm che đa giác quanh gốc; D-AISV, D-AIRO sơn trùng màu thân nên khó thấy. Vòng 3 đã bỏ mảng này theo hai ảnh sau, nên trả lại dạng nổi nhẹ, cùng màu thân.
+
+### Làm tiếp
+
+1. Gửi báo cáo so mẫu, rồi sửa một lượt: cánh và tấm chắn đầu cánh, khoang tối dưới FCU, bệ dốc và thu hẹp, bánh trim, cần phanh đỗ, trụ bàn đạp, ghế, tấm che gốc đuôi.
+2. Chụp xem ảnh, đủ kiểm thử và golden, commit, trỏ chuột lại, dựng web, đo fps lúc máy rảnh.
+3. Dọn `D:\CatCanh-tam\v3` và worktree `wt`, báo cáo cuối.
+
+Script đo và ghép ảnh: `D:\CatCanh-tam\v3\js` (`ve.py`, `do2.py` tới `do5.py`).
+
+Đường viền cánh nhìn từ trước, cao so với đất (hình 2-2-0 của hãng, đo ở nét vẽ; Hạc 220 đo từ lưới):
+
+| Cách tim, m | Hãng, mép trên / dưới | Hạc 220 trước sửa | Thiếu ở mép trên |
+|---|---|---|---|
+| 2,6 | 3,29 / 2,57 | 2,93 / 2,09 | 0,36 |
+| 7,5 | 3,69 / 3,35 | 3,13 / 2,71 | 0,56 |
+| 10 | 3,88 / 3,62 | 3,31 / 2,96 | 0,57 |
+| 13 | 4,12 / 3,94 | 3,53 / 3,26 | 0,59 |
+| 16 | 4,36 / 4,26 | 3,75 / 3,56 | 0,61 |
+
+Thân thì đúng (đỉnh 5,92, hãng 5,94), nên phải nâng cả cánh, giữ nguyên động cơ và bánh. Đáy vỏ ray cánh tà của hãng: 2,63 (ray 2), 3,06 (ray 3), 3,40 (ray 4).
+
+Đã sửa trong mã (chưa commit): nâng cánh (`LIFT` ở `form.js`, tham số `up` của `wing()` mặc định 0), gốc càng chính lên -0,55, đèn hạ cánh, bầu bụng, tấm chắn `FH`. Đo lại: mép trên cánh lệch hãng 0,02 tới 0,08 m, tấm chắn 3,84 tới 4,81 m. Tiếp: buồng lái (khoang tối dưới FCU, bệ, bánh trim, phanh đỗ, trụ bàn đạp, ghế), tấm che gốc đuôi.
+
+### Đã sửa theo số đo (26-12-2026, chiều)
+
+| Bộ phận | Trước | Nay |
+|---|---|---|
+| Cánh, mép trên so với hãng | thấp hơn 0,36 tới 0,61 m | lệch 0,02 tới 0,08 m |
+| Tấm chắn đầu cánh | cao 1,52 m | 0,97 m |
+| Bệ giữa | 496 mm suốt | trước 496, sau 410 mm (tấm `ped` và `pedA`) |
+| Hai cần sau bánh trim | cách tim 105 mm | 90 mm, 28 % và 72 % của phần sau |
+| Bánh trim | tim 74,5 mm, dày 17 | tim 79 mm, dày 25, mảng trắng 5,5 cm |
+| Gối tựa đầu | rộng 0,39 m, rời | 0,51 m, liền lưng ghế |
+| Trụ bàn đạp | rộng 0,14 m | 0,18 m |
+| Dưới FCU | hốc ngang rồi vách đứng | mặt tối dốc vào đỉnh bảng chính |
+| Phanh đỗ | thanh vuông | tay chữ T |
+| Gốc cánh đuôi ngang | trơn | tấm che đa giác nổi 12 mm |
+
+Không theo mẫu: mặt bệ dốc (chỉ mẫu có, chưa đối chiếu), mũi tròn hơn 7 tới 9 cm ở 1 m đầu (chưa đối chiếu).
+
+### Còn lại
+
+Trỏ chuột lại Hạc 220, dựng web và bay thử, đo fps lúc máy rảnh (không chạy gì khác, xen kẽ `GOC=D:/CatCanh-tam/wt`), dọn `v3` và `wt`, báo cáo cuối.

@@ -215,4 +215,8 @@ Còn lại, theo thứ tự:
 3. Vòng 3: một người chấm mới chấm buồng lái, thân, chuyển động bằng chuỗi khung.
 4. Kiểm tra cuối: `tools/pick.mjs` cả hai máy, `tools/ba_chuyen.mjs`, `npm run build` rồi `tools/web_test.mjs`, fps so với `9c8dde3` (chưa đo được vì máy bận).
 
-Lệnh: `npm test`, `node tools/golden.mjs so`.
+Lệnh:
+- Trước mỗi commit: `npm test` (348 ca) và `node tools/golden.mjs so` (3 ca phải trùng), chạy cùng lúc được, khoảng 2 tới 5 phút tuỳ máy.
+- Bản đồ mã nguồn: `python -X utf8 tools/bando.py` (Python có cài `graphifyy`), khoảng 12 giây, ghi vào `graphify-out/` ngoài git. Chạy lại sau mỗi nhóm sửa.
+- Tra trước khi đọc tệp: `graphify def TÊN`, `callers TÊN`, `outline TỆP`, `importers TỆP`, `section "Tiêu đề"`, `query "..." --budget 1500`. Đặt `PYTHONUTF8=1` cho chữ tiếng Việt. Cạnh ghi INFERRED là đoán theo tên, phải mở mã xem lại.
+- Chơi thử: `O=4 node tools/choi.mjs <thư mục ra> <clear|xwind|rain|lowcloud|haze> <dawn|morning|noon|dusk|night> <line|train>`, khoảng 50 phút.

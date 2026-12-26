@@ -35,6 +35,7 @@ Ký hiệu dưới đây dùng trong `systems_a321.md`, khác với ký hiệu c
 | E | EASA SIN 2008-10, https://ad.easa.europa.eu/blob/SIN%202008-10%20Airbus%20A318_A319_A320_A321%20Standard%20Operating%20Procedures.pdf/SIB_2008-10_1 | Ground spoiler, phanh tự động, cần ga khi hạ cánh | Đã đọc |
 | B | Tài liệu FlyByWire, https://docs.flybywiresim.com | Tác dụng từng nút, màn hình, FMA, MCDU, quy trình | Đã đọc. Thứ cấp, viết cho A320neo mô phỏng. Kho không ghi giấy phép nên chỉ lấy dữ kiện, không chép câu chữ hay hình |
 | K, U | Kiến thức chung, ước lượng | Mục 24 của `systems_a321.md` | **Chưa đối chiếu** |
+| EG | Honeywell MK V và MK VII EGPWS Pilot Guide, bản D (3/2000), https://antena.fe.uni-lj.si/literatura/Razno/Avionika/radar/EGPWS.pdf | Mức báo GLIDE SLOPE: 1,3 chấm dưới 1.000 ft, nới dưới 150 ft | Đã đọc trang 19 và 20. Tài liệu không cho độ dốc của phần nới: **chưa đối chiếu** |
 
 Không dùng: các bản FCOM, FCTM, AMM đăng lậu, kể cả khi hiện trong kết quả tìm kiếm. Chưa lấy được: báo cáo của ATSB (máy chủ không trả lời) và BEA về A321.
 

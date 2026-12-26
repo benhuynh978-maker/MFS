@@ -94,6 +94,13 @@ Mỗi chuyển động chụp chuỗi 8 tới 25 khung cách đều, kèm góc v
 | 57 | vừa | Bánh mũi lắc răng cưa 5° mỗi 0,7 giây khi máy lái lăn; phím bẻ lái cũng khởi động và dừng đột ngột | Đo góc bánh mũi 12 giây | Lệnh lái nhảy bậc, bánh quay với tốc độ không đổi | Làm mềm lệnh tay lái (trễ 0,2 giây) và lệnh của máy lái | Xem số đo |
 | 58 | nhẹ | Đèn đáp dưới gốc cánh luôn thò ra dù đang RETRACT | `cd_moi.jpg` | Không nối với trạng thái đèn | Gập, thả trong 4 giây | `a321_motion` |
 | 59 | vừa | Nhìn từ ngoài, cần gạt mưa chìm vào kính nửa vòng quét | Hở tính theo mặt kính cong | Quét trên mặt phẳng, kính thì cong | Cần ngả và nhấc theo mặt kính, hở dưới 3 cm | `a321_motion` |
+| 60 | nặng | Dựng máy ở 50 % N1 trên băng mà chạm Q/E thì mũi vọt sang bên 10 tới 13°, máy bay trôi khỏi tim | Lượt gió ngang: lệch 10,7 m, mũi từ 248° tới 261°; mô phỏng 32 ca: đứng lệch 6 m thì trôi tới 24 m, trời lặng cũng bị | Phím còn quay tay lái mũi tới 75° cho tới khi ga lên nấc cất cánh | Ga quá mức lăn (9 tới 11) thì tay lái mũi thu dần còn vài độ, phần còn lại là bàn đạp; sau sửa không ca nào lệch quá chỗ đứng | `a321_critic` |
+| 61 | nhẹ | Khoá đai trên ghế trông như quả cầu mạ bóng to bằng nắm tay | Ảnh lượt gió ngang, bảng ghế phải | Đĩa khoá làm trơn cả cạnh nên bóng như cầu | Đĩa dẹt 5 cm, mặt nhôm có gờ xoay, đầu dây sẫm | Xem ảnh |
+| 62 | vừa | Hạ cánh bình thường bị báo GLIDE SLOPE ngay trước khi chạm bánh, trừ 6 điểm | Cả hai lượt vòng 3, kêu ở 30 tới 60 ft | Ngưỡng 1,3 chấm giữ nguyên tới 30 ft, trong khi gần sân thì lệch vài mét đã quá ngưỡng | Dưới 150 ft nới dần ngưỡng, theo hướng dẫn EGPWS của Honeywell; độ dốc chưa đối chiếu | `a321_critic` |
+
+Lượt gió ngang (vòng 3): đi đủ từ menu tới tắt máy, 95 ảnh, không lỗi trang. Chạm bánh lệch tim 0,2 m, chạy chậm lại lệch tối đa 7,8 m với gió ngang giật 26 kt. Một lần lăn núm tần số không tới số cần, lần sau được; chưa rõ nguyên nhân, chưa gặp lại.
+
+Lượt huấn luyện (vòng 3, sau khi sửa lỗi 60 và 61): đi đủ từ menu tới tắt máy, 0 lỗi, 92 điểm. Chạy đà lệch tim 1,9 m; chạm bánh 165 ft/phút, lệch 0,8 m; chạy chậm lại lệch 0,9 m. Hai mục trừ điểm: đổi tần số trước khi đài bàn giao (người chơi giả lập vội, lời dặn đúng) và GLIDE SLOPE (lỗi 62).
 
 Bảng điểm. Điểm do người làm tự chấm theo chuỗi khung hình; người chấm mới sẽ chấm lại ở vòng 3. Không xem được video máy thật, nên cột "ngoài đời" chỉ dựa trên tài liệu và ảnh.
 
@@ -132,4 +139,4 @@ Người soi nêu nhưng không phải lỗi: leo ở 155 tới 160 kt (mũi ch�
 
 Không coi là lỗi: đèn cảnh báo tắt không đọc được ban đêm; nắp FIRE che một phần nút AGENT (ảnh thật cũng vậy). Để lại vì nhẹ: mép đường lăn gãy khúc theo dữ liệu OSM, người và xe còn thô, chấm lặp trên bê tông.
 
-Nhạn 180 cũng có lỗi 1 (lệch 14 m, hướng 7,7°), 4, 6, 7, 14, 15 và 25. Theo yêu cầu, chỉ ghi lại, không sửa.
+Nhạn 180 cũng có lỗi 1 (lệch 14 m, hướng 7,7°), 4, 6, 7, 14, 15, 25, 47, 48 (càng mũi), 50 (quạt), 52 và 62. Theo yêu cầu, chỉ ghi lại, không sửa.

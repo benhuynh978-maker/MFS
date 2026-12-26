@@ -275,7 +275,7 @@ Vỏ, cao so với mặt đất, máy đứng yên:
 2. Chụp xem ảnh, đủ kiểm thử và golden, commit, trỏ chuột lại, dựng web, đo fps lúc máy rảnh.
 3. Dọn `D:\CatCanh-tam\v3` và worktree `wt`, báo cáo cuối.
 
-Script đo và ghép ảnh: `D:\CatCanh-tam\v3\js` (`ve.py`, `do2.py` tới `do5.py`).
+Script đo và ghép ảnh: `D:\CatCanh-tam\viec\do_mau` (`ve.py`, `do2.py` tới `do6.py`).
 
 Đường viền cánh nhìn từ trước, cao so với đất (hình 2-2-0 của hãng, đo ở nét vẽ; Hạc 220 đo từ lưới):
 
@@ -308,6 +308,15 @@ Thân thì đúng (đỉnh 5,92, hãng 5,94), nên phải nâng cả cánh, gi�
 
 Không theo mẫu: mặt bệ dốc (chỉ mẫu có, chưa đối chiếu), mũi tròn hơn 7 tới 9 cm ở 1 m đầu (chưa đối chiếu).
 
+### Kiểm tra cuối trên bản `b6e2e9b` (26-12-2026)
+
+- 357 ca đạt, golden 3 ca trùng. Trỏ chuột Hạc 220: 448 nút, sai 0. Nhạn 180 trỏ trên `d935662`: 294 nút, sai 0 (mã nút của nó không đổi từ đó).
+- Ba chuyến máy lái liền (quang, mưa, gió ngang): đều 100 điểm, 0 lỗi trang.
+- Bản web 287,0 MB, 6056 tệp; mỗi máy bay trọn một chuyến 100 điểm, thiếu 0 tệp.
+- Fps so với `9c8dde3`, đậu ở bến, 6 cặp xen kẽ: buồng lái 38,0 so với 39,0 (-2,6 %), ngoài 43,5 so với 44,2 (-1,6 %). Máy đang tự hãm (CPU 240 tới 464 ms, bình thường 150) nên số tuyệt đối thấp. Lệnh vẽ trong buồng lái 142 so với 140, tam giác bằng nhau. Các chặng khác chưa đo được số tin được.
+
 ### Còn lại
 
-Trỏ chuột lại Hạc 220, dựng web và bay thử, đo fps lúc máy rảnh (không chạy gì khác, xen kẽ `GOC=D:/CatCanh-tam/wt`), dọn `v3` và `wt`, báo cáo cuối.
+- Âm thanh: `D:\CatCanh-amthanh` mới có `DANH_SACH.md`, chưa có tệp tiếng nào; game vẫn dùng tiếng tổng hợp.
+- Sau lỗi 63 tới 85 chưa có ai chấm điểm lại.
+- Chưa push.

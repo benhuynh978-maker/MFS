@@ -20,8 +20,8 @@ function base(c, w, h) {
     const hill = o => { c.beginPath(); c.moveTo(8, -3.2); c.lineTo(8.6, -3.2); c.bezierCurveTo(13.5, -1.85 + o, 20, -1.62 + o, 26.4, -1.05 + o); c.bezierCurveTo(31.6, -.55 + o, 34.6, 1.2 + o, 37.2, 3.2); c.lineTo(FL, 3.2); c.lineTo(FL, -3.2); c.closePath(); };
     for (const [o, col] of [[.36, COL.gold], [.31, COL.cream], [.20, COL.gold], [.115, COL.cream], [.09, COL.gold], [0, COL.green]]) { c.fillStyle = col; hill(o); c.fill(); } c.fillStyle = COL.deep; c.fillRect(13, -3.2, FL, .95);
     text(c, side, side > 0 ? 10.75 : 7.75, 1.28, 1.10, 'SAO LA', '800', COL.green, 6); text(c, side, side > 0 ? 7.05 : 12.95, 1.14, .56, 'AIRWAYS', '700', '#b9791d', 12);
-    // Mảng kim loại quanh gốc cánh đuôi ngang
-    c.fillStyle = '#a4a9ab'; c.beginPath(); [[38.15, 1.42], [38.7, 1.70], [41.2, 1.72], [42.0, 1.60], [42.0, 1.25], [41.2, 1.12], [38.7, 1.14]].map(toQ).forEach(([a, q], i) => i ? c.lineTo(a, q) : c.moveTo(a, q)); c.closePath(); c.fill(); text(c, side, 31.3, -.62, .40, REG, '600', COL.cream, 4); text(c, side, side > 0 ? 5.75 : 6.05, -.92, .16, 'Hạc 220', '600', COL.green, 1);
+    // Gốc cánh đuôi ngang sơn liền màu thân (ảnh D-AISV, D-AIRO), chỉ còn vệt cọ mờ
+    text(c, side, 31.3, -.62, .40, REG, '600', COL.cream, 4); text(c, side, side > 0 ? 5.75 : 6.05, -.92, .16, 'Hạc 220', '600', COL.green, 1);
   });
 }
 const lines = (c, side, k = 1) => {

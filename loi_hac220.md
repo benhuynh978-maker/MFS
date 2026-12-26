@@ -140,3 +140,53 @@ Người soi nêu nhưng không phải lỗi: leo ở 155 tới 160 kt (mũi ch�
 Không coi là lỗi: đèn cảnh báo tắt không đọc được ban đêm; nắp FIRE che một phần nút AGENT (ảnh thật cũng vậy). Để lại vì nhẹ: mép đường lăn gãy khúc theo dữ liệu OSM, người và xe còn thô, chấm lặp trên bê tông.
 
 Nhạn 180 cũng có lỗi 1 (lệch 14 m, hướng 7,7°), 4, 6, 7, 14, 15, 25, 47, 48 (càng mũi), 50 (quạt), 52 và 62. Theo yêu cầu, chỉ ghi lại, không sửa.
+
+### Vòng 3: người chấm mới, chưa biết gì về dự án
+
+Người chấm xem 26 ảnh ngày, 10 ảnh đêm buồng lái, 44 chuỗi khung và 50 ảnh thật. Trung bình buồng lái 6,8, thân 6,9, chuyển động 7,15. Điểm chấm **trước** khi sửa các lỗi 63 tới 77; sau khi sửa chưa có ai chấm lại.
+
+| Mục | Vòng 1 | Vòng 2 | Vòng 3 | | Mục | Vòng 1 | Vòng 2 | Vòng 3 |
+|---|---|---|---|---|---|---|---|---|
+| Khối, tỉ lệ khoang | 5 | 7 | 7 | | Mũi, kính lái | 4 | 6,5 | 7,5 |
+| Khung kính | 4 | 6 | 6 | | Tỉ lệ thân | 6 | 8 | 8,5 |
+| Bảng chính | 6 | 7 | 7 | | Cửa, cửa sổ | 5 | 6,5 | 7 |
+| FCU | 5 | 6,5 | 7,5 | | Cánh | 5 | 7 | 7 |
+| Bệ giữa | 5 | 6,5 | 6 | | Đầu cánh | 4 | 7 | 6 |
+| Cần ga | 3 | 5 | 6 | | Động cơ | 5 | 6,5 | 7 |
+| Bảng trần | 5 | 6,5 | 8 | | Càng | 3 | 5,5 | 6 |
+| Ghế | 3 | 4,5 | 6 | | Đuôi | 6 | 7,5 | 6,5 |
+| Cần lái cạnh | 5 | 5,5 | 7,5 | | Vật liệu thân | 5 | 6 | 6 |
+| Màu | 4 | 6,5 | 7,5 | | Nước sơn | 6 | 8 | 7,5 |
+| Vật liệu khoang | 4 | 5,5 | 6 | | | | | |
+| Chữ | 5 | 6 | 7,5 | | | | | |
+| Ánh sáng | 4 | 6 | 7 | | | | | |
+
+Chuyển động (chỉ vòng 3): cánh tà 7,5; tấm cản 8; thu thả càng 8; chạm bánh và uốn cánh 7; bẻ lái mũi 8; quạt và đảo chiều 7,5; cửa và ống lồng 7; cửa APU và tua bin gió 7; đèn đáp 6,5; gạt mưa 5. Cánh liệng, cần và bàn đạp: ảnh đưa không đủ để chấm.
+
+| # | Mức | Lỗi | Đo hoặc ảnh | Nguyên nhân | Đã sửa | Kiểm thử |
+|---|---|---|---|---|---|---|
+| 63 | nặng | Bánh càng chính lơ lửng trên mặt đất | Hở 11 cm lúc đậu | Mô hình lực chạm đất ở 3,56 m, chân vẽ chỉ dài 3,42 m | Chân duỗi thêm 13 cm, lốp bẹp 3 cm như bánh mũi | `a321_motion` |
+| 64 | nặng | Gạt mưa vượt mép trên kính và lấn trụ giữa | Đầu cần ra ngoài ô kính 8,3 cm | Góc quét và lưỡi dài quá ô kính | Dừng ở 103° (trước là 80°), lưỡi ngắn lại; còn cách mép 4 cm trở lên | `a321_motion` |
+| 65 | nặng | Cần phanh gió và cần cánh tà nằm sát hai mép bệ | 10 % và 90 % bề ngang; ảnh thật khoảng 30 % và 67 % | Xếp tấm sai | Đưa về 28 % và 72 %, xếp lại cửa buồng lái, máy in, phanh đỗ, tay quay thả càng theo ảnh | `a321_motion` |
+| 66 | vừa | Bánh trim mỏng, chìm | Dày 14 mm, nhô 7,8 cm | | Dày 17 mm, nhô 9,4 cm, vạch trắng rộng hơn. Dày nữa thì che nút của hai tấm nghe | Xem ảnh |
+| 67 | vừa | Khung kính dày như cửa tàu, đinh to | Vành sáng 39 mm | | Vành 28 mm, gioăng đen rộng hơn, góc bớt tròn, đinh nhỏ và thưa | Xem ảnh |
+| 68 | nặng | Lưng ghế gãy khúc, tấm nắp chiếm nửa lưng, hai dải xanh không có thật | Ảnh Air France, Arlanda | | Vỏ cong liền, nắp nhỏ lại, bỏ hai dải | Xem ảnh |
+| 69 | nặng | Tấm chắn đầu cánh hai nhánh đối xứng | Ảnh `Airbus_A321_wingtip_fence` | Mép sau dùng chung công thức | Nhánh dưới ngắn hơn, mép sau gần thẳng đứng | Xem ảnh |
+| 70 | vừa | Mảng xám nhọn ở gốc cánh đuôi ngang; chân cánh lái hướng hở dần | Ảnh D-AISV, D-AIRO | | Sơn liền màu thân, chân cánh lái ôm lưng thân, chừa 4 cm | Xem ảnh |
+| 71 | vừa | Thả cánh tà: khe quá rộng, vỏ ray và que xả tĩnh điện chọc qua mặt cánh | Ray nhô 10 cm | Vỏ ray quay cả khối; que gắn vào cánh cố định | Nửa trước vỏ ray đứng yên, que dời ra cánh liệng, cánh tà lùi ít hơn | `a321_motion` |
+| 72 | vừa | Cửa đảo chiều rách mép, răng cưa trắng | Chuỗi `cham_cang` | Hai má cửa không khép | Khép kín thành khối | Xem ảnh |
+| 73 | vừa | Cửa càng mũi bóng như inox, có vân sọc | `cangm` | Dùng chung vật liệu bóng của thân, bóng đổ tự cắt | Sơn mờ, không nhận bóng đổ | Xem ảnh |
+| 74 | vừa | Đèn đáp: đốm sáng lệch, mặt đèn vẫn tối | Lệch 4 cm | Điểm sáng không trùng tâm đèn | Đặt đúng tâm, cả mặt đèn sáng | Xem ảnh |
+| 75 | vừa | Tua bin gió lòi qua vỏ trước khi cửa mở; cửa trắng trên nền xanh | Chuỗi `rat` 1,17 s | | Cất sâu hơn 34 cm, cửa khép áp vỏ và cùng màu | Xem ảnh |
+| 76 | vừa | Ống lồng áp vào khi quạt còn quay 10 tới 14 % | Chuỗi `tatdat_ong` | Chỉ chờ tắt cần nhiên liệu | Hạc 220 chờ cả hai N1 dưới 5 %. Nhạn 180 giữ như cũ | `a321_motion` |
+| 77 | nhẹ | Gờ bàn kéo dưới màn hình sáng và nhô ra; hốc trên trần hình tam giác | Ảnh thật | | Gờ sẫm, lùi 18 mm; hốc hình chữ D | Xem ảnh |
+
+Người chấm nêu nhưng đo lại thì không sai:
+- Tấm cản bên trái mở khi nghiêng phải: chỉ là tên cột trong chuỗi khung. Ca `Nghiêng phải` đo trên mô hình thấy đúng bên.
+- Cần ga ở mức không tải nằm quá sau: do góc nhìn. Nhìn từ sau như ảnh mẫu thì đầu cần ở nửa trước.
+- Mũi ngóc 5°/s rồi tụt: do máy lái thử nghiệm kéo cần cố định, không phải do máy bay.
+
+Để lại, có lý do:
+- Khoang tối dưới FCU: muốn có phải hạ cả bảng chính, mà chưa có số đo.
+- Bệ giữa thật thu hẹp ở phần sau; trong game vẫn một bề ngang vì chưa có số đo.
+- Vây gốc đuôi còn nếp gãy, vật liệu quá sạch, thân phản chiếu yếu, hàng cửa sổ đều tăm tắp: mức nhẹ và vừa, để đợt sau.

@@ -52,3 +52,25 @@ test('Gạt mưa nhìn từ ngoài bám mặt kính cong suốt vòng quét, kh�
 test('Đèn đáp gập phẳng khi RETRACT, chiếu ra trước khi thả', () => {
   const s = sim(), face = () => { pl.update(s.ac, s.f, .02); return new THREE.Vector3(0, 0, -1).applyQuaternion(pl.ldg[0].quaternion); }; s.ac.cab.land = [0, 0]; assert.ok(face().y < -.99); s.ac.cab.land = [1, 1]; assert.ok(face().z < -.99);
 });
+// Thêm sau vòng chấm 3: lốp chính từng hở mặt đất 11 cm, đầu cần gạt vượt mép kính 8 cm, vỏ ray chọc lên lưng cánh
+test('Đậu và chạm đất: đáy lốp nằm sát mặt đất ở cả ba càng, bay thì chân duỗi thêm', () => {
+  const s = sim(), low = () => { for (let i = 0; i < 5; i++) pl.update(s.ac, s.f, .02); pl.group.updateMatrixWorld(true); return pl.G.map(g => new THREE.Box3().setFromObject(g.W[0].o, true).min.y); }, gz = s.f.K.gear.map(g => g.z); s.f.ra = 0; s.f.pitch = 0;
+  for (const c of [[.18, .20, .20], [.21, .16, .16], [.12, .30, .28]]) { s.f.comp = c; low().forEach((y, i) => { const h = y + gz[i] - c[i]; assert.ok(h < .005 && h > -.05, `càng ${i} nén ${c[i]}: hở ${h.toFixed(3)} m`); }); }
+  s.f.comp = [0, 0, 0]; const a = low(); s.f.ra = 5; low().forEach((y, i) => assert.ok(y < a[i] - .06, `càng ${i} không duỗi khi rời đất`)); s.f.ra = 0;
+});
+test('Gạt mưa quét trong lòng ô kính: đầu cần không vượt mép, không lấn trụ giữa', async () => {
+  const { WINDOWS } = await import('../src/aircraft/a321/cockpit/shell.js'), [A, B, C, E] = WINDOWS[0], e = A.clone().sub(B).normalize(), u = E.clone().sub(A); u.addScaledVector(e, -u.dot(e)).normalize(); const pv = B.clone().lerp(A, WIPE.u).addScaledVector(u, WIPE.v), P2 = [A, B, C, E].map(p => { const q = p.clone().sub(pv); return [q.dot(e), q.dot(u)]; });
+  const hop2 = (x, y) => Math.min(...P2.map((a, i) => { const b = P2[(i + 1) % 4], dx = b[0] - a[0], dy = b[1] - a[1]; return ((x - a[0]) * dy - (y - a[1]) * dx) / Math.hypot(dx, dy); }));
+  for (let k = 2; k <= 10; k++) { const a = WIPE.mid - WIPE.amp * Math.cos(k / 10 * Math.PI), r = WIPE.r[1]; assert.ok(hop2(r * Math.cos(a), r * Math.sin(a)) > .02, `góc ${(a * 57.3).toFixed(0)}: ${hop2(r * Math.cos(a), r * Math.sin(a)).toFixed(3)}`); }
+});
+test('Thả hết cánh tà: vỏ ray không nhô lên quá lưng cánh', () => {
+  st({ surf: { flap: 0, slat: 0 } }); const a = [4.87, 8.30, 11.91].map(y => hop('fair' + y, 0).max.y); st({ surf: { flap: 25, slat: 27 } }); [4.87, 8.30, 11.91].forEach((y, i) => assert.ok(hop('fair' + y, 0).max.y < a[i] + .02, `ray ${y} nhô ${(hop('fair' + y, 0).max.y - a[i]).toFixed(3)} m`));
+  const R = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), fl = [...pl.mv.flapI, ...pl.mv.flapO].map(q => q.p); for (const y of [4.87, 8.30, 11.91]) for (let z = 0; z < 7; z += .05) { R.set(new THREE.Vector3(y, 6, z), down); const f = R.intersectObject(pl.mv['fair' + y][0].o, false)[0], w = f && R.intersectObjects(fl, true)[0]; if (w) assert.ok(f.point.y < w.point.y + .005, `ray ${y} chọc qua cánh tà ${(f.point.y - w.point.y).toFixed(3)} m`); }
+});
+test('Bệ giữa: cần phanh gió và cần cánh tà ở khoảng 28 % và 72 % bề ngang, ngay sau bánh trim', async () => {
+  const { PANELS } = await import('../src/aircraft/a321/cockpit/layout.js'), S = PANELS.ped.items.filter(i => i.k === 'slot' && i.h > 100).map(i => i.x / 476).sort(); assert.equal(S.length, 2); assert.ok(S[0] > .22 && S[0] < .36 && S[1] > .62 && S[1] < .78, S.join());
+});
+test('Ống lồng của Hạc 220 chờ cả hai quạt gần dừng mới áp vào', () => {
+  const m = fs.readFileSync('src/app/ops.js', 'utf8').match(/if \((g\.flag\.bothOff && !this\.fin && .+?)\) \{ \/\*/); assert.ok(m); const vao = (n1, br) => !!new Function('g', 'sim', 'return ' + m[1]).call({ fin: false, app: { A: { ground: { bridge: br } } } }, { flag: { bothOff: true } }, { ac: { engines: n1.map(v => ({ n1: v })) } });
+  assert.equal(vao([14, 12], {}), false); assert.equal(vao([3, 6], {}), false); assert.equal(vao([3, 4], {}), true); assert.equal(vao([14, 12], undefined), true, 'máy kia giữ như cũ');
+});

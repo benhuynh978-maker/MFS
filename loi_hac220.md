@@ -75,6 +75,57 @@ Mức: **nặng** là thấy ngay hoặc làm kẹt chuyến bay; **vừa** là 
 | 45 | vừa | Bước qua 10.000 ft: vòng chỉ nút đứng mãi ở đèn đáp trái đã gập, không chỉ sang nút kế | Hai lượt chơi làm theo chỉ dẫn đều mất 8 tới 10 phút ở bước này | Bước không khai báo nấc cần đặt; lời dặn cũng không nói máy bay đang chờ ở 9.000 ft vì ràng buộc của đường bay (ALT CST) | Khai báo nấc, thêm lời dặn về ALT CST | `a321_critic` soát mọi bước |
 | 46 | nặng | Sau khi chạm bánh, giữ hướng bằng phím Q/E thì máy bay lắc rộng dần, suýt ra khỏi băng | Lượt đêm mưa: lệch 21,5 m, mũi quay tới 42°; mô phỏng sáu ca lệch 14,5 tới 37 m | Phím là đạp hết cỡ; thả ra mũi còn văng thêm 13° vì không có chân ghìm lại | Trên 40 kt, phím đặt tốc độ quay mũi, thả ra tự ghìm. Sáu ca còn 3 tới 6 m, bằng độ lệch lúc bắt đầu. Joystick đạp thẳng như cũ. Đây là trợ giúp cho bàn phím, máy thật không có | `a321_critic` (mã cũ 27,8 m) |
 
+### Chuyển động cơ khí (soát bằng chuỗi khung hình)
+
+Mỗi chuyển động chụp chuỗi 8 tới 25 khung cách đều, kèm góc và vị trí theo thời gian, nhìn từ ngoài và từ cửa sổ khách. Công cụ: `tools/chuoi.mjs`. Ảnh ghép: `cd_cang.jpg`, `cd_canh.jpg`, `cd_dongco.jpg`, `cd_moi.jpg`.
+
+| # | Mức | Lỗi | Số đo, ảnh | Nguyên nhân | Cách sửa | Kiểm thử giữ lỗi |
+|---|---|---|---|---|---|---|
+| 47 | nặng | Cánh trái động ngược: cánh tà vểnh lên, tấm cản cụp xuống, cánh tà trước và cánh liệng sai chiều | `cd_canh.jpg` | Nhân dấu bên trái hai lần | Bỏ một lần nhân, chỉ ở Hạc 220 | `a321_motion` |
+| 48 | nặng | Càng mũi gập ra sau; càng chính chọc thủng bụng vì không có cửa | `cd_cang.jpg` | Dựng theo Nhạn 180 | Càng mũi gập ra trước, khoét hốc, thêm hai cửa bụng | `a321_motion` |
+| 49 | vừa | Càng và cửa chạy cùng lúc, đều đều rồi dừng khựng | Cửa mở 37% thì càng đã rời khoá | Chạy tuyến tính, không chờ nhau | Cửa mở hết, càng chạy, càng khoá, cửa mới đóng. Mất áp thì dừng giữa chừng, thả trọng lực thì cửa để mở | `a321_motion` |
+| 50 | vừa | Quạt quay ngược chiều xoắn lá, nhảy tốc độ hình ở 25% N1, dừng khựng sau khi tắt máy | `cd_dongco.jpg` | Dấu quay; hai công thức ghép nhau; giảm tuyến tính | Quay thuận kim đồng hồ nhìn từ sau, đĩa mờ dần, quạt và lõi trôi chậm dần | `a321_motion` |
+| 51 | vừa | Cánh cứng đờ, không uốn theo tải | Đầu cánh lệch 0 m giữa đỗ và bay | Chưa làm | Uốn theo tải, có dao động tắt dần; động cơ, đèn đầu cánh đi theo. Đầu cánh nâng 0,82 m lúc bay bằng là số ước | `a321_motion` |
+| 52 | vừa | Giảm xóc nhảy 16 cm khi bánh cách đất 0,3 m | Đo `comp` và chỗ bánh | Hai công thức không nối nhau | Duỗi liên tục theo độ hở bánh | Xem chuỗi khung |
+| 53 | vừa | Cánh tà, tấm cản, cửa đảo chiều chạy và dừng đột ngột | Tốc độ nhảy từ 0 lên hết ngay một bước | Chạy tuyến tính | Có tăng và giảm tốc; còn một hệ thuỷ lực thì chậm một nửa | `a321_motion` |
+| 54 | vừa | Cửa khách, cửa hàng, cửa hút APU, tua bin gió (RAT) không động hoặc không có | `cd_moi.jpg` | Chưa làm | Làm đủ, theo trạng thái hệ thống | Xem chuỗi khung |
+| 55 | vừa | Ống lồng rời khi cửa khách còn mở, áp lệch cửa; ở Liên Khương đứng chờ đè lên cánh | `cd_moi.jpg` | Vị trí lấy theo Nhạn 180 | Vị trí riêng; cửa đóng kín mới rời | `a321_motion` |
+| 56 | nhẹ | Bàn đạp không động khi đạp lái hay đạp phanh | `cd_moi.jpg` | Chưa làm | Động theo lái, trim, phanh | Xem chuỗi khung |
+| 57 | vừa | Bánh mũi lắc răng cưa 5° mỗi 0,7 giây khi máy lái lăn; phím bẻ lái cũng khởi động và dừng đột ngột | Đo góc bánh mũi 12 giây | Lệnh lái nhảy bậc, bánh quay với tốc độ không đổi | Làm mềm lệnh tay lái (trễ 0,2 giây) và lệnh của máy lái | Xem số đo |
+| 58 | nhẹ | Đèn đáp dưới gốc cánh luôn thò ra dù đang RETRACT | `cd_moi.jpg` | Không nối với trạng thái đèn | Gập, thả trong 4 giây | `a321_motion` |
+| 59 | vừa | Nhìn từ ngoài, cần gạt mưa chìm vào kính nửa vòng quét | Hở tính theo mặt kính cong | Quét trên mặt phẳng, kính thì cong | Cần ngả và nhấc theo mặt kính, hở dưới 3 cm | `a321_motion` |
+
+Bảng điểm. Điểm do người làm tự chấm theo chuỗi khung hình; người chấm mới sẽ chấm lại ở vòng 3. Không xem được video máy thật, nên cột "ngoài đời" chỉ dựa trên tài liệu và ảnh.
+
+| Chuyển động | Ngoài đời | Trước | Sau | Còn lại |
+|---|---|---|---|---|
+| Cánh tà trước, sau | Hai bên cùng xuống; một hệ thuỷ lực thì nửa tốc độ | 2 | 8 | Số giây mỗi nấc lấy từ nguồn thứ cấp |
+| Cánh liệng | Hai bên ngược nhau; mất thuỷ lực thì rủ | 3 | 8 | Thời gian rủ lấy từ nguồn thứ cấp |
+| Tấm cản | Phanh gió, phụ lăn, bung khi chạm bánh | 2 | 8,5 | |
+| Cánh lái độ cao, bánh lái hướng, cánh đuôi ngang | Theo cần, theo trim | 7 | 8 | |
+| Cánh uốn | Cong lên khi mang tải, rung khi xóc | 0 | 7,5 | Độ uốn là số ước, chưa đối chiếu |
+| Thu, thả càng | Cửa mở, càng chạy, khoá, cửa đóng | 3 | 8 | Số giây chưa có tài liệu công khai |
+| Giảm xóc, chạm bánh | Bánh sau chạm trước, nhún rồi dịu | 5 | 8 | |
+| Bánh mũi bẻ lái | Quay êm tới 75° | 5 | 8 | Tốc độ quay chưa đối chiếu |
+| Quạt | Quay thuận kim đồng hồ nhìn từ sau, trôi lâu sau khi tắt | 4 | 8 | Số phút trôi chưa đối chiếu |
+| Cửa đảo chiều | Bốn cửa bật ra quanh mỗi động cơ | 7 | 8 | |
+| Cửa khách, cửa hàng | Cửa khách đẩy ra rồi trượt về trước; cửa hàng mở lên | 1 | 8 | |
+| Cửa hút APU | Mở trước khi nổ, đóng sau khi tắt | 0 | 7,5 | Chỗ đặt và chiều mở chưa đối chiếu |
+| Tua bin gió | Thò dưới bụng, quay theo gió | 0 | 7,5 | Chỗ đặt ước theo ảnh |
+| Đèn chớp, đèn đáp | Chớp đôi; đèn đáp gập dưới cánh | 6 | 8 | |
+| Gạt mưa | Quét bám kính, về nghỉ ở mép dưới | 5 | 8 | Nhịp SLOW, FAST chưa đối chiếu |
+| Thân chúi, ngóc | Chúi khi phanh, ngóc khi nhấc mũi | 7 | 8 | |
+| Xe đẩy, ống lồng | Cửa đóng rồi ống lồng mới rời | 4 | 8 | |
+| Cần và bàn đạp buồng lái | Động theo tay người lái | 6 | 8 | |
+
+Ba mục dưới 8 (cánh uốn, cửa hút APU, tua bin gió) vì chưa tìm được số đo hay ảnh đủ rõ, nên không chỉnh thêm theo đoán.
+
+Kiểm thử không bắt được: hình có đẹp không, vật có xuyên nhau ở góc lạ không. Khung hình (fps) của nhóm này **chưa đo được**, vì lúc đo máy đang chạy việc nặng khác (cột CPU 490 tới 700 ms, bình thường khoảng 150). Đo thay bằng số lệnh vẽ: tăng 2,3% trong buồng lái, 2,7% nhìn ngoài; số tam giác lệch dưới 0,1%. Sẽ đo lại fps ở lần kiểm tra cuối.
+
+Khi chụp, trang thử sập hai lần. Cùng kịch bản chạy lại trên bản cũ và bản mới đều sống, bộ nhớ không tăng; các tệp báo sập cùng một địa chỉ trong Chrome và có cả lần từ trước nhóm này. Nhiều khả năng do máy cạn bộ nhớ, chưa chứng minh trực tiếp.
+
+Nhạn 180 cũng có lỗi 47, 48 (càng mũi), 50 (quạt), 52. Chỉ ghi lại, không sửa.
+
 Người soi nêu nhưng không phải lỗi: leo ở 155 tới 160 kt (mũi chạm giới hạn 18° của SRS vì máy nhẹ); LDG MEMO muộn (chỉ trong bộ thử không có địa hình, nơi độ cao radio đo từ mực biển, nên **kiểm thử không bắt được lỗi độ cao radio khi tiếp cận**); FMA "LAND LOC" (tên biến nội bộ, màn hình gộp đúng); BAT 1, 2 (có bước, nhật ký bắt đầu sau bước đó); đèn đáp và lệch tim lúc chạy đà (do người chơi máy).
 
 Để lại: Đài Liên Khương nhận máy bay ở FL229, tốc độ F và S, lời thoại vô tuyến và bảng cộng dầu trên tờ kế hoạch (dùng chung với Nhạn 180, chưa có tài liệu đối chiếu).

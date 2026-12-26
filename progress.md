@@ -202,3 +202,17 @@ Kiểm tra cuối trên bản `0ad8007`:
 - Bản web dựng lại 286,1 MB, bay trọn một chuyến mỗi máy: 100 điểm, 0 lỗi, 0 tệp thiếu.
 - Chụp lại phím nhìn 1 tới 8 (phím 2 đủ bảy góc) ban ngày: đúng chỗ, không gì che màn hình.
 - Trong ảnh của `ba_chuyen.mjs` màn hình có thể còn SELF TEST lúc đã cất cánh: tự kiểm tra tính theo giờ thật 6 tới 8 giây, còn công cụ tua khoảng 400 lần. Không phải lỗi.
+
+## Hạc 220: chuyển động cơ khí (26-12-2026)
+
+Đã xong: soát bằng chuỗi khung hình, sửa lỗi 47 tới 59 trong `loi_hac220.md`, kèm bảng điểm và 11 ca `tests/a321_motion.test.js`. 348 ca đạt, golden 3 ca trùng.
+
+Mã mới: `systems/move.js` (tăng, giảm tốc), `exterior/motion.js` (uốn cánh, cửa bụng, tua bin gió, cửa APU, đĩa quạt, gạt mưa bám kính). Công cụ chụp chuỗi: `tools/chuoi.mjs`, hàm `mo(thư mục, tham số)` trả về `clip({ten, T, n, views, viec, ghi})`.
+
+Còn lại, theo thứ tự:
+1. Âm thanh: chờ tệp trong `D:\CatCanh-amthanh` (danh sách ở `DANH_SACH.md`). Chưa có thì giữ tiếng tổng hợp.
+2. Chơi lại trên mã mới: gió ngang, huấn luyện (`tools/choi.mjs`).
+3. Vòng 3: một người chấm mới chấm buồng lái, thân, chuyển động bằng chuỗi khung.
+4. Kiểm tra cuối: `tools/pick.mjs` cả hai máy, `tools/ba_chuyen.mjs`, `npm run build` rồi `tools/web_test.mjs`, fps so với `9c8dde3` (chưa đo được vì máy bận).
+
+Lệnh: `npm test`, `node tools/golden.mjs so`.

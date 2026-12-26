@@ -134,6 +134,13 @@ Các ảnh dưới đây chỉ để nhìn và so, nằm trong `data/raw/a321` (
 | [Finnair Airbus A321 OH-LZF Oslo Gardermoen 2024 (02)](https://commons.wikimedia.org/wiki/File:Finnair_Airbus_A321_OH-LZF_Oslo_Gardermoen_2024_(02).jpg) | Bahnfrend | CC BY-SA 4.0 |
 | [N102DN - Airbus A321-211 - Delta Air Lines](https://commons.wikimedia.org/wiki/File:N102DN_-_Airbus_A321-211_-_Delta_Air_Lines.jpg) | Colin Brown | CC BY 2.0 |
 
+## Chuyển động cơ khí của Hạc 220
+- Thứ tự cửa và càng: chỉ thị EASA EAD 2013-0132 và [bài hỏi đáp về càng A320](https://flyawaysimulation.com/ask/answers/airbus-a320-landing-gear-simulator/). Không tìm thấy số giây thu, thả càng.
+- Thời gian cửa càng, tốc độ cánh tà, một hệ thuỷ lực còn nửa tốc độ, cánh liệng rủ khi mất áp: mã nguồn mở FlyByWire A32NX, là **nguồn thứ cấp**, không phải tài liệu nhà sản xuất.
+- Chiều quay của quạt: [PPRuNe](https://www.pprune.org/tech-log/630773-starting-engine-fan-rotating-backwards.html).
+- Đèn chớp đôi: [Flightradar24](https://www.flightradar24.com/blog/airbus-boeing-visual-differences/), [Airliner Spotter](https://airlinerspotter.com/airbus-airliner-spotting-identification-guide.htm).
+- Chưa đối chiếu: độ uốn cánh, chỗ đặt tua bin gió, chỗ đặt và chiều mở cửa hút APU, nhịp gạt mưa, tốc độ quay bánh mũi, thời gian quạt trôi sau khi tắt máy. Chưa xem được video máy thật.
+
 ## Ước lượng, không có nguồn
 - Hệ số khí động, mô men quán tính, đường cong lực đẩy theo độ cao: tự chỉnh để khớp với tốc độ, góc ngóc và suất tiêu thụ thường thấy của cỡ máy bay này. Không phải số liệu nhà sản xuất.
 - Tốc độ V1, VR, V2 và VREF tính theo công thức riêng từ khối lượng, flap, nhiệt độ và độ cao. Không phải bảng tính năng thật.

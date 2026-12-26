@@ -49,7 +49,7 @@ export class Laws {
     } else { a = st.r * (env.onGround ? 1 : clamp(1.15 - f.ias / 450, .35, 1)) - (alt || dir ? pd / R2D * .35 : 0); this.phi = ph; if (ap && !env.onGround) { const pc = clamp((ap.bank - ph) * 1.1, -10, 10); a = pc / R2D * 107 / V * 1.4 + (pc - pd) / R2D * 1.4 * qs; } }
     c.roll = clamp(a, -1, 1);
     // ---- Hướng ---- giảm lắc và phối hợp rẽ do FAC, giới hạn góc bánh lái theo tốc độ
-    const fac = ac.fcc.n('fac') > 0, lim = clamp(1.2 - f.ias / 330, .18, 1), yd = fac && !env.onGround ? clamp((Math.sin(ph / R2D) * G / V * cth - r) * 1.7 * Math.min(1, qs * 2) - f.beta / R2D * .4, -.3, .3) : 0; c.yaw = clamp(man.yaw, -1, 1); c.rudder = clamp((c.yaw + (sw.rudTrim || 0) / 25 + (ap?.yaw || 0)) * lim + yd, -1, 1); c.tiller = man.tiller || 0; this.lim = lim; return c;
+    const fac = ac.fcc.n('fac') > 0, lim = clamp(1.2 - f.ias / 330, .18, 1), yd = fac && !env.onGround ? clamp((Math.sin(ph / R2D) * G / V * cth - r) * 1.7 * Math.min(1, qs * 2) - f.beta / R2D * .4, -.3, .3) : 0; c.yaw = clamp(man.yaw, -1, 1); c.rudder = clamp((c.yaw + (sw.rudTrim || 0) / 25 + (ap?.yaw || 0)) * lim + yd, -1, 1); c.tiller += ((man.tiller || 0) - c.tiller) * Math.min(1, dt * 5); this.lim = lim; return c;
   }
   surfE(f) { return f.surf.e; }
   gamma(f) { const V = Math.max(Math.hypot(f.v[0], f.v[1], f.v[2]), 20); return Math.asin(clamp(f.vs / V, -1, 1)) * R2D; }

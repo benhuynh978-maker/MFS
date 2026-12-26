@@ -17,3 +17,5 @@ __pycache__/
 /PROMPT.md
 .env*
 *.log
+# Bản đồ mã nguồn dựng bằng graphify
+/graphify-out/

@@ -8,10 +8,12 @@ export const P = { hx: 0, hy: 1, hz: 2, hp: 3, hw: 4, hr: 5, sp: 6, sw: 7, sr: 8
 const v3 = () => new Float64Array(3);
 // Khung ba trục từ hướng d và hướng phụ r (hàng: d, r, d×r)
 function khung(o, dx, dy, dz, rx, ry, rz) { let l = 1 / (sqrt(dx * dx + dy * dy + dz * dz) || 1); dx *= l; dy *= l; dz *= l; let k = rx * dx + ry * dy + rz * dz; rx -= k * dx; ry -= k * dy; rz -= k * dz; l = sqrt(rx * rx + ry * ry + rz * rz); if (l < 1e-6) { rx = abs(dy) < .9 ? 0 : 1; ry = abs(dy) < .9 ? 1 : 0; rz = 0; k = rx * dx + ry * dy; rx -= k * dx; ry -= k * dy; rz -= k * dz; l = sqrt(rx * rx + ry * ry + rz * rz); } l = 1 / l; rx *= l; ry *= l; rz *= l; o[0] = dx; o[1] = dy; o[2] = dz; o[3] = rx; o[4] = ry; o[5] = rz; o[6] = dy * rz - dz * ry; o[7] = dz * rx - dx * rz; o[8] = dx * ry - dy * rx; return o; }
+// Áo khoác dày: ngồi nhích ra trước từng này mét kẻo lưng áo xuyên lưng ghế
+const DAY = { nam4: .050, nu5: .040, nam6: .035, nam5: .015, nu4: .020, be2: .010 };
 export class Rig {
   // d: { j: [[x, y, z] x29], tip, cao }
   constructor(d) {
-    const J = this.J = new Float64Array(NB * 3); d.j.forEach((q, i) => J.set(q, i * 3)); this.cao = d.cao; const at = i => [J[i * 3], J[i * 3 + 1], J[i * 3 + 2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => hypot(...a); this.K = new Float64Array(NB * 9); this.at = at;
+    const J = this.J = new Float64Array(NB * 3); d.j.forEach((q, i) => J.set(q, i * 3)); this.cao = d.cao; this.day = DAY[d.ten] || 0; const at = i => [J[i * 3], J[i * 3 + 1], J[i * 3 + 2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => hypot(...a); this.K = new Float64Array(NB * 9); this.at = at;
     const K = (i, d, r) => { const o = new Float64Array(9); khung(o, ...d, ...r); this.K.set(o, i * 9); }; for (let i = 0; i < NB; i++) K(i, [0, 1, 0], [0, 0, 1]);
     this.tay = ARM.map((a, k) => { const s = k ? 'R' : 'L', S = at(a + 1), E = at(a + 2), H = at(a + 4), F = at(a + 5), G = at(a + 6), T = at(a + 7), tip = d.tip['fj' + s], tt = d.tip['th' + s], ref = [0, 0, 1]; K(a + 1, sub(E, S), ref); K(a + 2, sub(H, E), ref); K(a + 3, sub(H, E), sub(T, H)); K(a + 4, sub(F, H), sub(T, H)); K(a + 5, sub(G, F), sub(T, H)); K(a + 6, sub(tip, G), sub(T, H)); K(a + 7, sub(tt, T), sub(F, H)); return { u: len(sub(E, S)), f: len(sub(H, E)), h: len(sub(F, H)), g: len(sub(G, F)) + len(sub(tip, G)), S }; });
     this.chan = LEG.map((a, k) => { const H = at(a), N = at(a + 1), A = at(a + 2), B = at(a + 3); K(a, sub(N, H), [0, 0, -1]); K(a + 1, sub(A, N), [0, 0, -1]); return { u: len(sub(N, H)), f: len(sub(A, N)), H, A, B, bx: B[0] - A[0], by: B[1] - A[1], bz: B[2] - A[2], ya: A[1], yb: B[1] }; });
@@ -69,13 +71,13 @@ export function dungYen(rig, q, t = 0, ph = 0) {
 export const NGOI = ['dui', 'dan', 'xem', 'ngu', 'ta', 'ngo'];
 // Ngồi. y: cao mặt nệm, lui: hông lùi sau tâm bao nhiêu, nga: độ ngả lưng, sd: bên cửa sổ (+1 trái người ngồi)
 export function ngoi(rig, q, kieu, t = 0, ph = 0, o = {}) {
-  const { y = .475, lui = .10, nga = .21, sd = 1 } = o, b = sin(t * 1.35 + ph), w = sin(t * PI / 4 + ph), g = rig.tay[0].h, hy = y + .098 * rig.cao / 1.65, dx = rig.wx + .025, zt = rig.chan[0].u; q.fill(0); q[1] = hy + (rig.hy - rig.hj) * .8; q[2] = -lui; q[3] = -nga; q[6] = .02 + b * .012; q[9] = nga + .03 + .02 * w; q[10] = .04 * w; const kz = -lui + zt * .985, top = hy + .075;
+  const { y = .475, nga = .21, sd = 1 } = o, lui = (o.lui ?? .10) - rig.day, b = sin(t * 1.35 + ph), w = sin(t * PI / 4 + ph), g = rig.tay[0].h, hy = y + .098 * rig.cao / 1.65, dx = rig.wx + .025, zt = rig.chan[0].u; q.fill(0); q[1] = hy + (rig.hy - rig.hj) * .8; q[2] = -lui; q[3] = -nga; q[6] = .02 + b * .012; q[9] = nga + .03 + .02 * w; q[10] = .04 * w; const kz = -lui + zt * .985, top = hy + .075;
   for (let k = 0; k < 2; k++) { const s = k ? -1 : 1, o = P.A[k]; set(q, P.F[k], s * (dx + .03), 0, kz + .06 + (k ? .03 : 0) * sin(ph), s * .12, 0);
-    if (kieu === 0) set(q, o, s * (dx + .045), top + .035, -lui + zt * .52, s * .7, -.3, -.6, -s * .18, -.22, 1, -s, .1, 0, .28, 0);
+    if (kieu === 0) set(q, o, s * (dx + .035), top + .043, -lui + zt * (k ? .50 : .56), s * .7, -.3, -.6, -s * .26, -.20, 1, -s, .1, 0, .42, .05);
     else if (kieu === 1) set(q, o, s * .055, top + .045 + b * .003, -lui + zt * .40 + (k ? .02 : 0), s * .9, -.35, -.3, -s * .75, -.22, .62, -s * .25, .9, .5, .5, 0);
-    else if (kieu === 2) k ? set(q, o, -.075, top + .175 + b * .004, -lui + zt * .60, -.7, -.7, -.3, .10, .62, .70, .95, .1, .1, .42, 0) : set(q, o, .065, top + .150 + b * .004, -lui + zt * .60, .7, -.7, -.3, -.42, .45, .72, .3, .75, -.4, .45, 0);
+    else if (kieu === 2) k ? set(q, o, -.105, top + .185 + b * .004, -lui + zt * .56, -.7, -.7, -.3, .92, .12, .10, -.08, .80, .55, .13, 0) : set(q, o, dx + .035, top + .043, -lui + zt * .50, .7, -.3, -.6, -.26, -.20, 1, -1, .1, 0, .42, .05);
     else if (kieu === 3) set(q, o, s * .07, top + .040 + b * .005, -lui + zt * .36, s * .9, -.35, -.3, -s * .70, -.30, .60, -s * .3, .8, .5, .42, 0);
-    else if (kieu === 4) s === sd ? set(q, o, s * (dx + .03), top + .035, -lui + zt * .46, s * .7, -.3, -.6, -s * .2, -.22, 1, -s, .1, 0, .3, 0) : set(q, o, s * .262, y + .238, -lui + .205, s * .45, -.45, -.8, -s * .05, -.06, 1, -s * .35, 1, 0, .34, .05);
+    else if (kieu === 4) s === sd ? set(q, o, s * (dx + .03), top + .035, -lui + zt * .46, s * .7, -.3, -.6, -s * .2, -.20, 1, -s, .1, 0, .42, .05) : set(q, o, s * .262, y + .248, -lui + .190, s * .45, -.45, -.8, -s * .03, -.10, 1, -s * .9, .35, 0, .16, .05);
     else set(q, o, s * (dx + .02), top + .035, -lui + zt * (k ? .50 : .42), s * .7, -.3, -.6, -s * .25, -.2, 1, -s, .1, 0, .3, 0); }
   if (kieu === 2) { q[9] = nga + .40 + .03 * w; q[6] += .06; q[10] = .03 * w; } else if (kieu === 3) { q[9] = nga + .16 + .02 * b; q[11] = -sd * .30; q[10] = sd * .12; q[3] -= .04; } else if (kieu === 5) { q[10] = sd * (.85 + .08 * w); q[9] = nga - .02; q[7] = sd * .10; }
 }

@@ -42,6 +42,7 @@ export class Plane extends Airframe {
     this.cab = new THREE.Group(); G.add(this.cab); // kính cửa sổ khách, fx.js gắn giọt mưa vào đây
     // Cánh uốn, tua bin gió, cửa hút APU
     this.rat = rat(this, M); this.apuFlap = apuDoor(this, M, fusePt); this.flex = new Flex(); this.bend = bender(G); this.bend.apply([M.wing, M.slat, M.white, M.pyl, M.wick]); this.L0 = {}; for (const k of ['navL', 'navR', 'strobeL', 'strobeR']) this.L0[k] = this.L[k].y; this.ru = { ail: 0, el: 0 }; this.vis = { a: 0, e: 0, r: 0, n: 0 };
+    this.vo = [...this.group.children];
   }
   engines() {
     const { M } = this; this.revs = []; this.eng = []; for (const s of [1, -1]) {
@@ -100,7 +101,15 @@ export class Plane extends Airframe {
     this.lens.forEach((m, i) => { m.emissiveIntensity = ac.cab.landOn?.[i] ? 6 : 0; }); this.rat(ac.elec.ratOut, f.ias || 0, dt); this.apuFlap(ac.apu.flap); this.ldg.forEach((p, i) => { p.rotation.x = (ease(ac.cab.land[i]) - 1) * 1.5708; }); this.tickFans([ac.engines[1], ac.engines[0]], 5000, dt); this.tickGear(s, f, dt);
   }
   // Đứng trong khoang khách thì càng và cửa càng nằm dưới sàn, khỏi vẽ
-  trongKhoang(on) { if (on) for (const g of this.G) g.piv.visible = false; if (on !== this.tk_) { this.tk_ = on; for (const g of this.G) for (const d of g.doors || []) d.d.visible = !on; } }
+  // Chi tiết ngoài nằm gọn trong bề ngang thân (đuôi, bụng, ăng-ten) và ruột động cơ (trừ cánh quạt) cũng vậy; mảnh nhỏ thì thôi đổ bóng. Dùng lớp vẽ, không đụng visible vì tick đang đổi nó
+  trongKhoang(on) {
+    if (on) for (const g of this.G) g.piv.visible = false; if (on === this.tk_) return; this.tk_ = on; for (const g of this.G) for (const d of g.doors || []) d.d.visible = !on;
+    if (!this.an_) {
+      this.an_ = []; this.bo_ = []; const I = this.group.matrixWorld.clone().invert(), M = new THREE.Matrix4(), B = new THREE.Box3(), z = new THREE.Vector3();
+      const quat = new Set(this.fans.flatMap(q => [q.disc, q.f])); for (const c of this.vo) if (c !== this.nose && c !== this.cab) c.traverse(o => { for (let q = o; q && q !== c; q = q.parent) if (quat.has(q)) return; if (!o.isMesh) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); B.copy(o.geometry.boundingBox).applyMatrix4(M.multiplyMatrices(I, o.matrixWorld)); B.getSize(z); const d = Math.max(z.x, z.y, z.z), eng = this.eng.includes(c); if (B.max.x < 2.2 && B.min.x > -2.2 || eng && d < 1.7) this.an_.push(o); else if (o.castShadow && d < 1.6) this.bo_.push(o); });
+    }
+    for (const o of this.an_) on ? o.layers.disableAll() : o.layers.set(0); for (const o of this.bo_) o.castShadow = !on;
+  }
   tickFans(E, rpm, dt) { E.forEach((g, i) => { const n = Math.max(0, g.n1) / 100, w = n * rpm / 60 * 6.2832, q = this.fans[i], b = ease((n - .025) / .16); this.n[i] = (this.n[i] - spinShown(w) * dt) % 6.2832; q.f.rotation.z = this.n[i]; q.disc.material.opacity = b * .86; q.disc.rotation.z = this.n[i] * .37; q.disc.visible = b > 0; }); }
   // Càng: mũi gập ra trước, chính gập vào trong. Chân dồn vào hốc ở cuối đường thu; giảm xóc duỗi hẳn khi bánh rời đất
   tickGear(s, f, dt) {

@@ -6,6 +6,18 @@ export const HUE = { vai: '#25463e', vaiD: '#152c27', da: '#8f7d68', daD: '#5f50
 // Lật cho mặt hướng ra ngoài, để tính bóng khuất đúng phía
 const out = g => { const p = g.attributes.position, a = V(0, 0, 0), b = V(0, 0, 0), c = V(0, 0, 0); let v = 0; for (let i = 0; i < p.count; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2); v += a.dot(b.clone().cross(c)); } if (v < 0) for (const k in g.attributes) { const A = g.attributes[k], n = A.itemSize, r = A.array; for (let i = 0; i < A.count; i += 3) for (let j = 0; j < n; j++) { const t = r[(i + 1) * n + j]; r[(i + 1) * n + j] = r[(i + 2) * n + j]; r[(i + 2) * n + j] = t; } if (k === 'normal') for (let i = 0; i < r.length; i++) r[i] = -r[i]; } return g; };
 export const J = l => mergeGeometries(l.flat(9), false);
+// Gộp đỉnh trùng khít từng bit thành lưới có chỉ mục: hình không đổi, bộ nhớ còn chừng một phần ba. Làm từng lát cho khỏi khựng khung hình
+export function* gop(g) {
+  if (g.index || !g.attributes.position) return g; const A = Object.values(g.attributes); if (A.some(a => a.array.BYTES_PER_ELEMENT !== 4 || a.isInstancedBufferAttribute)) return g;
+  const n = g.attributes.position.count, U = A.map(a => new Uint32Array(a.array.buffer, a.array.byteOffset, a.array.length)), Z = A.map(a => a.itemSize), K = A.length; let sz = 1024; while (sz < n * 1.5) sz *= 2; const B = new Int32Array(sz).fill(-1), I = new Uint32Array(n), giu = new Uint32Array(n); let m = 0;
+  for (let i = 0; i < n; i++) {
+    if (i % 6000 === 5999) yield; let h = 2166136261; for (let k = 0; k < K; k++) { const u = U[k], z = Z[k]; for (let c = 0; c < z; c++) { h = Math.imul(h ^ u[i * z + c], 16777619); h ^= h >>> 15; } } h &= sz - 1;
+    for (;;) { const j = B[h]; if (j < 0) { B[h] = m; giu[m] = i; I[i] = m++; break; } const o = giu[j]; let ok = true; for (let k = 0; ok && k < K; k++) { const u = U[k], z = Z[k]; for (let c = 0; c < z; c++) if (u[i * z + c] !== u[o * z + c]) { ok = false; break; } } if (ok) { I[i] = j; break; } h = h + 1 & sz - 1; }
+  }
+  if (m > n * .9) return g; yield;
+  const Q = []; for (const [t, a] of Object.entries(g.attributes)) { yield; const z = a.itemSize, s = a.array, d = new s.constructor(m * z); for (let i = 0; i < m; i++) for (let c = 0; c < z; c++) d[i * z + c] = s[giu[i] * z + c]; Q.push([t, new THREE.BufferAttribute(d, z, a.normalized)]); }
+  for (const [t, a] of Q) g.setAttribute(t, a); g.setIndex(new THREE.BufferAttribute(m < 65536 ? new Uint16Array(I) : I, 1)); return g;
+}
 // Vòng tiết diện một miếng nệm: đáy phẳng, mặt trên theo hàm f(u), u từ -1 tới 1, góc bo r
 const pad = (w, h, r, f, M = 16) => { const P = [], a = w / 2; r = Math.min(r, h / 2 - .001, a - .001); const c = (cx, cy, t0) => { for (let i = 0; i <= 3; i++) { const t = (t0 + i * 30) * Math.PI / 180; P.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r]); } }; c(-a + r, -h + r, 180); c(a - r, -h + r, 270); c(a - r, -r + f(1), 0); for (let i = 1; i < M; i++) { const u = 1 - 2 * i / M; P.push([u * (a - r), f(u)]); } c(-a + r, -r + f(-1), 90); return P; };
 // Nệm chạy dọc: stations [vị trí, thu nhỏ mép]
@@ -76,8 +88,10 @@ function eco(x, lod, w = SW) {
 // Tay ghế: gốc ở lưng, đầu tròn, nút ngả lưng phía trong
 const arm = (x, lod, side) => { const rbox = RB, L = [T(cushion(ends(.085, .505, .020, lod ? 1 : 3), (z, k) => pad(.044 * (.8 + .2 * k), .036 * (.6 + .4 * k), .014, () => 0, lod ? 2 : 4), ([a, b], z) => V(x + a, .640 - .012 * (z - .1) + b, z)), HUE.nhuaD, .42)]; if (lod < 2) L.push(T(plate([[.40, .60], [.52, .62], [.54, .40], [.47, .36]], .018, .003).rotateY(-Math.PI / 2).translate(x + .009, 0, 0), HUE.nhuaD, .5)); if (!lod) L.push(T(cyl(V(x - side * .020, .622, .150), V(x - side * .026, .622, .150), .010, .009, 14), HUE.nhom, .3, 4), T(rbox(.034, .010, .30, .004, x, .638, .26), '#6f6d66', .6, 2)); return L; };
 // Cụm ba ghế: x = 0 giữa cụm. side: lối đi ở phía nào (+1 là phía x dương)
+// Ghế sát cửa sổ: vách cong vào ở ngang đầu, bóp phần tựa đầu lại cho khỏi ăn vào vách. sd: vách ở phía nào
+const neVach = (L, x, sd) => { for (const g of [L].flat(9)) { const P = g.attributes.position.array; for (let i = 0; i < P.length; i += 3) { const y = P[i + 1]; if (y < .80) continue; const q = (P[i] - x) * sd, a = -.225 - .020 * sm((y - .80) / .3), m = lerp(.728, .660, (y - 1) / .23) - Math.abs(x), k = Math.min(1, (m - a) / .441) , e = sm((y - .80) / .12); P[i] = x + sd * lerp(q, a + (q + .225) * k, e); } } return L; };
 function triple_(lod, side = 1, W = 1.58, bk_ = bake) {
-  const rbox = RB, w = W / 3, X = [-w, 0, w], A = [-W / 2 + .023, -w / 2, w / 2, W / 2 - .023], L = [X.map(x => eco(x, lod, w)), A.map((x, i) => arm(x, lod, i < 2 ? -1 : 1))], add = (g, ...a) => L.push(T(g, ...a));
+  const rbox = RB, w = W / 3, X = [-w, 0, w], A = [-W / 2 + .023, -w / 2, w / 2, W / 2 - .023], L = [X.map((x, i) => i === (side > 0 ? 0 : 2) ? neVach(eco(x, lod, w), x, -side) : eco(x, lod, w)), A.map((x, i) => arm(x, lod, i < 2 ? -1 : 1))], add = (g, ...a) => L.push(T(g, ...a));
   // Khung đỡ: hai dầm ngang, chân ống chéo, thanh chắn hành lý, nắp ray
   if (lod < 2) for (const z of [.10, .40]) add(cyl(V(-W / 2 + .05, .335, z), V(W / 2 - .05, .335, z), .019, .019, lod ? 6 : 12), HUE.nhom, .35, 4);
   for (const x of [-W * .30, W * .30]) { add(cyl(V(x, .02, .075), V(x, .335, .10), .015, .015, lod ? 5 : 10), HUE.nhom, .35, 4); add(cyl(V(x, .02, .50), V(x, .335, .40), .015, .015, lod ? 5 : 10), HUE.nhom, .35, 4); if (lod < 2) { add(cyl(V(x, .05, .09), V(x, .31, .39), .011, .011, 8), HUE.nhom, .4, 4); add(rbox(.052, .030, .56, .008, x, .016, .285, 1), HUE.nhuaD, .55); } }

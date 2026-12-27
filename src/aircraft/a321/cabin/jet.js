@@ -1,6 +1,6 @@
 // Lòng ống lồng và phòng chờ của bến đang đậu, cùng trục với khoang khách nên đi một mạch từ ghế chờ tới ghế ngồi, không chuyển cảnh.
 // Trục: x sang phải, s mét từ mũi, h cao trên sàn khoang. Phòng chờ có trục riêng X (từ mặt tiền đi vào nhà ga), Y sang ngang.
-import * as THREE from 'three'; import { V, box, rbox as bo, cyl, lathe, tube } from '../../../world/kit.js'; import { NOSE, SAN } from '../exterior/form.js'; import { bridge, net, ROOM, SIDE, DOOR } from './plan.js'; import { T, EM, cab } from './mat.js'; import { J, HUE, bake } from './parts.js'; import { dec } from './decal.js';
+import * as THREE from 'three'; import { V, box, rbox as bo, cyl, lathe, tube } from '../../../world/kit.js'; import { NOSE, SAN } from '../exterior/form.js'; import { bridge, net, ROOM, SIDE, DOOR } from './plan.js'; import { T, EM, cab } from './mat.js'; import { J, gop, HUE, bake } from './parts.js'; import { dec } from './decal.js';
 const lerp = (a, b, t) => a + (b - a) * t, cl = (v, a, b) => Math.max(a, Math.min(b, v)), P3 = (x, h, s) => V(x, h + SAN, s - NOSE), hyp = Math.hypot;
 const TUONG = '#dcd9cf', TRAN = '#e9e7df', SAN_ = '#454b49', NHOM = '#aeb3b3', DEN = '#26292a', VANG = '#d9a63a', KINH = '#22343a';
 export const W1 = 1.20, CAO = 2.36, RT = 1.95, RC = 1.75, RH = 3.5; // nửa lòng ống, trần ống, bán kính nhà xoay và buồng đầu ống, trần phòng chờ
@@ -18,7 +18,7 @@ export class Ong {
     this.o = o; const tb = this.tb = bridge([...o.fix, [0, 0]], o.p, NOSE); this.N = net(tb); this.C = [-SIDE - 2.4, DOOR[0].s]; const [rx, ry, rz] = this.ng = o.ng || [0, 1, 0], hc = o.p.h + rx * -SIDE + ry * SAN + rz * (DOOR[0].s - NOSE); this.hA = o.hA - hc; this.hR = o.hR - hc;
     this.pl = [...tb, this.C, [-SIDE + .1, DOOR[0].s]]; const [a, b] = tb, L = hyp(a[0] - b[0], a[1] - b[1]); this.ax = [(a[0] - b[0]) / L, (a[1] - b[1]) / L]; this.ay = [-this.ax[1], this.ax[0]];
     this.cum = [0]; for (let i = 1; i < this.pl.length; i++) this.cum.push(this.cum[i - 1] + hyp(this.pl[i][0] - this.pl[i - 1][0], this.pl[i][1] - this.pl[i - 1][1])); this.iR = tb.length - 1; this.uR = this.cum[this.iR]; this.uC = this.cum[this.iR + 1];
-    this.L = []; this.D = []; this.V = []; this.den = []; this.chan = []; this.vung(); this.dem = 0;
+    this.L = []; this.D = []; this.V = []; this.K = []; this.den = []; this.chan = []; this.vung(); this.dem = 0;
   }
   W(X, Y) { const { tb: [a], ax, ay } = this; return [a[0] + ax[0] * X + ay[0] * Y, a[1] + ax[1] * X + ay[1] * Y]; }
   XY(x, s) { const { tb: [a], ax, ay } = this, dx = x - a[0], ds = s - a[1]; return [dx * ax[0] + ds * ax[1], dx * ay[0] + ds * ay[1]]; }
@@ -43,13 +43,13 @@ export class Ong {
       let hit = false; const [X, Y] = this.XY(p.x, p.s); if (X > 0) for (const b of this.chan) { const cx = cl(X, b[0], b[1]), cy = cl(Y, b[2], b[3]), dx = X - cx, dy = Y - cy, d = hyp(dx, dy); if (d >= r) continue; hit = true; let nx, ny; if (d > 1e-6) { nx = cx + dx / d * r; ny = cy + dy / d * r; } else { const o = [[b[0] - r - X, 0], [b[1] + r - X, 0], [0, b[2] - r - Y], [0, b[3] + r - Y]].sort((a, c) => Math.abs(a[0] + a[1]) - Math.abs(c[0] + c[1]))[0]; nx = X + o[0]; ny = Y + o[1]; } [p.x, p.s] = this.W(nx, ny); break; } if (!hit && bd === 0) break;
     }
   }
-  a(g, ...k) { this.L.push(T(g, ...k)); } d(g, ...k) { this.D.push(T(g, '#ffffff', ...(k.length ? k : [.5]))); } v(g, c, r = .45, m = 0) { this.V.push(T(g, c, r, m)); }
+  a(g, ...k) { this.L.push(T(g, ...k)); } d(g, ...k) { this.D.push(T(g, '#ffffff', ...(k.length ? k : [.5]))); } v(g, c, r = .45, m = 0) { (c === KINH ? this.K : this.V).push(T(g, c, r, m)); }
   // Dựng dần, mỗi lát một phần
   *dung() {
     yield* this.than(); yield* this.xoay(); yield* this.dau(); yield* this.phong(); yield;
     const g = J(this.L), n = g.attributes.position.count, P = g.attributes.position.array, N = g.attributes.normal.array, M = g.attributes.aM.array; bake; // ánh đèn nướng vào đỉnh: tổng các tấm đèn, cộng phần dội đều
     const Dn = this.den; for (let i = 0; i < n; i++) { if (i % 1500 === 1499) yield; const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], nx = N[i * 3], ny = N[i * 3 + 1], nz = N[i * 3 + 2]; let e = 0; for (const d of Dn) { const dx = d.x - x, dy = d.y - y, dz = d.z - z, r2 = dx * dx + dy * dy + dz * dz; if (r2 > 90) continue; const r = Math.sqrt(r2), c = (dx * nx + dy * ny + dz * nz) / r, k = dy / r; if (c <= 0 || k <= 0) continue; e += d.a * c * k / (r2 + d.a * .32); } M[i * 4 + 2] *= .40 + .06 * ny + .56 * Math.min(1.5, e) ; }
-    this.g = g; this.dg = J(this.D); this.vg = J(this.V); for (const q of [g, this.dg, this.vg]) { const A = q.attributes.position.array; for (let i = 0; i < A.length; i += 3) A[i + 1] += this.bu(A[i], A[i + 2]); } this.L = this.D = this.V = null; this.xong = true;
+    this.g = g; this.dg = J(this.D); this.vg = J(this.V); this.kg = J(this.K); for (const q of [g, this.dg, this.vg, this.kg]) { const A = q.attributes.position.array; for (let i = 0; i < A.length; i += 3) A[i + 1] += this.bu(A[i], A[i + 2]); } this.L = this.D = this.V = this.K = null; for (const q of [g, this.dg, this.vg, this.kg]) { yield; yield* gop(q); } this.xong = true;
   }
   // Mặt cắt ống tại các trạm: [tâm x, tâm s, pháp ngang nx, ns, sàn h]
   than_(st, w, o = {}) {
@@ -101,7 +101,7 @@ export class Ong {
     this.den.push({ x: (xa + xb) / 2, y: CAO + SAN - .03, z: y0 - NOSE, a: .9 }); this.a(box(.20, .004, 1.1).translate((xa + xb) / 2, CAO - .006 + SAN, y0 - NOSE), '#ffffff', .4, 0, EM.den); yield;
     // Bàn điều khiển ống, nằm sát vách tròn phía sau, đối diện lối vào
     { const g = Math.atan2(R[0] - C[0], R[1] - C[1]), a = g + (Math.sin(g) * 0 + Math.cos(g) > 0 ? -1 : 1) * 1.62, c = [C[0] + Math.sin(a) * 1.40, C[1] + Math.cos(a) * 1.40], q = (e, x, h, z) => e.translate(x, h, z).rotateY(a + Math.PI).translate(c[0], SAN, c[1] - NOSE); this.ban = c; this.a(q(rbox(.74, .92, .30, .02), 0, .46, -.10), '#5d6664', .45); this.a(q(rbox(.76, .03, .36, .01).rotateX(.35), 0, .95, -.08), DEN, .4); this.a(q(rbox(.40, .26, .03, .01).rotateX(-.15), 0, 1.16, -.20), DEN, .35); this.d(q(dec('ongman', .36, .22).rotateX(-.15), 0, 1.16, -.183), .3, 0, EM.bep); for (let i = 0; i < 8; i++) this.a(q(cyl(V(0, 0, 0), V(0, .022, 0), .013, .013, 12).rotateX(.35), -.28 + (i % 4) * .055, .965 + (i > 3 ? .018 : 0), -.05 - (i > 3 ? .055 : 0)), ['#3f8f56', '#b3271a', VANG, '#d8d6cc'][i % 4], .35); this.a(q(cyl(V(0, 0, 0), V(0, .12, .02), .012, .016, 12), .20, .97, -.06), DEN, .4); this.S.find(e => e.c === C).r = RC - .08; this.cb = { c, r: .40 }; }
-    const bg = (id, x, h, s, ww, hh, ry, e = 0) => this.d(dec(id, ww, hh).rotateY(ry).translate(x, h + SAN, s - NOSE), .4, 0, e); bg('chan_', xa + .02, 2.12, y0, 1.0, .17, -Math.PI / 2); yield;
+    const bg = (id, x, h, s, ww, hh, ry, e = 0) => this.d(dec(id, ww, hh).rotateY(ry).translate(x, h + SAN, s - NOSE), .4, 0, e); bg('chan_', xa + .02, 2.12, y0, 1.0, .17, -Math.PI / 2); this.a(rbox(.024, .19, 1.02).translate(xa + .034, 2.12 + SAN, y0 - NOSE), NHOM, .4, 4); bg('chan_', xa + .049, 2.12, y0, 1.0, .17, Math.PI / 2); /* hai mặt, vào hay ra đều đọc xuôi */ yield;
   }
   // Màn hình ở cổng và bảng giờ bay: mỗi cái một tấm hình riêng, vẽ lại khi đổi chữ
   man_() {
@@ -110,7 +110,7 @@ export class Ong {
   }
   // o: { chuyen, den, gio, cho: dòng to, phu: dòng nhỏ, mau }
   viet(o) {
-    const k = JSON.stringify(o); if (!this.mCong || this.mCong.k === k) return; this.mCong.k = k; const F = (s, w = 600) => `${w} ${s}px "Be Vietnam Pro"`; { const { c, t } = this.mCong, x = c.getContext('2d'), W = c.width, H = c.height; x.fillStyle = '#071f1a'; x.fillRect(0, 0, W, H); x.fillStyle = '#0d4438'; x.fillRect(0, 0, W, 112); x.fillStyle = '#f3eee2'; x.font = F(56, 800); x.fillText(o.chuyen, 32, 76); x.font = F(56, 700); x.textAlign = 'right'; x.fillText(o.gio, W - 32, 76); x.textAlign = 'left'; x.fillStyle = '#dca046'; x.font = F(74, 800); x.fillText(o.den, 32, 206); x.fillStyle = o.mau || '#8fd3a4'; x.fillRect(32, 244, 10, 120); x.fillStyle = '#f3eee2'; x.font = F(48, 700); x.fillText(o.cho, 62, 292, W - 90); x.fillStyle = '#b9c7bb'; x.font = F(32, 500); x.fillText(o.phu, 62, 346, W - 90); t.needsUpdate = true; }
+    const k = JSON.stringify(o); if (!this.mCong || this.mCong.k === k) return; this.mCong.k = k; const F = (s, w = 600) => `${w} ${s}px "Be Vietnam Pro"`; { const { c, t } = this.mCong, x = c.getContext('2d'), W = c.width, H = c.height; x.fillStyle = '#071f1a'; x.fillRect(0, 0, W, H); x.fillStyle = '#0d4438'; x.fillRect(0, 0, W, 112); x.fillStyle = '#f3eee2'; x.font = F(56, 800); x.fillText(o.chuyen, 32, 76); x.font = F(56, 700); x.textAlign = 'right'; x.fillText((o.tt === 'Đã đến' ? 'Đến ' : 'Đi ') + o.gio, W - 32, 76); x.textAlign = 'left'; x.fillStyle = '#dca046'; x.font = F(74, 800); x.fillText(o.den, 32, 206); x.fillStyle = o.mau || '#8fd3a4'; x.fillRect(32, 244, 10, 120); x.fillStyle = '#f3eee2'; x.font = F(48, 700); x.fillText(o.cho, 62, 292, W - 90); x.fillStyle = '#b9c7bb'; x.font = F(32, 500); x.fillText(o.phu, 62, 346, W - 90); t.needsUpdate = true; }
     const { c, t } = this.mGio, x = c.getContext('2d'), W = c.width, H = c.height, h0 = o.phut ?? 510, gio = m => `${String((h0 + m + 1440) % 1440 / 60 | 0).padStart(2, '0')}:${String((h0 + m + 1440) % 60 | 0).padStart(2, '0')}`; x.fillStyle = '#071f1a'; x.fillRect(0, 0, W, H); x.fillStyle = '#dca046'; x.font = F(34, 700); x.fillText('Giờ đi', 24, 48); x.fillText('Chuyến', 170, 48); x.fillText('Đến', 340, 48); x.fillText('Cửa', 660, 48); x.fillText('Tình trạng', 770, 48);
     [[0, o.chuyen, o.den, this.o.ref, o.tt], [15, 'SL 118', 'Hà Nội', '12', 'Chờ lên'], [25, 'SL 542', 'Đà Nẵng', '15', 'Chờ lên'], [40, 'SL 733', 'Phú Quốc', '9', 'Đúng giờ'], [55, 'SL 205', 'Huế', '14', 'Đúng giờ'], [70, 'SL 367', 'Cần Thơ', '17', 'Muộn 20 phút']].forEach((r, i) => { const y = 108 + i * (H - 92) / 6; x.fillStyle = i % 2 ? '#0a2a23' : '#0d3a30'; x.fillRect(0, y - 40, W, (H - 92) / 6 - 4); x.fillStyle = i ? '#f3eee2' : '#ffd58a'; x.font = F(33, i ? 500 : 700); [gio(r[0]), ...r.slice(1)].forEach((s, j) => x.fillText(s, [24, 170, 340, 660, 770][j], y + 2, [130, 160, 300, 90, 236][j])); }); t.needsUpdate = true;
   }

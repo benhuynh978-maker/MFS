@@ -1,4 +1,4 @@
-# Cắt, lọc, ghép tiếng riêng của máy này cho Hạc 220 từ thư mục người chơi tự gom, ghi vào assets/rieng/a321 (ngoài git, không vào bản web).
+# Cắt, lọc, ghép tiếng riêng của máy này cho Hạc 220 từ thư mục người chơi tự gom, ghi vào assets/rieng/a321 (tệp ogg và danh_sach.json vào git và bản web; nguon_may.json ghi nguồn từng tiếng, ngoài git).
 # Chạy: .venv/Scripts/python -X utf8 tools/am_thanh.py [tên nhóm...]   Nguồn: CC_TIENG (mặc định D:/CatCanh-amthanh). Không sửa, không xoá tệp gốc.
 # Mỗi tiếng ghi rõ lấy từ tệp nào, giây nào. Tiếng tự chế nằm ở tools/che_tieng.py, có trong git.
 import sys, os, glob, json, subprocess, hashlib, numpy as np, soundfile as sf
@@ -103,7 +103,7 @@ MOT = set('e_start x_start x_idle x_to x_roar a_start a_run fan f_on f_run f_off
 KB = (2082, 2114)
 
 if __name__ == '__main__':
-    os.makedirs(O, exist_ok=True); J = O + '/danh_sach.json'; D = json.load(open(J, encoding='utf8')) if os.path.exists(J) else {}
+    os.makedirs(O, exist_ok=True); J = O + '/nguon_may.json'; D = json.load(open(J, encoding='utf8')) if os.path.exists(J) else {}
     for n in sys.argv[1:] or OUT:
         def S(k, x, nguon, lap=0):
             if k in MOT: L = lufs(x); x = norm(x.mean(1, keepdims=True), L) # một kênh cho nhẹ bộ nhớ, game tự đặt trái phải
@@ -112,4 +112,5 @@ if __name__ == '__main__':
         try: OUT[n](S)
         except FileNotFoundError as e: print('Bỏ nhóm', n, 'thiếu', e)
         json.dump(D, open(J, 'w', encoding='utf8'), ensure_ascii=False, indent=0)
+        json.dump({k: {a: b for a, b in v.items() if a != 'nguon'} for k, v in D.items()}, open(O + '/danh_sach.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0) # bản đưa lên git không kèm ghi chú nguồn; ghi chú đầy đủ ở nguon_may.json (ngoài git)
     print(len(D), 'tiếng', sum(os.path.getsize(p) for p in glob.glob(O + '/*.ogg')) // 1024, 'KB')

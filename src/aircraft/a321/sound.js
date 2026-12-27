@@ -1,4 +1,4 @@
-// Tiếng thu và tiếng tự chế của Hạc 220. Mỗi tiếng có tên; bản cắt riêng trên máy này (assets/rieng/a321, ngoài git) được ưu tiên,
+// Tiếng thu và tiếng tự chế của Hạc 220. Mỗi tiếng có tên; bản cắt riêng (assets/rieng/a321, có trong git và bản web) được ưu tiên,
 // rồi tới bản tự chế (assets/sfx). Không có tệp nào thì lớp tiếng tổng hợp cũ trong app/audio.js tự chạy thay.
 // Độ to ghi bằng LUFS ở loa khi hai thanh âm lượng để 100: nền thấp hơn lời đài và cảnh báo ít nhất 6 dB ở mọi pha bay.
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, D = Math.PI / 180;
@@ -40,7 +40,7 @@ export class Sound {
   // Danh sách trước, tệp tải lần lượt để không khựng hình
   async load(c) {
     const get = async (d, k) => { const r = await fetch(d + 'danh_sach.json').catch(() => null); if (!r?.ok) return; for (const [n, m] of Object.entries(await r.json())) if (!this.M[n]) this.M[n] = { ...m, u: d + n + '.ogg', k }; };
-    if (!globalThis.WEB || globalThis.WEB.rieng) await get('/assets/rieng/a321/', 'rieng'); await get('/assets/sfx/', 'che'); const first = n => /^(pb|pr|num|tg|can|nac|bat|ext|n_|w_)/.test(n) ? 0 : /^(c_|a_|x_)/.test(n) ? 1 : 2;
+    await get('/assets/rieng/a321/', 'rieng'); await get('/assets/sfx/', 'che'); const first = n => /^(pb|pr|num|tg|can|nac|bat|ext|n_|w_)/.test(n) ? 0 : /^(c_|a_|x_)/.test(n) ? 1 : 2;
     for (const n of Object.keys(this.M).sort((x, y) => first(x) - first(y))) { if (this.dead) return; const b = await fetch(this.M[n].u).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && c.decodeAudioData(b)).catch(() => null); if (b) this.B.set(n, b); } this.done = true;
   }
   has(k) { return this.B.has(k); }

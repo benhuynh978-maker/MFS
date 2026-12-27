@@ -1,6 +1,6 @@
 CẤT CÁNH: giấy phép của phần không do tôi làm ra
 Mọi thứ không có trong danh sách này (mã nguồn, mô hình 3D, buồng lái, họa tiết, logo hãng Sao La
-Airways, giao diện, âm thanh động cơ, gió, mưa, còi, chuông) được viết hoặc tạo riêng cho game.
+Airways, giao diện, âm thanh tự chế) được viết hoặc tạo riêng cho game, trừ mục 12.
 
 ĐI KÈM GAME
 1. three.js 0.188.0 ............. MIT. (c) three.js authors. https://threejs.org
@@ -38,6 +38,7 @@ DỮ LIỆU ĐỊA HÌNH VÀ SÂN BAY (đã xử lý lại, nằm trong data/wor
 10. OurAirports ................. phạm vi công cộng. https://ourairports.com/data/
 11. AIP Việt Nam ................ số liệu về đường băng, tần số và phương thức bay được chép lại dưới dạng
    con số. Không kèm biểu đồ gốc. KHÔNG DÙNG ĐỂ BAY THẬT.
+12. Tiếng buồng lái và động cơ trong assets/rieng ... cắt từ bản thu của người chơi, CHƯA CÓ GIẤY PHÉP.
 
 CHỈ DÙNG KHI PHÁT TRIỂN, KHÔNG CẦN ĐỂ CHƠI
 playwright-core (Apache-2.0), piper-tts (GPL-3.0), numpy, pillow, rasterio, shapely và soundfile

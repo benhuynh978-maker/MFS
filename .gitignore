@@ -20,4 +20,4 @@ __pycache__/
 # Bản đồ mã nguồn dựng bằng graphify
 /graphify-out/
 # Tiếng cắt từ tệp người chơi tự gom, chỉ dùng trên máy này
-/assets/rieng/
+/assets/rieng/a321/nguon_may.json

@@ -61,6 +61,7 @@ export class UI {
   line(who, en, vi, cls) { const c = $('#cau'); if (!c) return; const d = document.createElement('div'); d.className = 'cau ' + cls; d.innerHTML = `<small>${who}</small><div class="en">${esc(en)}</div>${vi ? `<div class="vi">${esc(vi)}</div>` : ''}`; c.append(d); this.say.push({ d, t: 6 + en.length * .055 }); while (this.say.length > 2) { this.say.shift().d.remove(); } }
   note(t, bad) { el('nhac', esc(t), bad ? 'loi' : ''); this.nT = 3 + t.length * .045; }
   // Lời mời dùng vật đang nhìn, chấm giữa màn hình
+  cui(t) { if (this.cT === t && $('#cui')) return; this.cT = t; el('cui', `<kbd>E</kbd>${esc(t)}`); }
   dung(t) { if (this.dT === t && $('#dung')) return; this.dT = t; el('dung', `<kbd>U</kbd>${esc(t)}`); } tat(id) { rm(id); } toi() { const d = el('toi'); d.onanimationend = () => rm('toi'); }
   nudge(id) { this.note(this.app.H.nudge(id)); }
   opts(o) { const e = $('#dap'); if (!e) return; this.callsOpen = false; e.innerHTML = o ? '<p>Đọc lại huấn lệnh</p>' + o.map((q, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(q.en)}<small>${esc(q.vi)}</small></span></button>`).join('') : ''; e.onclick = v => { const b = v.target.closest('button'); if (b) this.reply(+b.dataset.i); }; if (o) this.app.unwarp(); }

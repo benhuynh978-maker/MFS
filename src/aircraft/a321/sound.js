@@ -40,7 +40,7 @@ export class Sound {
   // Danh sách trước, tệp tải lần lượt để không khựng hình
   async load(c) {
     const get = async (d, k) => { const r = await fetch(d + 'danh_sach.json').catch(() => null); if (!r?.ok) return; for (const [n, m] of Object.entries(await r.json())) if (!this.M[n]) this.M[n] = { ...m, u: d + n + '.ogg', k }; };
-    if (!globalThis.WEB) await get('/assets/rieng/a321/', 'rieng'); await get('/assets/sfx/', 'che'); const first = n => /^(pb|pr|num|tg|can|nac|bat|ext|n_|w_)/.test(n) ? 0 : /^(c_|a_|x_)/.test(n) ? 1 : 2;
+    if (!globalThis.WEB || globalThis.WEB.rieng) await get('/assets/rieng/a321/', 'rieng'); await get('/assets/sfx/', 'che'); const first = n => /^(pb|pr|num|tg|can|nac|bat|ext|n_|w_)/.test(n) ? 0 : /^(c_|a_|x_)/.test(n) ? 1 : 2;
     for (const n of Object.keys(this.M).sort((x, y) => first(x) - first(y))) { if (this.dead) return; const b = await fetch(this.M[n].u).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && c.decodeAudioData(b)).catch(() => null); if (b) this.B.set(n, b); } this.done = true;
   }
   has(k) { return this.B.has(k); }

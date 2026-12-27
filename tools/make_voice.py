@@ -12,4 +12,13 @@ T = 0
 for k, t in L[0].items(): T += out(k, vi, L[1].get(k, t), SynthesisConfig(length_scale=.94 if k[0] == 'g' else 1.04))
 for k, t in L[2].items(): T += out(k, en, t, SynthesisConfig(speaker_id=SP['p2411'], length_scale=1.05))
 for k, t in L[3].items(): T += out('c_' + k, en, t, SynthesisConfig(speaker_id=SP['p476'], length_scale=.92, noise_scale=.4))
+# Tiếng rì rầm đông người: 18 lượt nói chồng lên nhau, mỗi lượt một cao độ, lọc bớt tiếng cao, nối vòng 15 giây
+if not os.path.exists(f'{O}/dam_dong.ogg'):
+    R0 = vi.config.sample_rate; N = R0 * 15; X = np.zeros(N); rg = np.random.default_rng(7); C = ['Chuyến này bay bao lâu nhỉ?', 'Trên đó giờ chắc lạnh lắm, nhớ mang áo khoác.', 'Lát xuống mình gọi xe luôn nhé.', 'Ghế của mình ở hàng nào ấy?', 'Để túi lên trên cho rộng chân.', 'Mẹ bảo tới nơi thì nhắn tin.', 'Sáng nay đường kẹt xe quá trời.', 'Con ngồi trong nha, nhìn ra cửa sổ.', 'Khách sạn gần hồ hay gần chợ?', 'Mai đi săn mây thì phải dậy sớm.', 'Ừ, tôi cũng nghĩ vậy.', 'Cuối tuần này đông khách ghê.']
+    S0 = [np.concatenate([c.audio_float_array for c in vi.synthesize(t, SynthesisConfig(length_scale=1.0))]) for t in C]
+    for i in range(18):
+        r = [.74, .80, .86, 1.0, 1.06, 1.12][i % 6]; p = int(rg.integers(0, N)); a = rg.uniform(.35, 1); e = 0
+        while e < N * .72:
+            x = S0[rg.integers(0, len(S0))]; y = np.interp(np.arange(0, len(x) - 1, r), np.arange(len(x)), x); k = (p + e + np.arange(len(y))) % N; X[k] += y * a; e += len(y) + int(rg.uniform(.3, 1.6) * R0)
+    F = np.fft.rfft(X); f = np.fft.rfftfreq(N, 1 / R0); X = np.fft.irfft(F / (1 + (f / 1500) ** 2) * (f > 90), N); X = np.tanh(X / X.std() * .22); sf.write(f'{O}/dam_dong.ogg', (X / abs(X).max() * .8).astype('float32'), R0, format='OGG', subtype='VORBIS')
 print('xong', round(T), 'giây tiếng', sum(os.path.getsize(O + '/' + f) for f in os.listdir(O)) // 1024, 'KB')

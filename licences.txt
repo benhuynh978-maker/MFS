@@ -39,6 +39,11 @@ DỮ LIỆU ĐỊA HÌNH VÀ SÂN BAY (đã xử lý lại, nằm trong data/wor
 11. AIP Việt Nam ................ số liệu về đường băng, tần số và phương thức bay được chép lại dưới dạng
    con số. Không kèm biểu đồ gốc. KHÔNG DÙNG ĐỂ BAY THẬT.
 12. Tiếng buồng lái và động cơ trong assets/rieng ... cắt từ bản thu của người chơi, CHƯA CÓ GIẤY PHÉP.
+13. Hình người trong assets/nguoi (khách, tiếp viên) ... CC0 1.0 (phạm vi công cộng).
+   Ghép từ MakeHuman 1.x và gói MakeHuman System Assets: lưới gốc, dáng người, da, tóc, quần áo.
+   https://github.com/makehumancommunity/makehuman  https://static.makehumancommunity.org/
+   Đã giảm lưới, nhuộm màu, thêm búi tóc và khăn. Tư thế và hoạt ảnh do dự án tự viết.
+14. Tiếng rì rầm đông người (assets/voice/dam_dong.ogg) ... trộn từ giọng vais1000 ở mục 5, CC BY 4.0.
 
 CHỈ DÙNG KHI PHÁT TRIỂN, KHÔNG CẦN ĐỂ CHƠI
 playwright-core (Apache-2.0), piper-tts (GPL-3.0), numpy, pillow, rasterio, shapely và soundfile

@@ -40,14 +40,26 @@ export class Audio {
   }
   // Đi bộ trong khoang: bước chân trên thảm, tiếng cửa, hộc, rèm, chốt. Tự tổng hợp, không có tệp thu
   buoc(run) { const r = .9 + Math.random() * .2, v = run ? .13 : .075; this.hit({ n: 'brown', ft: 'lowpass', f: 260 * r, f2: 90, d: .11, v: v * 2.2, a: .004 }); this.hit({ n: 'pink', f: 1500 * r, Q: .7, d: .06, v: v * .35, a: .01, at: .02 }); }
-  khoang(k, mo) {
-    const h = o => this.hit(o), chot = (at, v = .16) => { h({ n: 'white', f: 2300, Q: 1.5, d: .022, v, at }); h({ f: 290, f2: 150, d: .05, v: v * .7, at }); }, gio = (f, f2, d, v, at = 0) => h({ n: 'pink', f, f2, Q: .7, d, v, a: d * .35, at });
+  khoang(k, mo, q) {
+    const tai = this.app.khach?.tai, xa = tai && q?.p ? 1 / (1 + (Math.hypot(q.p[0] - tai.x, q.p[2] - tai.s) / 2.4) ** 2) : 1; if (xa < .02) return; if (k === 'quet') { this.hit({ f: 1760, d: .11, v: .10 * xa, a: .003 }); this.hit({ f: 2350, d: .16, v: .08 * xa, a: .003, at: .10 }); return; }
+    const h = o => this.hit({ ...o, v: o.v * xa }), chot = (at, v = .16) => { h({ n: 'white', f: 2300, Q: 1.5, d: .022, v, at }); h({ f: 290, f2: 150, d: .05, v: v * .7, at }); }, gio = (f, f2, d, v, at = 0) => h({ n: 'pink', f, f2, Q: .7, d, v, a: d * .35, at });
     if (k === 'cua' || k === 'thoat') { if (mo) { chot(0, .3); h({ n: 'brown', ft: 'lowpass', f: 300, f2: 90, d: .5, v: .5, at: .12 }); gio(500, 260, 3.6, .13, .5); chot(4.7, .22); } else { gio(260, 480, 3.4, .12); h({ n: 'brown', ft: 'lowpass', f: 340, f2: 70, d: .55, v: .7, at: 4.2 }); chot(4.75, .32); } }
     else if (k === 'hoc') { if (mo) { chot(0, .2); gio(700, 380, .6, .05, .05); } else { gio(380, 700, .5, .05); h({ f: 130, f2: 70, d: .12, v: .22, at: .72 }); chot(.75, .24); } }
     else if (k === 'rem') { for (let i = 0; i < 9; i++) h({ n: 'white', f: 3400 + Math.random() * 900, Q: 2.6, d: .03, v: .05, at: i * .085 }); gio(900, 1500, .8, .05); }
     else if (k === 'xe') { h({ n: 'brown', ft: 'lowpass', f: 420, d: 1.1, v: .22, a: .1 }); chot(mo ? 0 : 1.15, .18); }
     else { chot(0, .15); gio(420, 260, .5, .03, .05); if (!mo) { h({ f: 110, f2: 62, d: .14, v: .2, at: k === 'ck' ? 1.05 : .75 }); chot(k === 'ck' ? 1.08 : .78, .2); } }
   }
+  // Đông người quanh tai nghe: v là độ đông 0 tới 1, banh là số va li đang lăn gần đó
+  dong(v, banh) {
+    const c = this.c; if (!c || !v && !banh && !this.dG) return; if (!this.dG) { this.dG = this.g(0, this.cab); this.bG = this.g(0, this.cab); const f = c.createBiquadFilter(), n = c.createBufferSource(); f.type = 'bandpass'; f.frequency.value = 310; f.Q.value = .8; n.buffer = this.brown; n.loop = true; n.connect(f); f.connect(this.bG); n.start(); this.buf('/assets/voice/dam_dong.ogg').then(b => { if (!b) return; const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.connect(this.dG); s.start(); }); }
+    this.set(this.dG.gain, v * .34, .5); this.set(this.bG.gain, Math.min(1, banh) * .30, .25);
+  }
+  // Một bước chân của người khác, cách tai d mét
+  chan(d, cung) { const v = .055 / (1 + (d / 1.8) ** 2), r = .88 + Math.random() * .24; if (v < .003) return; this.hit({ n: 'brown', ft: 'lowpass', f: 270 * r, f2: 90, d: .10, v: v * 2.2, a: .004 }); if (cung) this.hit({ n: 'white', f: 1900 * r, Q: 1.2, d: .025, v: v * .7 }); }
+  // Một câu nói ngay tại chỗ, cách tai d mét
+  noi(k, d, nhip = 1) { if (!this.c || !S.voice || d > 9) return; this.buf(`/assets/voice/${k}.ogg`).then(b => b && this.play(b, this.cab, .62 / (1 + (d / 1.7) ** 2), nhip)); }
+  // Loa phòng chờ: chuông hai nốt rồi lời gọi
+  goi(k, to) { if (!this.c) return; this.gQ = (this.gQ || Promise.resolve()).then(async () => { this.hit({ f: 784, d: .9, v: .07 * to, a: .005 }); this.hit({ f: 587, d: 1.2, v: .07 * to, a: .005, at: .38 }); this.app.ui.line('Loa phòng chờ', VI[k], '', 'gnd'); const b = S.voice && await this.buf(`/assets/voice/${k}.ogg`); await new Promise(r => setTimeout(r, 1000)); if (b) { this.loaF ||= (() => { const f = this.c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 260; f.connect(this.cab); return f; })(); await this.play(b, this.loaF, .5 * to); } }).catch(() => {}); }
   tick() { this.hit({ f: 1318, d: .22, v: .05 }); this.hit({ f: 1976, d: .3, v: .035, at: .07 }); }
   squelch(v = .10) { this.hit({ n: 'white', f: 1900, Q: .7, d: .07, v, to: this.radio }); }
   chime(n = 2) { if (this.snd?.chime(n)) return; const F = n === 1 ? [587] : [740, 587]; F.forEach((f, i) => { for (const [k, v] of [[1, .13], [2.01, .045], [3.02, .02]]) this.hit({ f: f * k, d: 1.5 / Math.sqrt(k), v, a: .004, at: i * .42 }); }); }

@@ -99,6 +99,8 @@ export class Plane extends Airframe {
     { const b = this.bend.U.uBend.value = dt > 0 ? this.flex.step(f, s, dt) : this.flex.x; for (const g of this.eng) g.position.y = E.u + b * bendAt(E.y); for (const k in this.L0) this.L[k].y = this.L0[k] + b * bendAt(17); }
     this.lens.forEach((m, i) => { m.emissiveIntensity = ac.cab.landOn?.[i] ? 6 : 0; }); this.rat(ac.elec.ratOut, f.ias || 0, dt); this.apuFlap(ac.apu.flap); this.ldg.forEach((p, i) => { p.rotation.x = (ease(ac.cab.land[i]) - 1) * 1.5708; }); this.tickFans([ac.engines[1], ac.engines[0]], 5000, dt); this.tickGear(s, f, dt);
   }
+  // Đứng trong khoang khách thì càng và cửa càng nằm dưới sàn, khỏi vẽ
+  trongKhoang(on) { if (on) for (const g of this.G) g.piv.visible = false; if (on !== this.tk_) { this.tk_ = on; for (const g of this.G) for (const d of g.doors || []) d.d.visible = !on; } }
   tickFans(E, rpm, dt) { E.forEach((g, i) => { const n = Math.max(0, g.n1) / 100, w = n * rpm / 60 * 6.2832, q = this.fans[i], b = ease((n - .025) / .16); this.n[i] = (this.n[i] - spinShown(w) * dt) % 6.2832; q.f.rotation.z = this.n[i]; q.disc.material.opacity = b * .86; q.disc.rotation.z = this.n[i] * .37; q.disc.visible = b > 0; }); }
   // Càng: mũi gập ra trước, chính gập vào trong. Chân dồn vào hốc ở cuối đường thu; giảm xóc duỗi hẳn khi bánh rời đất
   tickGear(s, f, dt) {

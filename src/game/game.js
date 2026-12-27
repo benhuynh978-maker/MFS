@@ -58,7 +58,7 @@ export class Game {
   }
   progress() {
     const P = this.phase; for (const s of P.steps) { const k = P.id + '.' + s[0]; if (!this.latched.has(k) && s[4](this)) { this.latched.add(k); this.emit('step', k); } }
-    const all = P.steps.every(s => this.latched.has(P.id + '.' + s[0]) || this.P.boQua && s[6] && !s[6](this)), ck = !P.check || this.checks[P.check] !== undefined; if (all && ck && this.ph < this.P.PHASES.length - 1) return this.next(); if (all && ck && !this.over) { this.over = true; this.emit('end'); }
+    const all = P.steps.every(s => this.latched.has(P.id + '.' + s[0]) || this.P.boQua && s[6] && !s[6](this)), ck = !P.check || this.checks[P.check] !== undefined; if (all && ck && this.ph < this.P.PHASES.length - 1) return this.next(); if (all && ck && !this.over && !this.conKhach) { this.over = true; this.emit('end'); }
     // Sự kiện thật vượt lên trước: ghi bỏ sót rồi sang pha
     const f = this.f, env = this.env, jump = this.P.jump(this)[P.id];
     if (jump) { for (const s of P.steps) if (!s[6] || s[6](this)) if (!this.latched.has(P.id + '.' + s[0])) { this.missed.push(P.id + '.' + s[0]); this.log.add('miss.' + P.id + '.' + s[0], 'Bỏ sót: ' + (typeof s[1] === 'function' ? s[1](this) : s[1]), 2); } if (!ck) this.log.add('ck.' + P.check, `Không đọc checklist ${this.P.CHECK[P.check].name}`, 4); this.next(); }

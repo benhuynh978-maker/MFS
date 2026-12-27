@@ -163,6 +163,7 @@ export const PHASES = [
     ['lt', 'NOSE và RWY TURN OFF', 'Đỡ chói người ở mặt đất.', ['noseLt', 'rwyTurn'], sw(['noseLt', 'rwyTurn'], 'OFF'), S(['noseLt', 'rwyTurn'], 'OFF')],
   ], check: 'parking' },
   { id: 'SECURE', name: 'Rời máy bay', steps: [
+    ['khach', 'Chờ khách xuống hết', 'Còn khách thì còn cần điện và điều hoà. Trong lúc chờ có thể rời ghế ra chào khách.', [], g => !g.conKhach],
     ['ir', 'Ba núm ADIRS OFF', 'Chờ 10 giây sau đó mới cắt điện để IR cất dữ liệu.', IRS, sw(IRS, 'OFF'), S(IRS, 'OFF')],
     ['oxy', 'CREW SUPPLY OFF', '', ['crewOxy'], sw(['crewOxy'], 'OFF'), S(['crewOxy'], 'OFF')],
     ['lts', 'EMER EXIT LT, NO SMOKING, STROBE, NAV & LOGO OFF', 'Quên EMER EXIT LT thì đèn lối thoát tự sáng khi ngắt điện, cạn pin.', ['emerExitLt', 'noSmoking', 'strobe', 'navLogo'], sw(['emerExitLt', 'noSmoking', 'strobe', 'navLogo'], 'OFF'), S(['emerExitLt', 'noSmoking', 'strobe', 'navLogo'], 'OFF')],

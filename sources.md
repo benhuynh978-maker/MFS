@@ -149,3 +149,11 @@ Các ảnh dưới đây chỉ để nhìn và so, nằm trong `data/raw/a321` (
 - Khu vực đài kiểm soát tiếp cận bàn giao cho đài đường dài, thời điểm bàn giao: tự đặt cho hợp lý.
 - Tần số công ty và câu nói của tổ mặt đất, tổ khách: tự viết.
 - Màu sơn, nội thất nhà ga, vị trí xe phục vụ: dựng theo dáng chung, không đo đạc.
+
+## Khoang khách Hạc 220
+- Số hàng và chia khoang (thương gia hàng 1 tới 4, phổ thông từ hàng 10): [trang đội bay A321 của Vietnam Airlines](https://www.vietnamairlines.com/en/vietnam-airlines/our-fleets/airbus-a321). Bản trong game có 172 ghế (16 và 156), không chép đúng sơ đồ nào của hãng.
+- Bước ghế thương gia 45 in: [trang ghế thương gia của Vietnam Airlines](https://www.vietnamairlines.com/us/en/experience/business-class/seats).
+- Bước ghế phổ thông 32 tới 33 in, rộng 18 in: theo bài đánh giá của [Live and Let's Fly](https://liveandletsfly.com/vietnam-airlines-a321-200-economy-class-review/) và [SeatLink](https://www.seatlink.com/airlines/vietnam-airlines/seat-maps/vietnam-airlines-airbus-a321-v3-seat-map/), đọc qua kết quả tìm kiếm.
+- Tối đa 220 ghế, thường dùng 170 tới 210: [trang A321ceo của Airbus](https://aircraft.airbus.com/en/aircraft/a320-family/a321ceo).
+- Nhịp khách lên 12 người mỗi phút, xuống 20 người mỗi phút: tài liệu Aircraft Characteristics của hãng máy bay, phần thời gian quay đầu.
+- **Ước lượng:** cỡ và sức chứa hộc, tỉ lệ khách mang vali (75 %), chiều sâu ghế, cỡ phòng chờ, thời gian cất đồ, chi tiết bếp và nhà vệ sinh, thứ tự gọi nhóm, lời phát thanh, lúc tiếp viên ngồi và đứng dậy (mốc 10.000 ft).

@@ -203,3 +203,7 @@ Người chấm nêu nhưng đo lại thì không sai:
 86. (nặng, đã sửa) APU to gấp khoảng 10.000 lần trong mã, đè cả đài và cảnh báo: vòng quay APU của Hạc 220 tính theo phần trăm, mã tiếng chung hiểu là 0 tới 1. Có ca kiểm thử.
 87. (vừa, đã sửa) Đài mỗi người nói một mức, lệch tới 10 dB: đưa về cùng độ to.
 88. (vừa, đã sửa) Vạch quạt động cơ tính theo 24 cánh, máy này 36 cánh: lớp tổng hợp dự phòng kêu sai cao độ.
+89. (nặng, đã sửa) Ống lồng áp theo vạch bến chứ không theo máy bay, đỗ lệch là trật cửa. Có ca kiểm thử lệch trái, phải, trước, sau, xoay mũi.
+90. (vừa, đã sửa) Bản thu nổ máy trong buồng lái lẫn lời tiếp viên đọc an toàn.
+91. (vừa, đã sửa) PTU sủa quá ngắn, nhịp không theo áp suất.
+92. (vừa, đã sửa) Trần âm lượng nền ghìm tiếng động cơ lúc cất cánh; lời phát thanh trong khoang không làm nền lùi.

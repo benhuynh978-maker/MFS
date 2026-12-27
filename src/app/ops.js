@@ -1,5 +1,5 @@
 // Đội mặt đất quanh máy bay của người chơi: xe phục vụ, ống lồng, xe kéo, người ra hiệu, dấu hiệu hỏng hóc khi đi kiểm tra.
-import * as THREE from 'three'; import { VEH, person, propMat } from '../world/props.js';
+import * as THREE from 'three'; import { VEH, person, propMat } from '../world/props.js'; import { cua, tam } from '../world/dock.js'; import { VI } from './lines.js';
 const D = Math.PI / 180;
 export class Ops {
   constructor(app) { this.app = app; this.t = 0; this.V = []; this.vt = {}; }
@@ -11,7 +11,12 @@ export class Ops {
     this.app.A.ground.X.forEach(v => add(...v)); this.app.A.ground.MEN.forEach(([f, r, h, p]) => add('man' + p, f, r, h)); this.tug = this.mk('tug'); this.bar = this.mk('towbar'); this.app.gfx.scene.add(this.tug, this.bar); this.tugS = 'wait'; this.wb = false; const b = a.B?.find(q => q.s.ref === s.ref); this.near(a, b); if (b) { b.k = b.want = 1; a.moveBridges(); } const c = this.app.apts[1], d = c.B?.find(q => q.s.ref === c.own.ref); this.near(c, d); if (d) { d.k = d.want = 0; c.moveBridges(); } this.defects(); const sv = this.app.A.ground.service; if (sv) { this.app.plane.group.add(this.sv = new THREE.Group()); sv(this.sv, this.app.plane, this.app.g?.defects); }
   }
   // Máy bay có chỗ áp ống lồng riêng (ground.bridge) thì dời điểm áp và điểm chờ; không có thì giữ chỗ cũ của sân
-  near(a, b) { if (!b) return; const o = this.app.A.ground.bridge; b.d0 ??= b.dock; b.p0 ??= b.park; b.dock = o ? a.at(b.s, o.f, -o.side) : b.d0; b.park = o ? a.at(b.s, o.f, -o.side - o.park) : b.p0; }
+  near(a, b) { if (!b) return; const o = this.app.A.ground.bridge; b.d0 ??= b.dock; b.p0 ??= b.park; b.dock = o ? a.at(b.s, o.f, -o.side) : b.d0; b.park = o ? a.at(b.s, o.f, -o.side - o.park) : b.p0; this.ngam(a, b); }
+  // Ngắm lại cửa theo chỗ máy bay đang đứng. Trả về false khi lệch quá tầm với
+  ngam(a, b) {
+    const o = this.app.A.ground.bridge, f = this.app.sim?.f; b.cua = b.san = undefined; if (!o?.door || !f) return true; const p = { x: f.x - a.o.x, y: f.y - a.o.y, hdg: f.hdg }, c = cua(p, o); if (Math.hypot(c.dock[0] - b.dock[0], c.dock[1] - b.dock[1]) > 60) return true; /* máy bay chưa ở bến này */
+    if (!(b.tam = tam(b.R, c, { dock: b.dock, hd: b.s.hdg + 90 })).ok) return false; b.cua = c; b.san = o.san; return true;
+  }
   clear() { for (const v of this.V) v.o.removeFromParent(); this.V = []; this.tug?.removeFromParent(); this.bar?.removeFromParent(); this.mar?.removeFromParent(); this.mar = null; this.sal?.removeFromParent(); this.sal = null; this.D?.removeFromParent(); this.D = null; this.sv?.removeFromParent(); this.sv = null; this.fin = false; }
   // Bao pitot, chốt càng, cửa khoang sau: vật thật trên máy bay
   defects() {
@@ -28,6 +33,7 @@ export class Ops {
     if (this.sal) { if (this.tt > 60 || f.gs > 4) { this.tt += st; } set(this.sal, ...this.sp); if (this.tugS === 'gone' && f.gs > 5) { this.sal.removeFromParent(); this.sal = null; } }
     // Người ra hiệu ở Liên Khương
     if (g?.flag.landed) { const c = app.apts[1], s = c.own; if (!this.mar) { const o = this.mar = new THREE.Mesh(person(1), propMat()); o.castShadow = o.receiveShadow = true; app.gfx.scene.add(o); this.pose = [1, 4, 3].map(k => person(k).attributes.position.array); this.pk = [0, 0]; const [x, y] = c.at(s, app.P.geom.nose + 16, 0); this.mp = [c.o.x + x, c.o.y + y, c.gr(x, y), s.hdg + 180]; } // Vẫy vào bằng hai gậy, tới sát vạch thì bắt chéo gậy: dừng
-      const o = this.mar, stop = g.flag.onStand || g.along > -2.2 && g.dStand < 40, near = g.dStand < 200 || stop, p = o.geometry.attributes.position, [A, B, C] = this.pose, k = this.pk; k[1] += Math.max(-dt * 3, Math.min(dt * 3, (stop ? 1 : 0) - k[1])); k[0] = near && !g.flag.bothOff ? .5 - .5 * Math.cos(this.t * 4.2) : 0; for (let i = 0; i < p.array.length; i++) { const q = A[i] + (B[i] - A[i]) * k[0]; p.array[i] = q + (C[i] - q) * k[1]; } p.needsUpdate = true; o.frustumCulled = false; set(o, ...this.mp); if (g.flag.bothOff && !this.fin && (!this.app.A.ground.bridge || sim.ac.engines.every(e => e.n1 < 5))) { /* máy có chỗ áp ống riêng: chờ quạt gần dừng mới cho ống lồng vào */ this.fin = true; c.bridge(s.ref, true); } }
+      const o = this.mar, stop = g.flag.onStand || g.along > -2.2 && g.dStand < 40, near = g.dStand < 200 || stop, p = o.geometry.attributes.position, [A, B, C] = this.pose, k = this.pk; k[1] += Math.max(-dt * 3, Math.min(dt * 3, (stop ? 1 : 0) - k[1])); k[0] = near && !g.flag.bothOff ? .5 - .5 * Math.cos(this.t * 4.2) : 0; for (let i = 0; i < p.array.length; i++) { const q = A[i] + (B[i] - A[i]) * k[0]; p.array[i] = q + (C[i] - q) * k[1]; } p.needsUpdate = true; o.frustumCulled = false; set(o, ...this.mp); if (g.flag.bothOff && !this.fin && (!this.app.A.ground.bridge || sim.ac.engines.every(e => e.n1 < 5))) { /* máy có chỗ áp ống riêng: chờ quạt gần dừng mới cho ống lồng vào */ this.fin = true; const b = c.B?.find(q => q.s.ref === s.ref); if (b && !this.ngam(c, b)) { this.hut = true; app.ui?.emit('gnd', VI.g_jet); } else c.bridge(s.ref, true); }
+      if (this.hut && f.gs > .5) this.hut = this.fin = false; /* lăn lại cho đúng thì ngắm lại */ }
   }
 }

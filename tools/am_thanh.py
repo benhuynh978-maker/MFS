@@ -47,6 +47,13 @@ def tex(x, sec, n=16384, seed=1): # kéo dài một đoạn nền ngắn: giữ 
 def ghi(f, x): # ghi từng khúc: libsndfile sập khi nhận một lượt quá dài
     with sf.SoundFile(f, 'w', SR, x.shape[1], format='OGG', subtype='VORBIS') as o:
         for i in range(0, len(x), 4096): o.write(x[i:i + 4096].astype('float32'))
+def bogiong(x, tu=70, w=.9): # bỏ lời nói lẫn trong tiếng máy: máy đổi chậm nên lấy trung vị theo thời gian từng tần số, chỗ nào vọt lên trên mức đó là lời nói
+    from scipy.ndimage import median_filter
+    n = 8192; h = 1024; o = np.zeros_like(x)
+    for c in range(x.shape[1]):
+        f, _, X = stft(x[:, c], SR, nperseg=n, noverlap=n - h); A = abs(X); M = median_filter(A, size=(1, int(w * SR / h) | 1)); M = np.minimum(M, np.sort(np.stack([np.roll(M, k, 1) for k in (-60, -30, 0, 30, 60)]), 0)[2] * 1.5); m = np.minimum(1, M / (A + 1e-12)); m[f < tu] = 1
+        y = istft(X * m, SR, nperseg=n, noverlap=n - h)[1]; o[:, c] = np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
+    return o
 OUT = {}
 def nhom(f): OUT[f.__name__] = f; return f
 LV = -23 # mọi vòng lặp ghi cùng độ to này, game nhân hệ số sau
@@ -71,7 +78,7 @@ def buonglai(S): # Nút bấm, tiếng đóng điện BAT 1, BAT 2, EXT PWR, qu�
 @nhom
 def dongco(S): # Động cơ nghe từ buồng lái và từ ngoài
     for k, a, b in [('e_idle', 5, 30), ('e_to', 244.2, 253.5), ('e_climb', 299, 312.5)]: S(k, norm(loop(even(hp(wav('phx', a, b), 38)), 1.4), LV), f'phx {a}-{b}', 1)
-    S('e_start', norm(fade(hp(wav('lhr', 33, 78), 35), .8, 3), LV), 'lhr 33-78')
+    S('e_start', norm(fade(lp(hp(bogiong(wav('lhr', 33, 78)), 35), 1300, 4), .8, 3), LV), 'lhr 33-78, đã bỏ lời nói')
     S('x_start', norm(fade(hp(wav('battle', 12.05, 52.4), 40), .8, 3), LV), 'battle 12-52.4 (CFM56, vạch N2 141 Hz)'); S('x_idle', norm(loop(even(hp(wav('battle', 45.6, 52.5), 40)), 1), LV), 'battle 45.6-52.5', 1)
     S('x_to', norm(loop(even(hp(wav('battle', 113.6, 121.6), 40)), 1.2), LV), 'battle 113.6-121.6', 1); S('x_roar', norm(loop(even(hp(wav('battle', 198.6, 206), 30), .8), 1.2), LV), 'battle 198.6-206', 1)
 
@@ -83,7 +90,8 @@ def apu(S):
 def cokhi(S): # Cánh tà, PTU, cửa hàng, chạm bánh, đảo chiều, lăn
     f = clean(hp(wav('flap', .8, 15.4), 200, 4), hp(wav('flap', 15.6, 18.5), 200, 4), 1.5, .03); q = lambda a, b: f[int((a - .8) * SR):int((b - .8) * SR)]; z = 10 ** ((LV - lufs(q(3, 11))) / 20)
     S('f_on', fade(q(1.0, 3.6), .05, .5) * z, 'flap 1.0-3.6'); S('f_run', loop(even(q(3.0, 11.2)), 1) * z, 'flap 3.0-11.2', 1); S('f_off', fade(q(11.1, 14.9), .3, .3) * z, 'flap 11.1-14.9')
-    p = lambda a, b: hp(lp(wav('ptu', a, b), 9000), 110, 3); z = 10 ** ((LV - lufs(p(11, 20))) / 20); S('p_on', fade(p(7.05, 10.75), .05, .15) * z, 'ptu 7.05-10.75'); S('p_run', loop(p(11.3, 19.42), .1) * z, 'ptu 11.3-19.4', 1)
+    p = lambda a, b: hp(lp(wav('ptu', a, b), 9000), 110, 3); z = 10 ** ((LV - lufs(p(11, 20))) / 20); S('p_on', fade(p(7.05, 10.75), .05, .15) * z, 'ptu 7.05-10.75'); S('p_run', loop(p(8.45, 9.95), .25) * z, 'ptu 8.45-9.95, mô tơ chạy liền', 1)
+    for i, t in enumerate([12.63, 13.77, 15.32, 17.28, 20.46, 25.44]): S(f'p_b{i}', fade(p(t - .13, t + .27), .02, .10) * z, f'ptu {t - .13:.2f}-{t + .27:.2f}, một tiếng sủa')
     S('h_bom', norm(loop(even(hp(wav('cargo', 6, 22.6), 60)), 1), LV), 'cargo 6-22.6', 1); S('h_khoa', norm(fade(hp(clean(wav('cargo', 25.55, 26.5), wav('cargo', 24, 25.4), 1.4, .03), 60), .005, .3), -20), 'cargo 25.6')
     S('cham', norm(fade(hp(wav('phx', 725.02, 727.4), 28), .004, 1.8), -14), 'phx 725.0-727.4'); S('dao', norm(loop(even(hp(wav('phx', 734.5, 746.4), 30)), 1.2), LV), 'phx 734.5-746.4', 1); S('lan', norm(loop(even(hp(wav('phx', 726.6, 731.7), 30), .8), .8), LV), 'phx 726.6-731.7', 1)
 
@@ -91,7 +99,7 @@ def cokhi(S): # Cánh tà, PTU, cửa hàng, chạm bánh, đảo chiều, lăn
 def khoang(S): # Khoang khách, gió
     S('gio', norm(loop(even(hp(wav('phx', 373.2, 384.8), 35)), 1.2), LV), 'phx 373.2-384.8', 1); S('k_bay', norm(loop(even(hp(wav('cabin', *KB), 35), 3), 2), LV), f'cabin {KB}', 1); S('k_to', norm(loop(even(hp(wav('to1', 10.5, 25.6), 35)), 1.2), LV), 'to1 10.5-25.6', 1)
     S('ding2', norm(fade(wav('ding', 1.485, 3.62).mean(1, keepdims=True), .002, .15), -20), 'ding 1.49-3.62'); S('ding1', norm(fade(wav('ding', 2.50, 3.62).mean(1, keepdims=True), .004, .15), -20), 'ding 2.5-3.62')
-MOT = set('e_start x_start x_idle x_to x_roar a_start a_run fan f_on f_run f_off p_on p_run h_bom h_khoa bat1 bat2 extpwr pb0 pb1 pb2 pr0 pr1 pr2'.split())
+MOT = set('e_start x_start x_idle x_to x_roar a_start a_run fan f_on f_run f_off p_on p_run p_b0 p_b1 p_b2 p_b3 p_b4 p_b5 h_bom h_khoa bat1 bat2 extpwr pb0 pb1 pb2 pr0 pr1 pr2'.split())
 KB = (2082, 2114)
 
 if __name__ == '__main__':

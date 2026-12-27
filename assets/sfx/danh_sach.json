@@ -106,5 +106,41 @@
 "lap": 1,
 "L": -23.0,
 "nguon": "tự chế: mô tơ ống lồng và còi bíp"
+},
+"st_quay": {
+"s": 6.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: rô to N2 đang quay, thu ở 50 % N2"
+},
+"st_hoi": {
+"s": 6.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: khí nén thổi qua tua bin khởi động"
+},
+"st_chay": {
+"s": 6.0,
+"lap": 1,
+"L": -23.0,
+"nguon": "tự chế: buồng đốt vừa bén lửa"
+},
+"st_mo": {
+"s": 1.4,
+"lap": 0,
+"L": -20.0,
+"nguon": "tự chế: van khởi động mở, khí ùa vào"
+},
+"st_lua": {
+"s": 2.6,
+"lap": 0,
+"L": -20.0,
+"nguon": "tự chế: bén lửa: một hơi ùm trầm"
+},
+"st_ngat": {
+"s": 1.0,
+"lap": 0,
+"L": -20.0,
+"nguon": "tự chế: van khởi động đóng ở 50 % N2"
 }
 }

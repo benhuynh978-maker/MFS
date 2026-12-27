@@ -1,7 +1,7 @@
 // Lời thoại cố định: kết xuất sẵn thành tiếng bằng tools/make_voice.py vào assets/voice. Khoá là tên tệp.
 export const VI = {
   g_hear: 'Mặt đất nghe đây.', g_board: 'Khách còn đang lên. Xong sẽ báo.', g_close: 'Đang đóng cửa, rút ống lồng và dọn xe. Khoảng nửa phút.', g_cargo: 'Đèn AFT CARGO còn sáng, khoang sau kẹt đệm cửa. Đang sửa, chờ thêm chút.', g_ready: 'Cửa đã đóng, ống lồng đã rút. Sẵn sàng đẩy lùi.', g_gpu: 'Đã rút điện mặt đất.', g_push: 'Phanh đã nhả. Bắt đầu đẩy, được phép nổ máy.', g_brk: 'Xe kéo đã nối. Buồng lái nhả phanh tay.', g_done: 'Đẩy xong. Kéo phanh tay.', g_clear: 'Xe kéo và chốt lái đã tháo, người đứng bên trái. Đi an toàn.',
-  g_short: 'Chưa tới vạch. Lăn thêm, thật chậm.', g_over: 'Quá vạch rồi. Nhả phanh tay, xe kéo sẽ đẩy lùi.', g_tow: 'Quá vạch rồi. Xe kéo đang đẩy lùi về vạch.', g_berth: 'Đã đúng vạch. Kéo phanh tay.',
+  g_short: 'Chưa tới vạch. Lăn thêm, thật chậm.', g_over: 'Quá vạch rồi. Nhả phanh tay, xe kéo sẽ đẩy lùi.', g_tow: 'Quá vạch rồi. Xe kéo đang đẩy lùi về vạch.', g_berth: 'Đã đúng vạch. Kéo phanh tay.', g_jet: 'Máy bay đỗ lệch quá, ống lồng không cập được.',
   g_door: 'Trang DOOR còn AFT CARGO màu hổ phách, khoang sau kẹt đệm cửa. Đang sửa, chờ thêm chút.',
   c_to: 'Cabin sẵn sàng cất cánh.', c_ldg: 'Cabin sẵn sàng hạ cánh.',
   c_boarded: 'Khách đã lên đủ, cabin sẵn sàng đóng cửa.', c_attend: 'Cabin nghe đây.',

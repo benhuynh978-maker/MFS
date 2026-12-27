@@ -82,3 +82,21 @@ test('Bệ giữa thu hẹp ở phần sau, bánh trim không che nút hai tấm
   const { PANELS: { ped, pedA } } = await import('../src/aircraft/a321/cockpit/layout.js'); assert.equal(ped.w, 496); assert.equal(pedA.w, 410); for (const P of [ped, pedA]) for (const i of P.items) if (i.w && i.k !== 'tx') assert.ok(i.x - (i.k === 'bx' ? 0 : i.w / 2) >= 0 && i.x + (i.k === 'bx' ? i.w : i.w / 2) <= P.w && i.y + (i.k === 'bx' ? i.h : i.h / 2) <= P.h, (i.id || i.k) + ' tràn mép');
   for (const i of ped.items) if (/^(acp|rmp)/.test(i.id || '')) { const x = Math.abs(i.x - 248) - (i.w || 10) / 2; assert.ok(x > 91.5, `${i.id} cách tim ${x.toFixed(1)} mm, mép ngoài bánh trim 91,5 mm`); }
 });
+test('Ống lồng bám cửa thật khi đỗ lệch trái, phải, trước, sau, xoay mũi; ngoài tầm thì từ chối', async () => {
+  const { Airport } = await import('../src/world/airport.js'), { cua, tam, tren, TAM } = await import('../src/world/dock.js'), { bridge } = await import('../src/aircraft/a321/exterior/ground.js'), { Ops } = await import('../src/app/ops.js'), A = JSON.parse(fs.readFileSync('data/world/apt.json', 'utf8'));
+  for (const [id, ref] of [['VVTS', '18'], ['VVDL', '3']]) {
+    const a = Object.create(Airport.prototype); Object.assign(a, { A: A[id], gr: () => 0, o: { x: 500, y: -300 }, g: new THREE.Group(), add() {}, id }); a.bridges(); const b = a.B.find(q => q.s.ref === ref), i = a.B.indexOf(b), f = {}, ops = Object.assign(Object.create(Ops.prototype), { app: { A: { ground: { bridge } }, sim: { f } } });
+    const dat = (truoc, phai, xoay) => { const s = b.s, [nx, ny] = tren({ x: s.p[0], y: s.p[1], hdg: s.hdg }, truoc, phai), hdg = s.hdg + xoay, g = tren({ x: nx, y: ny, hdg }, -P.geom.nose, 0); Object.assign(f, { x: g[0] + 500, y: g[1] - 300, hdg }); ops.near(a, b); };
+    for (const L of [[0, 0, 0], [0, -1.5, 0], [0, 1.5, 0], [2, 0, 0], [-2, 0, 0], [0, 0, 4], [0, 0, -4], [1.5, -1, 3], [-1.5, 1, -3]]) {
+      dat(...L); assert.ok(b.cua, `${ref} lệch ${L}: ${JSON.stringify(b.tam)}`); b.k = 1; a.moveBridges(); const m = new THREE.Matrix4(); a.Bm.cab.getMatrixAt(i, m); const e = new THREE.Vector3(0, -1.2, -2.2).applyMatrix4(m), w = tren({ x: f.x - 500, y: f.y + 300, hdg: f.hdg }, bridge.door, -bridge.side), r = new THREE.Vector3(0, 0, -1).transformDirection(m), t = (f.hdg + 90) * Math.PI / 180;
+      assert.ok(Math.hypot(e.x - w[0], -e.z - w[1]) < .02, `${ref} lệch ${L}: mép áp cách cửa ${Math.hypot(e.x - w[0], -e.z - w[1]).toFixed(2)} m`); assert.ok(r.x * Math.sin(t) - r.z * Math.cos(t) > .9999, 'miệng ống không vuông góc thân'); assert.ok(Math.abs(e.y - bridge.san) < .02, 'sàn ống lệch sàn cửa');
+      let q = 1e9; for (let n = 0; n <= 50; n++) { const k = b.k = n / 50; a.moveBridges(); a.Bm.cab.getMatrixAt(i, m); const v = new THREE.Vector3(0, 0, -2.2).applyMatrix4(m), h = f.hdg * Math.PI / 180, side = (v.x - f.x + 500) * Math.cos(h) - (-v.z - f.y - 300) * Math.sin(h); assert.ok(side < -2.1, `${ref} ${L} k ${k}: chạm thân`); q = Math.min(q, -side); } assert.ok(q < 2.2);
+    }
+    for (const L of [[0, 14, 0], [0, -14, 0], [14, 0, 0], [-12, 0, 0], [0, 0, 60], [0, 0, -100]]) { dat(...L); assert.ok(!b.cua && !b.tam.ok, `${ref} lệch ${L} phải từ chối: ${JSON.stringify(b.tam)}`); }
+  }
+  const lung = tam([0, 0], cua({ x: 0, y: 900, hdg: 0 }, bridge)); assert.ok(!lung.ok && lung.L > TAM.max);
+});
+test('Ống lồng: máy khác không khai cửa thì giữ nguyên cách cũ, câu báo không cập được có sẵn tiếng', async () => {
+  const { Ops } = await import('../src/app/ops.js'), b = { s: {}, dock: [1, 2], park: [3, 4], R: [0, 0] }; Object.assign(Object.create(Ops.prototype), { app: { A: { ground: {} }, sim: { f: { x: 0, y: 0, hdg: 0 } } } }).near({}, b); assert.deepEqual([b.dock, b.park, b.cua, b.san], [[1, 2], [3, 4], undefined, undefined]);
+  const { VI } = await import('../src/app/lines.js'); assert.ok(VI.g_jet && fs.existsSync('assets/voice/g_jet.ogg'));
+});

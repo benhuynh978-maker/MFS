@@ -323,6 +323,14 @@ Không theo mẫu: mặt bệ dốc (chỉ mẫu có, chưa đối chiếu), mũ
 - Tiếng tốn thêm khoảng 0,1 ms mỗi khung. 364 ca đạt, golden 3 ca trùng. Bản web 287,5 MB, Hạc 220 trọn chuyến 100 điểm, thiếu 0 tệp.
 - Chưa ai nghe bằng tai: mọi kết luận dựa trên phổ, độ to và máy chép lời. Chờ người chơi duyệt bản nghe thử ở `D:\CatCanh-tam\nghe-thu`.
 
+### Bốn điểm sau khi người chơi nghe duyệt (27-12-2026)
+
+- Nổ máy: bản thu buồng lái cũ (London) lẫn lời tiếp viên và chỉ có tiếng từ 15,5 % N2. Đã lọc lời (`bogiong()` trong `tools/am_thanh.py`, máy chép lời không còn nghe ra chữ nào) và thêm sáu tiếng tự chế `st_*`: van mở, khí thổi, rô to rít theo N2, bén lửa, buồng đốt rền, van đóng ở 50 % N2. Tiếng nghiêng về bên máy đang nổ (chênh khoảng 10 dB trong buồng lái); ngoài trời máy gần hơn thì to hơn. Buồng lái đo trong game: trước -37, sau -26 tới -28 LUFS.
+- Cần ga: trần nền cũ -23 LUFS đúng là có ghìm. Giờ lúc im lời trần là -16,5; có đài, cảnh báo hay phát thanh thì `lui()` dìm nền về dưới -25. Cất cánh, mỗi máy: trước -28, sau -20.
+- PTU: `Hydraulics.pulse()` mô phỏng van mở ở 500 psi, đóng khi bù xong, áp rò xuống thì mở lại. Nhịp 0,41 giây đo từ bản thu của người chơi; hơi đầu hú liền khoảng 3,6 giây. Bơm động cơ nay tới quanh 30 % N2 mới tự gánh nổi, nên PTU chạy 29 giây (trước 14). Khoá thêm 40 giây sau khi cửa hàng chạy (nguồn phụ, chưa đối chiếu). Ngưỡng đóng van, nhịp khi chỉ có bơm điện vàng là ước.
+- Ống lồng: `src/world/dock.js` tính cửa từ vị trí, hướng thật của máy bay; `Ops.ngam()` xét tầm với rồi mới cho vào, quá tầm thì mặt đất báo. Bến 3 Liên Khương: dài 14 tới 28,8 m, lệch chỗ chuẩn tối đa 10 m, xoay tối đa 30 độ (giới hạn là ước). Máy không khai `door` trong `ground.bridge` thì giữ cách cũ.
+- 370 ca đạt, golden 3 ca trùng.
+
 ### Còn lại
 
 - Người chơi duyệt tiếng. Lời DUAL INPUT, BANK ANGLE, PITCH, thử GPWS vẫn là giọng máy đọc vì nguồn thiếu hoặc bị cắt cụt.

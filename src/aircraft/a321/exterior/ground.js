@@ -4,7 +4,8 @@ const C = CARGO.map(c => NOSE - c.s);
 // Bánh mũi máy này nằm xa gốc mô hình hơn chỗ đứng chuẩn của bãi 1,35 m nên cả máy bay đậu lùi lại từng ấy; xe và người lùi theo
 const LUI = 15.55 - 14.2, lui = ([k, f, ...q]) => [k, f - LUI, ...q];
 // Ống lồng áp đúng cửa 1L (mét trước gốc bãi), lúc rút thì đứng ngang mũi, cách tim 11 m để cánh và động cơ không quệt vào
-export const bridge = { f: NOSE - DOORS[0].s - LUI, side: 2.15, park: 9 };
+// door, san: cửa cách gốc mô hình bao xa về trước, sàn cửa cao bao nhiêu trên mặt bãi (gốc cao 3,33 m, mép dưới cửa thấp hơn tim thân 0,41 m); có hai số này thì ống tự tìm cửa theo chỗ máy bay đậu thật
+export const bridge = { f: NOSE - DOORS[0].s - LUI, side: 2.15, park: 9, door: NOSE - DOORS[0].s, san: 3.33 - .41 };
 export const X = [['gpu', 17.6, 5.2, 195], ['beltH', C[0] - .35, 5.85, -90], ['dolly', C[0], 11.2, 0], ['dolly', C[0] + 3.4, 11.2, 0], ['tractor', C[0] + 7.2, 11.2, 0], ['beltH', C[1] - .35, 5.85, -90], ['dolly', C[1] - .6, 11.2, 0], ['fuel', -2.2, 14.2, 6], ['cateringH', NOSE - DOORS[3].s, 6.12, -90], ['cone', 21.8, 0, 0], ['cone', -5.6, -19.2, 0], ['cone', -5.6, 19.2, 0], ['cone', -25.2, 0, 0]].map(lui), MEN = [[15.0, 4.2, 230, 0], [C[0] + 1.8, 7.7, 215, 0], [C[1] - 1.8, 9.7, 40, 0], [18.6, -3.2, 180, 0]].map(([f, ...q]) => [f - LUI, ...q]);
 // Đang phục vụ: hai cửa khoang hàng mở lên, cửa khách sau bên phải mở về trước, hiện theo trạng thái cửa của hệ thống; vòi dầu cắm dưới cánh, cáp điện cắm dưới mũi thì gỡ khi báo đóng cửa.
 // Khoang sau bị kẹt đệm (lỗi 'door') thì defects() vẽ cánh cửa hở, ở đây không vẽ nữa. Chỗ cắm dầu và điện ước theo ảnh, chưa đối chiếu

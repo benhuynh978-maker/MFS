@@ -25,7 +25,7 @@ vec2 cbTex(float k, vec2 u, float w){ if(k<.5) return vec2(cbN(u*900.),.5)*vec2(
  float a=cbN(u*70.); return vec2(a*.2*smoothstep(.02,.004,w),.5+.05*(a-.5)+.03*(cbN(u*6.)-.5)); }
 `;
 const VP = '#include <common>\nattribute vec4 aM; varying vec4 vM; varying vec3 vL, vNl;', VB = '#include <begin_vertex>\nvM=aM; vL=position; vNl=normal;';
-const SH0 = THREE.ShaderChunk.lights_fragment_begin.replace('rem_ > .004 && receiveShadow', 'UNROLLED_LOOP_INDEX == 0 && receiveShadow').replace('directLight.color *= shd_;', 'directLight.color *= shd_*(gC.x<-2.03?0.:cbOut(gC,uSunL,.0047));');
+const SH0 = THREE.ShaderChunk.lights_fragment_begin.replace('rem_ > .004 && receiveShadow', 'UNROLLED_LOOP_INDEX == 0 && receiveShadow').replace('directLight.color *= shd_;', 'directLight.color *= mix(shd_,1.,smoothstep(1.70,1.75,abs(gC.x)))*(gC.x<-2.03?0.:cbOut(gC,uSunL,.0047)); /* trong lòng hốc cửa sổ nắng đã dò đúng qua ô kính, bản đồ bóng ở đó chỉ thêm vệt sọc */');
 if (!SH0.includes('cbOut')) throw new Error('Chunk đèn đã đổi, khoang khách không lấy được nắng');
 // Ngoài khoang (ống lồng, phòng chờ): ánh đèn đã nướng sẵn vào đỉnh, người thì lấy theo hướng mặt
 const LIT = /* glsl */`#include <lights_fragment_maps>

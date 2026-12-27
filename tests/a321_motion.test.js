@@ -47,7 +47,7 @@ test('Ống lồng của Hạc 220 áp đúng cửa 1L và chỉ rút khi cửa 
   const f = fs.readFileSync('src/app/ops.js', 'utf8'), g = fs.readFileSync('src/aircraft/a321/exterior/ground.js', 'utf8'); assert.match(f, /u\.k === '1L' && !u\.v/); assert.match(g, /export const bridge = \{ f: NOSE - DOORS\[0\]\.s - LUI/);
 });
 test('Gạt mưa nhìn từ ngoài bám mặt kính cong suốt vòng quét, không chìm và không lơ lửng', () => {
-  for (const [i, w] of pl.wip.entries()) for (let k = 0; k <= 20; k++) { w.rotation.z = WIPE.mid - WIPE.amp * Math.cos(k / 20 * Math.PI); w.g.updateMatrix(); for (const r of [.26, .4, .5, .62]) { const p = new THREE.Vector3(r, 0, 0).applyMatrix4(w.g.matrix), h = (p.z - w.H(p.x, p.y)) * (i ? 1 : -1) * (w.H(0, 0) > 0 === !!i ? 1 : -1); assert.ok(h > 0 && h < .03, `bên ${i} bước ${k} bán kính ${r}: hở ${h.toFixed(3)} m`); } }
+  for (const [i, w] of pl.wip.entries()) for (let k = 0; k <= 20; k++) { w.rotation.z = WIPE.mid - WIPE.amp * Math.cos(k / 20 * Math.PI); w.g.updateMatrix(); for (const r of [.26, .4, .5, .62]) { const p = new THREE.Vector3(r, 0, 0).applyMatrix4(w.g.matrix), h = (p.z - w.H(p.x, p.y)) * w.s; assert.ok(h > 0 && h < .03, `bên ${i} bước ${k} bán kính ${r}: hở ${h.toFixed(3)} m`); } }
 });
 test('Đèn đáp gập phẳng khi RETRACT, chiếu ra trước khi thả', () => {
   const s = sim(), face = () => { pl.update(s.ac, s.f, .02); return new THREE.Vector3(0, 0, -1).applyQuaternion(pl.ldg[0].quaternion); }; s.ac.cab.land = [0, 0]; assert.ok(face().y < -.99); s.ac.cab.land = [1, 1]; assert.ok(face().z < -.99);

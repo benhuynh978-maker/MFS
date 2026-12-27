@@ -5,6 +5,8 @@ Airways, giao diện, âm thanh tự chế) được viết hoặc tạo riêng 
 ĐI KÈM GAME
 1. three.js 0.188.0 ............. MIT. (c) three.js authors. https://threejs.org
    Thư mục web/three.
+   Bước phóng nét ảnh (src/world/gfx.js) viết lại theo thuật toán EASU của AMD FidelityFX FSR 1.
+   MIT. (c) Advanced Micro Devices, Inc. https://github.com/GPUOpen-Effects/FidelityFX-FSR
 2. Phông Be Vietnam Pro ......... SIL Open Font License 1.1. https://github.com/bettergui/BeVietnamPro
    Phông B612, B612 Mono ........ SIL Open Font License 1.1. (c) The B612 Project Authors
    Toàn văn: web/fonts/OFL.txt . Toàn văn MIT của three.js: web/three/LICENSE

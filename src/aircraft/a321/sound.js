@@ -62,7 +62,7 @@ export class Sound {
   }
   // Mỗi giọng đài thu một mức khác nhau: đưa về cùng độ to, tính trên các khúc 50 ms có tiếng nói
   even(b) { const d = b.getChannelData(0), n = b.sampleRate / 20 | 0, E = []; for (let i = 0; i + n < d.length; i += n) { let s = 0; for (let j = i; j < i + n; j += 4) s += d[j] * d[j]; E.push(s * 4 / n); } const m = Math.max(...E, 1e-9), A = E.filter(e => e > m * .02), r = Math.sqrt(A.reduce((p, q) => p + q, 0) / Math.max(1, A.length)); return r > 1e-4 ? cl(.11 / r, .25, 4) : 1; }
-  chime(n) { const m = this.a.app.view.mode; return this.one(n === 1 ? 'ding1' : 'ding2', m === 'win' ? -22 : -33, { to: this.a.cab }); }
+  chime(n) { const m = this.a.app.view.nghe; return this.one(n === 1 ? 'ding1' : 'ding2', m === 'win' ? -22 : -33, { to: this.a.cab }); }
   buzz() { return this.one('w_buz', -24, { to: this.a.cab }); }
   touch(k) { return this.one('cham', (this.mode === 'ext' ? -26 : -17) + (k - 1) * 9); }
   call(k) { const n = 'c_' + k; if (!this.has(n)) return false; this.one(n, LOUD.voice, { to: this.a.warn }); this.hot = Math.max(this.hot, this.a.c.currentTime + this.M[n].s); return this.M[n].s; }

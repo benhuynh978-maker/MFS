@@ -27,7 +27,7 @@ export const P = {
   // Số cất cánh in trên tờ kế hoạch
   brief(p) { const q = perf(p); return [['V1 / VR / V2', `${q.v1} / ${q.vr} / ${q.v2} kt`], ['Cánh tà, bánh trim', `CONF ${q.conf}, ${ths(q.ths)}`], ['Ga giảm (FLEX)', `${q.flex} °C`]]; },
   doors: { early: ['1R', '4R', 'FWD CARGO'], late: ['1L'], stuck: 'AFT CARGO', say: 'Trang DOOR còn AFT CARGO màu hổ phách, khoang sau kẹt đệm cửa. Đang sửa, chờ thêm chút.' },
-  text: { cdu: 'MCDU', fms: 'MCDU', reg: 'VN-S361' }, seats: 220,
+  text: { cdu: 'MCDU', fms: 'MCDU', reg: 'VN-S361' }, seats: 172,
   menu(ac) { for (const [k, v] of [['bat1', 'AUTO'], ['bat2', 'AUTO'], ['extPwr', 'IN'], ['navLogo', '1']]) ac.set(k, v); },
   onDeck(g, id) { const pw = g.ac.elec.batBus; if (id === 'fireTest1' && pw) g.flag.fire1 = true; if (id === 'fireTest2' && pw) g.flag.fire2 = true; if (id === 'apuTest' && pw) g.flag.apuTest = true; if (id === 'dfdrEvent' && pw) { g.log.add('dfdr' + Math.round(g.sim.time), 'Tổ bay đánh dấu máy ghi dữ liệu', 0); g.emit('note', 'Đã đánh dấu thời điểm này trên máy ghi dữ liệu bay.'); } if (id === 'callMech' && pw && g.ph <= 3) g.ground(); if (/^call(Fwd|Aft|All)$/.test(id) && pw) g.emit('cabin', 'attend'); },
   // Việc của mặt đất và tiếp viên theo thời gian: chốt lái mũi khi có xe kéo, báo cabin sẵn sàng

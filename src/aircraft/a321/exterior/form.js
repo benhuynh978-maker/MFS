@@ -9,6 +9,8 @@ export const F = body(NOSE, PROF, (s, t, b) => s < 6.8 ? lerp(lerp(-.165, -.10, 
 // Cánh nâng thêm so với đường thẳng 5,1°: dò theo đường viền cánh nhìn từ trước ở hình 2-2-0 và độ cao đầu cánh ở hình 2-3-0
 export const LIFT = y => .54 - .20 * Math.exp(-(y - 2) / 2.9);
 export const W = wing({ up: LIFT, Y: [1.0, 1.975, 6.4, 16.95], L: [3.80, 3.29, .99, -4.28], C: [6.62, 6.10, 3.95, 1.50], T: [.155, .152, .118, .108], u0: -1.0, y0: 1.975, dih: 5.1, tw: [3.2, -1.2, 15.95] });
-// Cửa: s mét từ mũi, rộng, cao, cao độ tâm so với chỗ rộng nhất của thân
-export const DOORS = [{ s: 5.07, w: .81, h: 1.85 }, { s: 13.9, w: .76, h: 1.52, low: 1 }, { s: 24.85, w: .76, h: 1.52, low: 1 }, { s: 36.6, w: .81, h: 1.85 }], CARGO = [{ s: 8.14, w: 1.82, h: 1.24 }, { s: 29.6, w: 1.82, h: 1.24 }, { s: 33.07, w: .95, h: .77 }], PITCH = .533, WINQ = .56;
+// Cửa: s mét từ mũi, rộng, cao. Mép dưới mọi cửa khách nằm đúng sàn khoang
+export const DOORS = [{ s: 5.07, w: .81, h: 1.85 }, { s: 13.9, w: .76, h: 1.52, low: 1 }, { s: 24.85, w: .76, h: 1.52, low: 1 }, { s: 36.6, w: .81, h: 1.85 }], CARGO = [{ s: 8.14, w: 1.82, h: 1.24 }, { s: 29.6, w: 1.82, h: 1.24 }, { s: 33.07, w: .95, h: .77 }], PITCH = .533, SAN = .06, WINY = 1.03;
+// Sàn khoang ở SAN, tâm cửa sổ ở WINY (cao độ mô hình). Tim thân hạ ở mũi, nâng ở đuôi, nên mọi thứ gắn với sàn phải đổi từ cao độ y sang cung q ngay tại s đó
+export const qy = (s, y) => { const t = F.pT(s), b = F.pB(s), c = F.mid(s, t, b); return Math.asin(clamp((y - c) / (y > c ? t - c : c - b), -1, 1)) * R; };
 export const wins = () => { const a = []; for (let s = 6.2; s < 34.9; s += PITCH) if (!DOORS.some(d => Math.abs(d.s - s) < .66)) a.push(s); return a; };

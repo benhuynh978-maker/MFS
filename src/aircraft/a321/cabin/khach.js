@@ -72,11 +72,11 @@ export class Khach {
   // Có ai ngồi hay đứng ngay chỗ (x, s) không
   vuong(x, s, r = .34) { const c = this.c; return !!c && c.P.some(q => q.st !== 'gone' && q.st !== 'hall' && q.st !== 'wait' && Math.hypot(q.x - x, q.s + (q.st === 'seat' ? .15 : 0) - s) < r); }
   // Vẽ: gọi mỗi khung khi đang ở trong khoang hoặc ống
-  hien(dt, cam, fw) {
+  hien(dt, cam, fw, im) {
     const { app } = this, N = this.nguoi, cab = app.cabin; if (!this.c) return; this.nap(); if (!N?.xong || !N.group.parent) return; N.group.visible = true; const o = cab.ong, t = performance.now() / 1000; this.tai = { x: cam.x, s: cam.z + 20.62 };
     N.update(dt * (this.k > 1 ? this.k : 1), { crowd: this.c, them: this.tv, cam, fw, al: Math.min(1, this.acc / DT), san: (x, s) => x < -1.8 && o ? o.san(x, s) : 0, mo: id => cab.open(id), giu: id => !!this.hm?.has(id), nap: (id, on) => { if (on) { const q = cab.byId[id]; if (q && q.to < .5) { q.to = 1; app.audio?.khoang?.('hoc', true, q); } this.mo.set(id, t); } } });
     for (const [id, a] of this.mo) if (t - a > .12) { const q = cab.byId[id]; if (q.to > .5 && !this.hm?.has(id)) { q.to = 0; app.audio?.khoang?.('hoc', false, q); } this.mo.delete(id); }
-    this.am(dt, N);
+    if (!im) this.am(dt, N);
   }
   // Tiếng theo chỗ đang đứng: rì rầm theo số người quanh đây, bánh va li, bước chân từng người, lời chào lúc khách xuống
   am(dt, N) {

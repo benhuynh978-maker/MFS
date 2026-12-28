@@ -53,11 +53,13 @@ export function aoLot(s0 = .74, s1 = 3.80, ns = 54, na = 112) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); g.computeVertexNormals(); return g;
 }
 // Nẹp kim loại, gioăng đen và tấm kính ngoài, gắn vào mũi
+// Quay mọi tam giác của một vành ra phía n: hai bên mũi có chiều đi vòng ngược nhau nên không đoán sẵn được
+const quay = (g, n) => { const p = g.attributes.position, a = new THREE.Vector3(), b = a.clone(), c = a.clone(); let t = 0; for (let i = 0; i < p.count; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a); t += b.cross(c).dot(n); } if (t < 0) for (const k in g.attributes) { const q = g.attributes[k], w = q.itemSize, A = q.array; for (let i = 0; i < q.count; i += 3) for (let j = 0; j < w; j++) { const x = A[(i + 1) * w + j]; A[(i + 1) * w + j] = A[(i + 2) * w + j]; A[(i + 2) * w + j] = x; } if (k === 'normal') { const n0 = new THREE.Vector3(); let d = 0; for (let i = 0; i < q.count; i++) d += n0.fromBufferAttribute(q, i).dot(n); if (d < 0) for (let i = 0; i < A.length; i++) A[i] = -A[i]; } } return g; };
 export function kinhNgoai(M) {
   const nep = [], den = [], kinh = []; for (const o of O) {
-    const vong = (r, h) => o.vien.map(([p, q]) => p.clone().addScaledVector(q, r).addScaledVector(o.n, o.h + h)), lp = R => loft(R, { crease: .4 }).toNonIndexed();
+    const vong = (r, h) => o.vien.map(([p, q]) => p.clone().addScaledVector(q, r).addScaledVector(o.n, o.h + h)), lp = R => quay(loft(R, { crease: .4 }).toNonIndexed(), o.n);
     nep.push(lp([vong(.020, -.008), vong(.020, .0022), vong(.0185, .0034), vong(.006, .0034), vong(.0045, .0024), vong(.0045, -.003)])); den.push(lp([vong(.0052, .0010), vong(.001, .0004), vong(-.009, -.0022), vong(-.0095, -.006)]));
-    const L = vong(-.006, -.0035), c = o.c.clone().addScaledVector(o.n, o.h - .0035), P = []; L.forEach((p, i) => { const q = L[(i + 1) % L.length]; if (p.distanceTo(q) < 1e-6) return; P.push(c, p, q); }); const g = new THREE.BufferGeometry().setFromPoints(P), nn = new Float32Array(P.length * 3), uv = new Float32Array(P.length * 2); for (let i = 0; i < P.length; i++) o.n.toArray(nn, i * 3); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); kinh.push(g);
+    const L = vong(-.006, -.0035), c = o.c.clone().addScaledVector(o.n, o.h - .0035), P = []; L.forEach((p, i) => { const q = L[(i + 1) % L.length]; if (p.distanceTo(q) < 1e-6) return; P.push(c, p, q); }); const g = new THREE.BufferGeometry().setFromPoints(P), nn = new Float32Array(P.length * 3), uv = new Float32Array(P.length * 2); for (let i = 0; i < P.length; i++) o.n.toArray(nn, i * 3); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); kinh.push(quay(g, o.n));
   }
   return { nep: mesh(merge(nep), M.nep, false), den: mesh(merge(den), M.gioang, false), kinh: mesh(merge(kinh), M.kinh, false) };
 }

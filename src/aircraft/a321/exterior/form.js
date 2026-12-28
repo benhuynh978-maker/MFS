@@ -14,3 +14,5 @@ export const DOORS = [{ s: 5.07, w: .81, h: 1.85 }, { s: 13.9, w: .76, h: 1.52, 
 // Sàn khoang ở SAN, tâm cửa sổ ở WINY (cao độ mô hình). Tim thân hạ ở mũi, nâng ở đuôi, nên mọi thứ gắn với sàn phải đổi từ cao độ y sang cung q ngay tại s đó
 export const qy = (s, y) => { const t = F.pT(s), b = F.pB(s), c = F.mid(s, t, b); return Math.asin(clamp((y - c) / (y > c ? t - c : c - b), -1, 1)) * R; };
 export const wins = () => { const a = []; for (let s = 6.2; s < 34.9; s += PITCH) if (!DOORS.some(d => Math.abs(d.s - s) < .66)) a.push(s); return a; };
+// Hình rút gọn để tính bóng tiếp đất, cách khai xem ở world/bongsan.js
+export const BONG = { ten: 'a321', than: [.47, -18.6, 14, 2], duoi: [1.1, 14, 20.5, 1.1], dongco: [5.75, -1.72, -5.1, -.6, 1.05], goc: [1.9, -.36, -3.25, 2.85], mut: [16.9, .69, 4.25, 5.79], sau: [6.4, 2.96], dung: [2.3, 8.3, 11.5, 20.1, .35] };

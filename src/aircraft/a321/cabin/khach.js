@@ -71,10 +71,12 @@ export class Khach {
   giu(p, a) { const c = this.c; if (!c) return; for (const q of [...c.P, ...this.tv]) { if (q.st === 'gone' || q.st === 'hall' || q.st === 'seat' || q.st === 'wait') continue; const d = Math.hypot(p.x - q.x, p.s - q.s), d0 = Math.hypot(a.x - q.x, a.s - q.s); if (d < .56 && d < d0) { p.x = a.x; p.s = a.s; return; } } }
   // Có ai ngồi hay đứng ngay chỗ (x, s) không
   vuong(x, s, r = .34) { const c = this.c; return !!c && c.P.some(q => q.st !== 'gone' && q.st !== 'hall' && q.st !== 'wait' && Math.hypot(q.x - x, q.s + (q.st === 'seat' ? .15 : 0) - s) < r); }
+  // Khách ngồi đúng ghế có mắt nhìn ở (x, s): người chơi ngồi ghế đó (góc nhìn cửa sổ) thì khách này không được vẽ
+  oGhe(x, s) { let g = null, m = .45; for (const q of this.c?.P || []) if (q.st === 'seat') { const d = Math.hypot(q.x - x, q.s - s); if (d < m) { m = d; g = q; } } return g; }
   // Vẽ: gọi mỗi khung khi đang ở trong khoang hoặc ống
   hien(dt, cam, fw, im) {
     const { app } = this, N = this.nguoi, cab = app.cabin; if (!this.c) return; this.nap(); if (!N?.xong || !N.group.parent) return; N.group.visible = true; const o = cab.ong, t = performance.now() / 1000; this.tai = { x: cam.x, s: cam.z + 20.62 };
-    N.update(dt * (this.k > 1 ? this.k : 1), { crowd: this.c, them: this.tv, cam, fw, al: Math.min(1, this.acc / DT), san: (x, s) => x < -1.8 && o ? o.san(x, s) : 0, mo: id => cab.open(id), giu: id => !!this.hm?.has(id), nap: (id, on) => { if (on) { const q = cab.byId[id]; if (q && q.to < .5) { q.to = 1; app.audio?.khoang?.('hoc', true, q); } this.mo.set(id, t); } } });
+    N.update(dt * (this.k > 1 ? this.k : 1), { crowd: this.c, them: this.tv, nhuong: app.view.mode === 'win' ? this.oGhe(app.A.SEAT.x, app.A.SEAT.z + 20.62) : null, cam, fw, al: Math.min(1, this.acc / DT), san: (x, s) => x < -1.8 && o ? o.san(x, s) : 0, mo: id => cab.open(id), giu: id => !!this.hm?.has(id), nap: (id, on) => { if (on) { const q = cab.byId[id]; if (q && q.to < .5) { q.to = 1; app.audio?.khoang?.('hoc', true, q); } this.mo.set(id, t); } } });
     for (const [id, a] of this.mo) if (t - a > .12) { const q = cab.byId[id]; if (q.to > .5 && !this.hm?.has(id)) { q.to = 0; app.audio?.khoang?.('hoc', false, q); } this.mo.delete(id); }
     if (!im) this.am(dt, N);
   }

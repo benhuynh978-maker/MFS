@@ -44,3 +44,7 @@ test('người chơi ngồi lại buồng lái, khoang không được vẽ: c�
   k.boQua(); Object.assign(F, { boarded: true, closed: true, landed: true, onStand: true, bothOff: true }); ac.doors['1L'] = false; byId['1L'].v = 0; ac.cab.belts = false; assert.ok(di(60, () => k.pha === 'xuong'), 'khách không xuống khi người chơi ở buồng lái');
   lan = 0; cab.ve = true; k.ca(.05); assert.equal(lan, 0, 'khoang đang được vẽ thì không chạy cửa hai lần');
 });
+test('góc nhìn cửa sổ: khách ở đúng ghế người chơi đang ngồi không được vẽ, khách ghế bên vẫn vẽ', async () => {
+  const A = await import('../src/aircraft/a321/exterior/cabin.js'), { Crowd } = await import('../src/aircraft/a321/cabin/crowd.js'), k = new Khach({}), x = A.SEAT.x, s = A.SEAT.z + 20.62; k.c = Crowd.seated({ seed: 7, net: NET('VVTS'), pax: 172 });
+  const g = k.oGhe(x, s); assert.ok(g, 'chuyến kín chỗ phải có khách ở ghế này'); const gan = k.c.P.filter(p => p !== g && Math.hypot(p.x - x, p.s - s) < .45); assert.equal(gan.length, 0, 'còn khách khác choán chỗ mắt nhìn'); k.c.P.splice(k.c.P.indexOf(g), 1); assert.equal(k.oGhe(x, s), null, 'ghế trống thì không giấu khách ghế bên');
+});

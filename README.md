@@ -4,11 +4,8 @@ Game bay 3D trên trình duyệt máy tính: một chuyến trọn vẹn từ T�
 
 Cần máy tính có bàn phím, chuột và Chrome hoặc Edge. Nên có GPU rời.
 
-## Hai máy bay
+## Máy bay
 
-Chọn trong tờ kế hoạch chuyến bay.
-
-- **Nhạn 180**: cần lái ở giữa, cần ga tự chạy theo tự động ga, máy tính bay CDU.
 - **Hạc 220**: cần lái cạnh, máy tính giữ máy bay trong giới hạn an toàn, cần ga theo nấc và không tự chạy, ECAM nhắc việc, máy tính bay MCDU.
 
 ## Chạy trên máy

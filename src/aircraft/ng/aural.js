@@ -1,7 +1,0 @@
-// Chuông, còi, rung cần của máy bay cũ. a: bộ âm thanh, on: đang ngồi trong buồng lái và game đang chạy.
-export function aural(a, { V, on, dt, air, pwr }) {
-  const { app } = a, { sim } = app, { ac, f } = sim, pv = a.pv, t = a.c.currentTime, A = ac.warn.aural || {};
-  { const h = A.config ? ((t * 2.4) % 1 < .55 ? 1 : 0) : A.gear ? 1 : 0; V(a.hornG.gain, on * h * .10, .006); V(a.horn.frequency, A.config ? 640 : 510, .01); } V(a.shkG.gain, on * (A.shaker ? .9 : 0), .02); if (on && A.overspeed && (a.ck = (a.ck || 0) - dt) <= 0) { a.ck = .066; a.hit({ n: 'white', f: 1500, Q: 2.5, d: .03, v: .32, to: a.warn }); a.hit({ f: 1050, d: .02, v: .12, to: a.warn, w: 'square' }); }
-  if (on && A.bell && (a.bl = (a.bl || 0) - dt) <= 0) { a.bl = .09; for (const [k, v] of [[1, .16], [2.76, .09], [5.4, .05]]) a.hit({ f: 720 * k, d: .5 / k, v, to: a.warn }); } { const w = sim.af.warnAp === 1 ? 1 : 0; V(a.apwG.gain, on * w * .11, .01); if (w) V(a.apw.frequency, (t * 3.2) % 1 < .5 ? 720 : 480, .012); }
-  { const alt = sim.efis.alt(f), m = sim.af.mcp.alt, df = Math.abs(alt - m); if (pv.mc !== m) { pv.mc = m; pv.aa = df < 900 ? 1 : 0; } if (air && on && pwr && app.g?.flag && sim.af.pitch !== 'G/S' && ac.surf.flap < 24.5) { if (!pv.aa && df < 900) { pv.aa = 1; a.alt(); } if (pv.aa === 1 && df < 150) pv.aa = 2; if (pv.aa === 2 && df > 200) { pv.aa = 3; a.alt(); } if (pv.aa === 3 && df > 900) pv.aa = 0; } }
-}

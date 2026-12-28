@@ -1,6 +1,5 @@
 // Trọng tài của ca bay: pha, bước, checklist, mặt đất, hậu quả. Không phụ thuộc đồ hoạ, chạy được trong kiểm thử.
 import { Atc } from './atc.js'; import { FlightLog } from './log.js'; import { TaxiNet, pushPlan, pushLine, lead, follow } from './taxi.js'; import { gate } from '../flight/sim.js'; import { wxAt, blockFuel } from './brief.js'; import { AIRPORTS } from '../avionics/navdata.js'; import { KT, FT } from '../flight/geo.js';
-export const FAULT_VI = { hotStart: 'Đề máy quá nhiệt', tireBurst: 'Nổ lốp' };
 export class Game {
   constructor({ sim, deck, apt, plan, mode = 'line', emit = () => {}, rnd, fastIrs = true }) {
     Object.assign(this, { sim, deck, plan, mode, emit, rnd, P: sim.P }); this.ac = sim.ac; this.sw = sim.ac.sw; this.f = sim.f; this.env = sim.env; this.fmc = sim.fmc; this.af = sim.af; this.radios = sim.radios; this.efis = sim.efis; if (this.P.geom.line && !apt.VVTS.lead) apt = lead(apt); this.nets = { VVTS: new TaxiNet(apt.VVTS), VVDL: new TaxiNet(apt.VVDL) }; this.flag = { ctl: 0 }; this.checks = {}; this.ph = 0; this.latched = new Set(); this.missed = []; this.toHold = 1e9; this.clrAlt = null; this.wt = 0; this.cabin = 0; this.walk = { seen: new Set(), found: new Set() };

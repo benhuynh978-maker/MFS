@@ -27,4 +27,3 @@ FIX.TS812 = P('TS812', '105149.862', '1064557.602');
 export const SID = { 'ANTRI2D': { rwy: { '25L': [L('TS612', { flyover: true, spd: 445 })], '25R': [L('TS614', { flyover: true, spd: 445 })] }, legs: D2 }, 'ANTRI2B': { rwy: { '07L': [L('TS812')], '07R': [L('TS812')] }, legs: B2 } };
 export const STAR = { 'DILIN2E': { trans: { ANTRI: [L('ANTRI'), L('DL620')] }, legs: [L('DILIN', { alt: ['+', 2450] }), L('DL902', { alt: ['+', 2150] })] } };
 export const APPR = { 'ILSX09': { rwy: '09', legs: [L('DL902', { alt: ['+', 2150] }), L('DL900', { alt: ['@', 1810] }), L('FAF09', { alt: ['@', 1520], faf: true }), L('RW09', { alt: ['@', 946], thr: true })], missed: { alt: 1280, then: 'DL501', hold: 1850 }, da: 1089, daVis: 1600 } };
-export const setFix = (id, lat, lon) => { FIX[id] = { id, lat, lon, ...toXY(lat, lon) }; };

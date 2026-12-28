@@ -78,13 +78,13 @@
   "bay_lk_f2b": 13
  },
  "tocdo": {
-  "rtx_cao_8.5_ck": 87.7,
-  "rtx_cao_8.5_f2": 93.5,
-  "rtx_cao_19.6_ck": 80,
-  "rtx_cao_19.6_f2": 81.1,
-  "intel_thap_8.5_ck": 39.2,
-  "intel_thap_8.5_f2": 38.7,
-  "intel_thap_19.6_ck": 31.8,
-  "intel_thap_19.6_f2": 32.9
+  "rtx_cao_8.5_ck": 92.0,
+  "rtx_cao_8.5_f2": 101.4,
+  "rtx_cao_19.6_ck": 89.5,
+  "rtx_cao_19.6_f2": 98.1,
+  "intel_thap_8.5_ck": 47.4,
+  "intel_thap_8.5_f2": 50.4,
+  "intel_thap_19.6_ck": 45.8,
+  "intel_thap_19.6_f2": 48.0
  }
 }

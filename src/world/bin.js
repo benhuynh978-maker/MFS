@@ -14,6 +14,8 @@ export const undo = {
 };
 export async function bin(base, f) {
   const W = globalThis.WEB?.pack?.[f]; if (!W) { const r = await fetch(base + f); if (!r.ok) throw new Error(r.status + ' ' + f); return r.arrayBuffer(); }
-  const B = await Promise.all(Array.from({ length: W.n }, (_, i) => part(`${base}${f.replace(".", "_")}.${i}.bin`))); const b = await new Response(new Blob(B).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return undo[W.c](new Uint8Array(b), W).buffer;
+  const B = await Promise.all(Array.from({ length: W.n }, (_, i) => part(`${base}${f.replace(".", "_")}-${W.m}.${i}.bin`))); const b = await new Response(new Blob(B).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return undo[W.c](new Uint8Array(b), W).buffer;
 }
+// Ảnh nạp thẳng. Bản web: mỗi tệp mang mã băm của chính nó trong tên, ảnh mặt đất chung một thư mục có mã băm, nên đổi tệp nào người chơi chỉ tải lại tệp đó
+export const anh = (base, f) => { const A = globalThis.WEB?.anh; return base + (!A ? f : f.startsWith('t/') ? A.t + f.slice(1) : A[f]); };
 export const json = async (base, f) => JSON.parse(new TextDecoder().decode(await bin(base, f)));

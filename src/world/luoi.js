@@ -59,4 +59,19 @@ export function* gonDan(root, { tach = KHOI } = {}) {
     for (let i = 1; i < M.length; i++) { const q = new THREE.Mesh(M[i], o.material); q.layers = o.layers; Object.defineProperties(q, THEO(o)); q.matrixAutoUpdate = false; q.userData.manh = o; o.add(q); } yield;
   }
 }
+// Bản nhẹ cho đồ ở xa: dồn đỉnh về lưới ô vuông cạnh c mét (mỗi ô lấy trung bình), tam giác nào sập thì bỏ. Màu, pháp tuyến giữ theo đỉnh gốc.
+export function rutGon(g, c) {
+  const P = g.attributes.position, n = P.count, I = g.index?.array, m = I ? I.length : n, K = new Map(), O = new Int32Array(n), S = []; for (let i = 0; i < n; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = Math.round(x / c) + '_' + Math.round(y / c) + '_' + Math.round(z / c); let j = K.get(k); if (j === undefined) { K.set(k, j = S.length); S.push([0, 0, 0, 0]); } O[i] = j; const s = S[j]; s[0] += x; s[1] += y; s[2] += z; s[3]++; }
+  const V = [], co = new Set(); for (let t = 0; t + 2 < m; t += 3) { const a = I ? I[t] : t, b = I ? I[t + 1] : t + 1, d = I ? I[t + 2] : t + 2, A = O[a], B = O[b], D = O[d]; if (A === B || B === D || A === D) continue; const q = [A, B, D].sort((u, v) => u - v).join() + huongMat(S, A, B, D); if (co.has(q)) continue; co.add(q); V.push(a, b, d); }
+  const at = lay(g.attributes, V, V.length), Q = at.position.array; V.forEach((v, i) => { const s = S[O[v]]; Q[i * 3] = s[0] / s[3]; Q[i * 3 + 1] = s[1] / s[3]; Q[i * 3 + 2] = s[2] / s[3]; }); const h = new THREE.BufferGeometry(); for (const k in at) h.setAttribute(k, at[k]); h.computeBoundingSphere(); return gop(h)[0];
+}
+// Hai tam giác trùng ba đỉnh nhưng quay ngược mặt là hai mặt của một tấm mỏng, phải giữ cả hai
+const huongMat = (S, a, b, c) => { const m = Math.min(a, b, c); while (a !== m) [a, b, c] = [b, c, a]; return b < c ? '+' : '-'; };
+// Đồ ngay trước mặt (buồng lái, khoang) che gần hết màn hình: vẽ trước để thế giới phía sau khỏi tô những điểm bị che
+export const veTruoc = root => root.traverse(o => { if (o.isMesh && !o.userData.manh && o.renderOrder === 0 && [].concat(o.material).every(m => !m.transparent && m.depthWrite)) o.renderOrder = -1; });
+// Lớp độ sâu: vẽ trước mỗi lưới một lượt chỉ ghi độ sâu, để công thức sáng nặng phía sau chỉ chạy đúng một lần cho mỗi điểm ảnh dù ghế, hộc chồng nhau nhiều lớp.
+// duoc(vật liệu): nơi gọi nói rõ vật liệu nào không dời đỉnh, không bỏ điểm. Bản độ sâu là con của lưới gốc nên đi theo mọi chuyển động, ẩn hiện, số bản sao. Gọi sau khi đã gộp lưới
+const SAU = {}, sauMat = side => SAU[side] ||= Object.assign(new THREE.MeshBasicMaterial({ side, colorWrite: false }), { name: 'dosau', onBeforeCompile: s => { s.vertexShader = 'invariant gl_Position;\n' + s.vertexShader; }, customProgramCacheKey: () => 'dosau' });
+export const lopSau = (root, duoc) => { const L = []; root.traverse(o => { const m = o.material; if (o.isMesh && !o.userData.manh && !Array.isArray(m) && !m.transparent && m.depthWrite && !m.polygonOffset && !(m.alphaTest > 0) && !Object.keys(o.geometry.morphAttributes).length && o.renderOrder <= 0 && duoc(m, o)) L.push(o); });
+  for (const o of L) { let c; if (o.isInstancedMesh) { c = new THREE.InstancedMesh(o.geometry, sauMat(o.material.side), 1); for (const k of ['count', 'instanceMatrix']) Object.defineProperty(c, k, { get: () => o[k], set() {} }); } else c = new THREE.Mesh(o.geometry, sauMat(o.material.side)); c.name = 'dosau'; c.renderOrder = -3; c.frustumCulled = o.frustumCulled; c.matrixAutoUpdate = false; c.raycast = () => {}; c.layers = o.layers; if (Object.hasOwn(o, 'intersectsFrustum')) c.intersectsFrustum = o.intersectsFrustum; o.add(c); } return L.length; };
 export const gonNhom = (root, o) => { for (const _ of gonDan(root, o)); return root; };

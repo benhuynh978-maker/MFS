@@ -1,4 +1,5 @@
 // Vỏ ngoài Hạc 220: thân 44,5 m, cánh có tấm chắn đầu cánh, năm cánh tà trước, cánh tà sau hai khe, động cơ tròn với đảo chiều bốn cửa bật.
+import { gopMau } from '../../../world/gopmau.js';
 import * as THREE from 'three'; import { V, loft, lathe, cyl, box, tube, plate, merge, mesh, canvasTex } from '../../../world/kit.js'; import { COL, horns } from '../../../world/brand.js'; import { clamp } from '../../../systems/atmos.js';
 import { Airframe, D, S, lerp, cs, wuv, hingeObj, mirror } from '../../../exterior/airframe.js'; import { skin, finTex, wingSkin, PANES } from './livery.js'; import { NOSE, FL, F, W, R, SAN, WINY, DOORS, fusePt } from './form.js'; import { wipeArm } from '../../../world/fx.js'; import { WIPE } from '../cockpit/shell.js'; import { CB } from '../cabin/mat.js'; import { bender, bendAt, Flex, belly, hollow, BD, blurDisc, spinShown, rat, apuDoor, hug } from './motion.js'; import { ease } from '../systems/move.js'; import { khoet, kinhNgoai, nan, O as KINH } from './mui.js'; import { buongNho } from './buongnho.js'; import { AT } from '../cockpit/so.js';
 // Điểm chạm của càng chính trong mô hình lực thấp hơn chân vẽ 13 cm (đã trừ 3 cm lốp bẹp): chân phải duỗi thêm đúng từng ấy bánh mới tới đất
@@ -59,6 +60,8 @@ export class Plane extends Airframe {
     this.rat = rat(this, M); this.apuFlap = apuDoor(this, M, fusePt); this.flex = new Flex(); this.bend = bender(G); this.bend.apply([M.wing, M.slat, M.white, M.pyl, M.wick]); this.L0 = {}; for (const k of ['navL', 'navR', 'strobeL', 'strobeR']) this.L0[k] = this.L[k].y; this.ru = { ail: 0, el: 0 }; this.vis = { a: 0, e: 0, r: 0, n: 0 };
     this.vo = [...this.group.children];
   }
+  // Gộp các mảnh chỉ khác màu trong cùng một khớp; gọi một lần, trước khi gắn buồng lái và khoang vào
+  gonMau() { const n = gopMau(this.group, this); this.vo = [...this.group.children]; return n; }
   // Trong buồng lái nhìn từ ngoài: gọi một lần sau khi buồng lái thật dựng xong
   datBuong(ck) { const m = this.M.trong = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, side: THREE.DoubleSide, flatShading: true, envMapIntensity: .3, emissive: 0xffffff, emissiveIntensity: 0 }); m.onBeforeCompile = function (s) { THREE.MeshStandardMaterial.prototype.onBeforeCompile.call(this, s); s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance*=diffuseColor.rgb*vec3(1.,.86,.66);'); }; m.customProgramCacheKey = () => 'buongnho'; this.trong = mesh(buongNho(ck), m, false); this.trong.position.set(...AT); this.nose.add(this.trong); }
   night(ac, n) { super.night(ac, n); if (this.M.trong) this.M.trong.emissiveIntensity = this.cabPow(ac) ? .03 + n * .10 : 0; }

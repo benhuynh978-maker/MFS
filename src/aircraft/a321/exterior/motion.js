@@ -8,7 +8,7 @@ export function bender(group) {
   const vs = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uBend; uniform mat4 uPl, uPi;\nvec4 bend_(vec4 p){ p = uPi * p; float w_ = clamp((abs(p.x) - 1.98) / 14.95, 0., 1.2); p.y += uBend * w_ * w_ * step(p.z, 10.); return uPl * p; }')
     .replace('#include <project_vertex>', THREE.ShaderChunk.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;', 'mvPosition = viewMatrix * bend_(modelMatrix * mvPosition);'))
     .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n#if defined( USE_ENVMAP ) || defined( DISTANCE ) || defined ( USE_SHADOWMAP ) || defined ( USE_TRANSMISSION )\nworldPosition = uPl * (uPi * worldPosition + vec4(0., uBend * pow(clamp((abs((uPi * worldPosition).x) - 1.98) / 14.95, 0., 1.2), 2.) * step((uPi * worldPosition).z, 10.), 0., 0.));\n#endif'); };
-  const dep = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dep.onBeforeCompile = vs; dep.customProgramCacheKey = () => 'uoncanh';
+  const dep = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dep.onBeforeCompile = vs; dep.customProgramCacheKey = () => 'uoncanh'; dep.userData.gopBong = 1;
   const fix = m => { m.onBeforeCompile = function (s) { THREE.MeshStandardMaterial.prototype.onBeforeCompile.call(this, s); vs(s); }; m.customProgramCacheKey = () => 'uoncanh'; };
   return { U, dep, apply(mats) { mats.forEach(fix); const q = new Set(mats); group.traverse(o => { if (o.isMesh && q.has(o.material)) o.customDepthMaterial = dep; }); } };
 }
@@ -54,7 +54,7 @@ export function rat(P, M) {
 // ---- Cửa hút APU ---- tấm nhỏ dưới bụng đuôi, mở là thành miệng hứng gió. Chỗ đặt và chiều mở chưa đối chiếu
 export function apuDoor(P, M, fusePt, s = 40.35) {
   const L = .46, half = .20, sk = (o, fl, a = 0) => loft(cs(s, s + L, 5).map(q => cs(-1, 1, 7).map(t => { const p = fusePt(q, -Math.PI / 2 + t * half); return p.add(V(0, -o - a, 0)); })), { closed: false, crease: .3, flip: fl }), H = fusePt(s + L, -Math.PI / 2); P.add(sk(.004, true), M.dark).castShadow = false; const p = new THREE.Group(); p.position.copy(H); const mv = g => g.translate(-H.x, -H.y, -H.z); p.add(mesh(mv(sk(.010, true)), M.green), mesh(mv(sk(-.010, false)), M.bay)); for (const k of [-1, 1]) { const e = fusePt(s, -Math.PI / 2 + k * half), f = fusePt(s + L, -Math.PI / 2 + k * half); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([e.x, e.y - .01, e.z, f.x, f.y - .01, f.z, e.x, e.y + .16, e.z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1], 2)); g.computeVertexNormals(); p.add(mesh(mv(g), M.leaf2 ||= new THREE.MeshStandardMaterial({ color: 0x0f4a3c, roughness: .4, side: THREE.DoubleSide }), false)); }
-  p.traverse(o => { o.castShadow = false; }); P.group.add(p); return v => { p.rotation.x = -ease(v) * 24 * D; p.children.forEach((c, i) => { if (i > 0) c.visible = v > .01; }); };
+  p.traverse(o => { o.castShadow = false; if (o !== p) o.userData.rieng = 1; }); P.group.add(p); return v => { p.rotation.x = -ease(v) * 24 * D; p.children.forEach((c, i) => { if (i > 0) c.visible = v > .01; }); };
 }
 // ---- Cần gạt mưa ngoài ---- kính cong nên mỗi góc quét phải ngả và nhấc cần theo mặt kính, không thì nửa cần chìm vào trong. Trả về vật có rotation.z để phần gạt mưa dùng chung ghi vào như thường
 export function hug(g, { e, u2, n, pv }, K, F, at) {

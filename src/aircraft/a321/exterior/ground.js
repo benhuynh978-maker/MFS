@@ -1,5 +1,5 @@
 // Quanh Hạc 220 khi đậu: chỗ đứng của xe và người (m từ gốc mô hình tới trước, sang phải), dấu hiệu hỏng hóc lúc đi kiểm tra.
-import * as THREE from 'three'; import { propMat, P, J } from '../../../world/props.js'; import { box, cyl, loft, V } from '../../../world/kit.js'; import { fusePt, NOSE, CARGO, DOORS, SAN, R as RT, qy } from './form.js'; import { ease } from '../systems/move.js';
+import * as THREE from 'three'; import { gop } from '../../../world/luoi.js'; import { propMat, P, J } from '../../../world/props.js'; import { box, cyl, loft, V } from '../../../world/kit.js'; import { fusePt, NOSE, CARGO, DOORS, SAN, R as RT, qy } from './form.js'; import { ease } from '../systems/move.js';
 import { CB } from '../cabin/mat.js';
 const C = CARGO.map(c => NOSE - c.s);
 // Bánh mũi máy này nằm xa gốc mô hình hơn chỗ đứng chuẩn của bãi 1,35 m nên cả máy bay đậu lùi lại từng ấy; xe và người lùi theo
@@ -11,7 +11,7 @@ export const X = [['gpu', 17.6, 5.2, 195], ['beltH', C[0] - .35, 5.85, -90], ['d
 // Đang phục vụ: hai cửa khoang hàng mở lên, cửa khách sau bên phải mở về trước, hiện theo trạng thái cửa của hệ thống; vòi dầu cắm dưới cánh, cáp điện cắm dưới mũi thì gỡ khi báo đóng cửa.
 // Khoang sau bị kẹt đệm (lỗi 'door') thì defects() vẽ cánh cửa hở, ở đây không vẽ nữa. Chỗ cắm dầu và điện ước theo ảnh, chưa đối chiếu
 export function service(g, plane, df) {
-  const L = [], ca = (fn, k, T, ...p) => { const o = new THREE.Group(); o.add(...p.map(q => { const m = new THREE.Mesh(J(q), propMat()); m.castShadow = m.receiveShadow = true; return m; })); Object.assign(o.userData, { k, T, pose: v => fn(o.children, v) }); g.add(o); }, add = (l, k) => { const m = new THREE.Mesh(J(l), propMat()); m.castShadow = m.receiveShadow = true; m.userData.k = k; g.add(m); };
+  const L = [], ca = (fn, k, T, ...p) => { const o = new THREE.Group(); o.add(...p.map(q => { const m = new THREE.Mesh(gop(J(q))[0], propMat()); m.castShadow = m.receiveShadow = true; return m; })); Object.assign(o.userData, { k, T, pose: v => fn(o.children, v) }); g.add(o); }, add = (l, k) => { const m = new THREE.Mesh(gop(J(l))[0], propMat()); m.castShadow = m.receiveShadow = true; m.userData.k = k; g.add(m); };
   CARGO.slice(0, 2).forEach((c, i) => { if (i && df?.has('door')) return; const H = fusePt(c.s, (-1.52 + c.h / 2) / 2.02), q = hatch(c.s, c.h, c.w, .02, .02, i ? '#0d4438' : '#e4e2da'); q.translate(-H.x, -H.y, 0); ca(([lo, cu], v) => { lo.visible = v > .01; cu.position.set(H.x, H.y, 0); cu.rotation.z = 1.75 * ease(v); }, i ? 'AFT CARGO' : 'FWD CARGO', 9, [hatch(c.s, c.h, c.w, .007, .007, '#0b0d0e')], [q]); });
   const cua = (d, o, k, col, sd = 1) => { const row = (t, e) => Array.from({ length: 5 }, (_, i) => { const x = d.s - d.w / 2 + d.w * i / 4, a = qy(x, SAN + d.h * t) / RT, p = fusePt(x, a).add(V(Math.cos(a), Math.sin(a), 0).multiplyScalar(o - e)); p.x *= sd; return p; }), T = Array.from({ length: 9 }, (_, i) => i / 8); return P(loft([...T.map(t => row(t, 0)), ...T.map(t => row(1 - t, k))], { closed: false, crease: .5, flip: sd < 0 }), col, .45); };
   // Cửa khách: đẩy ra khỏi khung rồi trượt về trước, đóng thì ngược lại
@@ -24,7 +24,7 @@ export function service(g, plane, df) {
 // Cửa khoang hàng sau hở mép: tấm cong ôm thân
 const hatch = (s, h, w, o1, o2, col, pad = 0) => { const row = (t, k) => Array.from({ length: 9 }, (_, i) => { const q = s - w / 2 - pad + (w + pad * 2) * i / 8, a = (-1.52 + (h / 2 + pad) * (1 - 2 * t)) / 2.02; return fusePt(q, a).addScaledVector(V(Math.cos(a), Math.sin(a), 0), o1 + (o2 - o1) * t - k); }); return P(loft([...[0, 1, 2, 3, 4, 5, 6].map(j => row(j / 6, 0)), ...[0, 1, 2, 3, 4, 5, 6].map(j => row(1 - j / 6, .05))], { closed: false, crease: .5 }), col, .42); };
 export function defects(g, d, plane) {
-  const rib = (x, y, z, L = .5) => [P(box(.055, L, .006, x, y - L / 2, z), '#d3281a', .7, .25), P(box(.056, .1, .007, x, y - L * .62, z), '#f2ece0', .7)], put = l => g.add(new THREE.Mesh(J(l), propMat())), n = plane.G[0], z = n.piv.position.z;
+  const rib = (x, y, z, L = .5) => [P(box(.055, L, .006, x, y - L / 2, z), '#d3281a', .7, .25), P(box(.056, .1, .007, x, y - L * .62, z), '#f2ece0', .7)], put = l => g.add(new THREE.Mesh(gop(J(l))[0], propMat())), n = plane.G[0], z = n.piv.position.z;
   if (d.has('pitot')) { const p = fusePt(3.1, -.27); put([P(cyl(V(-p.x - .10, p.y, p.z - .28), V(-p.x - .12, p.y, p.z + .12), .035, .035, 12), '#c8261a', .7), rib(-p.x - .14, p.y - .02, p.z - .05, .62)]); }
   if (d.has('pin')) put([P(cyl(V(-.32, -1.62, z + .2), V(.16, -1.62, z + .2), .018, .018, 10), '#c9ccd0', .3, 0, .8), rib(-.33, -1.60, z + .2, .75)]);
   if (d.has('door')) { const c = CARGO[1]; put([hatch(c.s, c.h, c.w, .006, .006, '#0c0f10', .06), hatch(c.s, c.h, c.w, .015, .13, '#0d4438')]); }
